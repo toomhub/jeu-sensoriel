@@ -795,6 +795,31 @@ html.p-focus body.has-sel #src-title{font-size:1.25rem!important}
 .pause-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;width:min(440px,calc(100vw - 32px));background:var(--surface);border:2px solid var(--teal);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px}
 .pause-toast p{margin:0;font-size:.9rem}
 @media print{ .pause-toast,.tts-btn,.below-hint{display:none!important} }
+html.p-gray{filter:grayscale(1)}
+@media print{ html.p-gray{filter:none} }
+html.p-gray .lg-col{display:none}
+html.p-gray .duo span[style*="--coral"],html.p-gray .legend i[style*="--coral"]:not(.carto-sheet *){background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 2px,transparent 2px 6px)!important}
+html.p-gray .duo span[style*="--green"],html.p-gray .legend i[style*="--green"]:not(.carto-sheet *){background-image:radial-gradient(rgba(255,255,255,.75) 1.3px,transparent 1.6px)!important;background-size:6px 6px!important}
+html.p-gray .duo span[style*="--night"],html.p-gray .legend i[style*="--night"]:not(.carto-sheet *){background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 5px)!important}
+html.p-gray .radar polygon[stroke="var(--sky)"]{stroke-dasharray:1.5 4;stroke-linecap:round}
+html.p-gray .radar polygon[stroke="var(--amber)"]{stroke-dasharray:9 4}
+html.p-gray .radar polygon[stroke="var(--violet)"]{stroke-dasharray:2 3 8 3}
+html.p-gray .carto-sheet .legend i[style]{width:24px!important;height:4px!important;border-radius:0!important;background-color:transparent!important;background-image:linear-gradient(var(--ink),var(--ink));opacity:1!important}
+html.p-gray .carto-sheet .legend i[style*="--sky"]{background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 6px)}
+html.p-gray .carto-sheet .legend i[style*="--amber"]{background-image:repeating-linear-gradient(90deg,var(--ink) 0 9px,transparent 9px 13px)}
+html.p-gray .carto-sheet .legend i[style*="--violet"]{background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 13px,transparent 13px 16px)}
+html.p-gray .carto-sheet .legend i[style*="--coral"]{background-image:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px)}
+.head-credit{display:none;margin:4px 0 0;flex-wrap:wrap;column-gap:0;row-gap:2px;font-size:.8rem;color:var(--muted)}
+body.on-intro .head-credit{display:flex}
+.head-credit .hc{white-space:nowrap}
+.head-credit .hc + .hc::before{content:"·";margin:0 .45em}
+.head-credit .fsep{margin:0 .45em}
+.head-credit .site-link{color:var(--teal)}
+.head-credit .linkbtn{min-height:24px;font-size:inherit;line-height:inherit;vertical-align:baseline}
+.head-credit{align-items:baseline}
+.head-top > div:first-child{min-width:0}
+@media (max-width:620px){ .head-credit{flex-direction:column;align-items:flex-start} .head-credit .hc{white-space:normal} .head-credit .hc + .hc::before{content:none} .head-top h1{overflow-wrap:anywhere} }
+@media print{ .head-credit{display:none!important} }
 </style>
 </head>
 <body>
@@ -804,6 +829,7 @@ html.p-focus body.has-sel #src-title{font-size:1.25rem!important}
     <div class="head-top"><div>
       <p class="eyebrow">Psychoéducation · profil sensoriel</p>
       <h1>Mon environnement sensoriel</h1>
+      <p class="head-credit"><span class="hc">Conçu par Thomas Leblanc, psychologue<span class="fsep">·</span><a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a></span><span class="hc">Outil de repérage, sans diagnostic</span><span class="hc"><button class="linkbtn" data-go="tuto">Comment jouer ?</button><span class="fsep">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></span></p>
     </div><button class="comfort-toggle" id="comfort-btn" aria-expanded="false" aria-controls="comfort-slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Confort</span></button></div>
     <nav class="steps" id="steps" aria-label="Étapes du parcours"></nav>
     <div id="comfort-slot"></div>
@@ -1218,7 +1244,7 @@ let SMOOTH = OS_CALM ? "auto" : "smooth";
 /* v24 P-30 / P-31 : confort d'affichage choisi dans le jeu */
 function applyPrefs(){
   const P = state.prefs || {}, h = document.documentElement;
-  h.classList.toggle("big", !!P.big); h.classList.toggle("calm", !!P.calm); h.classList.toggle("contrast", !!P.contrast); h.classList.toggle("dim", !!P.dim); ["space","alldesc","soft","noimg","epure","focus","noscroll"].forEach(k=>h.classList.toggle("p-"+k, !!P[k]));
+  h.classList.toggle("big", !!P.big); h.classList.toggle("calm", !!P.calm); h.classList.toggle("contrast", !!P.contrast); h.classList.toggle("dim", !!P.dim); ["space","alldesc","soft","noimg","epure","focus","noscroll","gray"].forEach(k=>h.classList.toggle("p-"+k, !!P[k]));
   if(P.theme==="light" || P.theme==="dark") h.setAttribute("data-theme", P.theme); else h.removeAttribute("data-theme");
   SMOOTH = (OS_CALM || P.calm) ? "auto" : "smooth";
 }
@@ -1373,7 +1399,7 @@ function viewIntro(){
       <h2 id="view-title" tabindex="-1">Ton profil sensoriel, lieu par lieu</h2>
       <p>Ici, tu traverses des lieux du quotidien et tu notes ce que tu vis, sens par sens. À la fin, tu obtiens une vue d'ensemble de ton profil sensoriel, à garder pour toi ou à partager avec qui tu veux.</p>
       <p class="muted-s">Il n'y a ni bonne réponse ni score à atteindre.</p>
-      <p class="help-links"><button class="linkbtn" data-go="tuto">Comment jouer ?</button><span aria-hidden="true">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></p>
+      
       <details class="about-d"${aboutOpen?" open":""}><summary>Comprendre mon profil sensoriel</summary><div class="about-in">
       <p>Ton profil sensoriel décrit la façon dont ton système nerveux réagit aux stimulations de l'environnement. On parle d'hyperréactivité quand une stimulation est perçue comme intense ou envahissante, et d'hyporéactivité quand elle est à peine remarquée. La recherche sensorielle désigne le fait de rechercher une sensation parce qu'elle apaise, aide à se concentrer ou à se recharger.</p>
       <p>Ces trois façons de réagir peuvent coexister chez une même personne et changer selon le contexte, le sens, le lieu et le niveau de fatigue.</p>
@@ -1393,7 +1419,7 @@ function viewPick(){
   return `<h3>Quels lieux font partie de ta vie en ce moment ?</h3>
     <p class="muted-s">Coche seulement ceux qui te concernent.</p>
     <p class="tip-start"><b>Pour commencer, 2 ou 3 lieux suffisent.</b> Tu pourras en ajouter d'autres plus tard avec « Modifier mes lieux ».</p><p class="dur-data">Durée moyenne par lieu : ${Math.round(PLACES.reduce((n,p)=>n+p.sources.length,0)*0.5/PLACES.length)} min</p>
-    <div class="row"><button class="btn ghost sm" id="pick-all">Tout cocher</button><button class="btn ghost sm" id="pick-none">Tout décocher</button></div>
+    <div class="row"><button class="btn ghost sm" id="pick-all">Tout cocher</button><button class="btn ghost sm" id="pick-none">Tout décocher</button>${sel.length===PLACES.length?`<button class="btn sm" id="pick-ok-top">Valider les ${PLACES.length} lieux</button>`:""}</div>
     <div class="pick-list">${CATS.map(cat=>`<p class="cat-title">${cat}</p>`+PLACES.map(p=>p.cat!==cat?"":`<button class="check pick" role="checkbox" aria-checked="${sel.includes(p.id)}" data-pick="${p.id}"><span class="box"></span><span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span></button>`).join("")).join("")}</div>
     <p class="note">${sel.length?`${sel.length} lieu${sel.length>1?"x":""} retenu${sel.length>1?"s":""}, environ ${tot} minutes au total.`:"<b>Coche au moins un lieu pour commencer.</b>"} Pas besoin de tout faire d'un coup : 2 ou 3 lieux par séance, soit 20 à 30 minutes environ, c'est un bon rythme. Tes réponses restent enregistrées. Retirer un lieu le masque sans effacer tes réponses. Pour tout supprimer, utilise « Effacer toutes mes données » dans ta fiche.</p>
     <div class="row"><button class="btn" id="pick-ok" ${sel.length?"":"disabled"}>Valider mes lieux</button>${state.mine?`<button class="btn ghost" id="pick-cancel">Annuler</button>`:""}</div>`;
@@ -1465,7 +1491,7 @@ function viewPlace(){
       <div><p class="eyebrow">Lieu ${pos+1} sur ${myPlaces().length}</p><h2 id="view-title" tabindex="-1">${p.name}</h2>${hasScene(p) ? (firstTime("place", p.id) ? `<p style="color:var(--ink-2)">${p.sub}. Chaque point signale une sensation possible dans ce lieu. Touche ou clique un point pour l'explorer.</p>
         <p class="you-line"><span class="you-dot"></span>L'étiquette « toi » montre ton personnage.</p></div>` : `<p style="color:var(--ink-2)">${p.sub}.</p></div>`)+`
       <div class="scene-wrap${state.fit?" fit":""}"><div class="scene-frame" id="scene-frame"><div class="scene${doneCount(p)>0?" started":""}" style="${sceneRatio(p)}">${sceneSVG(p.scene)}${spotsHTML(p)}</div></div><button class="dots-btn" id="nodots" aria-pressed="false">Voir sans les points</button><button class="zoom-btn" id="zoom" aria-label="Agrandir la scène">⤢ Agrandir</button><button class="fit-btn" id="fit" aria-pressed="${!!state.fit}">${state.fit?"Agrandir la scène":"Voir toute la scène"}</button></div>
-      <p class="scene-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré, couleur de ta réponse</span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
+      <p class="scene-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré<span class="lg-col">, couleur de ta réponse</span></span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
       <p class="muted-s mobile-hint">${state.fit?"Les points sont petits dans la scène entière : touche « Agrandir la scène », ou utilise la liste des sensations plus bas.":"Fais glisser l'image pour voir toute la scène. Tu peux aussi utiliser la liste des sensations, plus bas."}</p>`
       : `<p style="color:var(--ink-2)">${p.sub}. ${(state.prefs||{}).noimg && (IMG[p.scene]||SCENE_SVG[p.scene]) ? "Chaque carte ci-dessous décrit" : "L'illustration de ce lieu arrive bientôt. En attendant, chaque carte ci-dessous décrit"} une sensation possible dans ce lieu : choisis-en une pour l'explorer.</p></div>
       <div class="src-cards" role="group" aria-label="Sensations de ce lieu">${[...new Set(p.sources.map(s=>s.sense))].map(k=>{ const ss=p.sources.filter(s=>s.sense===k); return ss.length?`<div class="src-group"><p class="src-sense"><span class="dot" style="background:${SENSES[k].c}"></span>${SENSES[k].label}</p>${ss.map(s=>{ const done=answered(s.id); const a=state.ans[s.id]; const r=a&&a.r!==undefined?reactOf(a.r):null; return `<button class="src-card${done?" done":""}" style="--c:${r?r.rc:SENSES[k].c}" data-sel="${s.id}" aria-pressed="${state.sel===s.id}"><b>${esc(s.name)}${done?" ✓":""}</b><small>${esc(s.d)}</small></button>`; }).join("")}</div>`:""; }).join("")}</div>`}
@@ -1618,7 +1644,7 @@ function viewTuto(){
   const steps = [
     ["Choisis tes lieux", `<p>Sur l'accueil, coche les lieux qui font partie de ta vie en ce moment, puis ${ui("Valider mes lieux")}. Pour commencer, 2 ou 3 lieux suffisent. Tu pourras en ajouter ou en retirer avec ${ui("Modifier mes lieux")}.</p>`],
     ["Explore un lieu", `<p>Ouvre un lieu dans la liste. Chaque point de l'image correspond à une sensation possible dans ce lieu. Touche ou clique un point pour l'explorer, ou suis l'ordre proposé avec ${ui("Commencer")}.</p>
-      <p class="scene-legend tuto-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré, couleur de ta réponse</span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
+      <p class="scene-legend tuto-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré<span class="lg-col">, couleur de ta réponse</span></span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
       <p class="muted-s">Sur téléphone, fais glisser l'image pour la parcourir. Tu peux aussi passer par ${ui("Liste des sensations")}, sous l'image.</p>`],
     ["Dis comment tu vis chaque sensation", `<p>Choisis la réponse qui correspond à une journée habituelle pour toi.</p>
       <ul class="tuto-reacts">${REACTS.map(r=>`<li style="--rc:${r.rc}"><b>${r.t}</b><span>${r.s}.</span></li>`).join("")}</ul>
@@ -1629,7 +1655,7 @@ function viewTuto(){
       <p>Pour te fixer un objectif court, ${ui("Préparer ma séance du jour")} te laisse choisir 1 à 3 lieux pour aujourd'hui.</p>`],
     ["Lis ta fiche", `<p>${ui("Mon profil")}, onglet ${ui("Ma fiche")}, rassemble ce que tu vis en ce moment : l'essentiel, tes sens en un coup d'œil, tes lieux du plus au moins chargé, et le détail sens par sens. Tu peux y noter ce qui t'aide à récupérer et tes signaux d'alerte, puis la copier, l'imprimer ou l'enregistrer en PDF.</p>`],
     ["Suis l'évolution dans le temps", `<p>L'onglet ${ui("Ma cartographie")} montre tes gênes prioritaires et tes sens sous forme de toiles. Enregistre un relevé, puis refais le parcours quelques semaines plus tard : à partir du deuxième relevé, tu vois ce qui reste stable et ce qui change.</p>`],
-    ["Règle l'affichage", `<p>Le bouton ${ui("Confort")}, en haut à droite, adapte l'affichage à ce qui te convient : taille et espacement du texte, contraste, couleurs douces, jeu sans images, écran épuré, une sensation à la fois, rappel de pause toutes les 20 minutes, lecture à voix haute. Sur ordinateur, les touches 1 à 6 servent à répondre et Entrée à continuer.</p>`]
+    ["Règle l'affichage", `<p>Le bouton ${ui("Confort")}, en haut à droite, adapte l'affichage à ce qui te convient : taille et espacement du texte, contraste, couleurs douces ou noir et blanc, jeu sans images, écran épuré, une sensation à la fois, rappel de pause toutes les 20 minutes, lecture à voix haute. Sur ordinateur, les touches 1 à 6 servent à répondre et Entrée à continuer.</p>`]
   ];
   return `<section class="sheet help-sheet">
     ${helpTabs("tuto")}
@@ -1671,7 +1697,7 @@ function viewFaq(){
       ["Comment tout effacer ?", "Dans « Mes données », en bas de l'accueil ou de « Ma fiche », choisis « Effacer toutes mes données ». Le jeu te demande de confirmer. Sur un appareil partagé, pense à le faire à la fin, après avoir copié ou imprimé ta fiche."]
     ]],
     ["Confort et accessibilité", [
-      ["Le texte est trop petit, ou l'écran trop chargé.", "Le bouton « Confort », en haut à droite, regroupe les réglages d'affichage : texte plus grand ou plus espacé, contraste renforcé, couleurs douces, image atténuée ou jeu sans images, écran épuré, une sensation à la fois, page qui ne bouge pas seule, couleurs claires ou sombres. Un bouton permet de revenir aux réglages d'origine."],
+      ["Le texte est trop petit, ou l'écran trop chargé.", "Le bouton « Confort », en haut à droite, regroupe les réglages d'affichage : texte plus grand ou plus espacé, contraste renforcé, couleurs douces ou noir et blanc, image atténuée ou jeu sans images, écran épuré, une sensation à la fois, page qui ne bouge pas seule, couleurs claires ou sombres. Un bouton permet de revenir aux réglages d'origine."],
       ["Puis-je jouer au clavier ?", "Oui. Tab passe d'un élément à l'autre, Entrée ou Espace l'active. Sur une sensation, les touches 1 à 6 choisissent une réponse et Entrée passe à la suite. Échap ferme l'image agrandie et, sur téléphone, le volet de la sensation."],
       ["J'utilise un lecteur d'écran.", "Chaque point de l'image porte le nom de la sensation et indique ta réponse. La « Liste des sensations », sous l'image, donne accès aux mêmes sensations sous forme de liste."],
       ["Je me fatigue vite.", "Dans « Confort », active « Me proposer une pause toutes les 20 min ». Un message discret te proposera une pause, sans rien bloquer. Tes réponses restent enregistrées."],
@@ -2095,6 +2121,7 @@ function comfortHTML(){
     </div></div>
     <div class="comfort-sec"><p class="comfort-s">Images et couleurs</p><div class="comfort-grid">
       ${opt("soft","Couleurs douces","moins vives et moins nombreuses")}
+      ${opt("gray","Noir et blanc","tout l'écran en niveaux de gris")}
       ${opt("dim","Image des lieux atténuée")}
       ${opt("noimg","Jouer sans les images","chaque lieu s'affiche en cartes")}
     </div><div class="theme-row" role="group" aria-label="Couleurs de l'écran"><span class="muted-s">Couleurs :</span>${[["auto","Comme mon appareil"],["light","Clair"],["dark","Sombre"]].map(([k,t])=>`<button class="seg" data-theme-pick="${k}" aria-pressed="${th===k}">${t}</button>`).join("")}</div></div>
@@ -2120,7 +2147,7 @@ function render(opts={}){
   renderSteps(); renderComfort();
   $main.innerHTML = state.view==="intro" ? viewIntro() : state.view==="fiche" ? viewFiche() : state.view==="carto" ? viewCarto() : state.view==="tuto" ? viewTuto() : state.view==="faq" ? viewFaq() : state.view==="legal" ? viewLegal() : viewPlace();
   const pn1 = document.querySelector(".panel"); if(pn1 && keep) pn1.scrollTop = keep; if(pn1) pn1.classList.toggle("scrolled", pn1.scrollTop>4); state._selR = state.sel;
-  document.body.classList.toggle("inner", state.view!=="intro" || state.mine!==null);
+  document.body.classList.toggle("inner", state.view!=="intro" || state.mine!==null); document.body.classList.toggle("on-intro", state.view==="intro");
   addToc();
   document.body.classList.toggle("zoomed", !!state.zoom);
   document.body.classList.toggle("sheet-open", state.view==="place" && !!state.sel && !state.zoom && !(state.prefs||{}).focus); document.body.classList.toggle("has-sel", state.view==="place" && !!state.sel);
@@ -2192,7 +2219,7 @@ document.addEventListener("click", e=>{
   if(e.target.closest("#zoom-close")){ state.zoom=false; render({focus:"#zoom"}); return; }
   const pk = e.target.closest("[data-pick]");
   if(pk){ const id=pk.dataset.pick; state.pick = state.pick.includes(id) ? state.pick.filter(x=>x!==id) : state.pick.concat(id); render(); return; }
-  if(e.target.closest("#pick-ok")){ if(state.pick && state.pick.length){ state.mine = PLACES.map(p=>p.id).filter(id=>state.pick.includes(id)); state.pick=null; save(); render({focus:"#list-title"}); window.scrollTo({top:0, behavior:"auto"}); announce("Lieux enregistrés"); } return; }
+  if(e.target.closest("#pick-ok, #pick-ok-top")){ if(state.pick && state.pick.length){ state.mine = PLACES.map(p=>p.id).filter(id=>state.pick.includes(id)); state.pick=null; save(); render({focus:"#list-title"}); window.scrollTo({top:0, behavior:"auto"}); announce("Lieux enregistrés"); } return; }
   if(e.target.closest("#pick-all")){ state.pick = PLACES.map(p=>p.id); render({focus:"#pick-all"}); return; }
   if(e.target.closest("#pick-none")){ state.pick = []; render({focus:"#pick-none"}); return; }
   if(e.target.closest("#pick-cancel")){ state.pick=null; render(); return; }
