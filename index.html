@@ -736,6 +736,7 @@ html.dim .scene-img{filter:brightness(.75) saturate(.65)!important}
 .tuto-reacts li span{color:var(--ink-2);font-size:.8rem}
 @media (max-width:620px){ .tuto-reacts{grid-template-columns:1fr} .tuto > li{grid-template-columns:28px minmax(0,1fr);gap:10px} .tuto-n{width:28px;height:28px;font-size:.9rem} }
 @media (max-width:620px){ .ptabs{flex-wrap:nowrap} .ptabs button{flex:1 1 0;min-width:0;padding:8px 10px} }
+.dur-data{margin:0;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
 .faq-g{display:flex;flex-direction:column;gap:6px}
 .faq-g h3{margin:0 0 4px}
 .faq{border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--surface)}
@@ -745,16 +746,65 @@ html.dim .scene-img{filter:brightness(.75) saturate(.65)!important}
 .faq[open] > summary::after{transform:rotate(-135deg);margin-bottom:-3px}
 .faq[open]{border-color:var(--teal)}
 .faq > p{margin:0 0 12px;font-size:.9rem;color:var(--ink-2)}
+.file-btn{position:relative;cursor:pointer}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.file-btn:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.data-msg{margin:0}
+@media print{ .data-card{display:none!important} }
+.site-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.site-link:hover{color:var(--teal)}
+.foot-line{display:flex;flex-wrap:wrap;column-gap:0;row-gap:2px}
+.foot-line + .foot-line{margin-top:2px}
+.foot-line .fl{white-space:nowrap}
+.foot-line .fl + .fl::before{content:"·";margin:0 .45em;color:var(--muted)}
+.foot-line .fsep{margin:0 .45em;color:var(--muted)}
+@media (max-width:620px){ .foot-line{flex-direction:column} .foot-line .fl + .fl::before{content:none} }
+.legal-g{display:flex;flex-direction:column;gap:6px}
+.legal-g h3{margin:0}
+.legal-g p{margin:0;color:var(--ink-2);font-size:.9rem}
+.legal .site-link{color:var(--teal)}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.comfort-toggle{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 12px;min-height:36px;font-family:var(--f-display);font-weight:700;font-size:.8rem;cursor:pointer}
+.comfort-toggle svg{width:16px;height:16px}
+.comfort-toggle:hover{border-color:var(--teal);color:var(--ink)}
+.comfort-toggle[aria-expanded="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+@media print{ .comfort-toggle{display:none!important} }
+/* Confort : options supplémentaires */
+.comfort-sec{display:flex;flex-direction:column;gap:6px}
+.comfort-s{margin:0;font-family:var(--f-display);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.comfort-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.comfort-end .muted-s{margin:0;font-size:.8rem}
+html.p-space body{line-height:1.8;letter-spacing:.04em;word-spacing:.12em}
+html.p-space p,html.p-space li{margin-bottom:.4em}
+html.p-alldesc #main .reacts .react{min-height:56px;padding:10px 32px 10px 12px;font-size:inherit;justify-content:flex-start;align-self:stretch}
+html.p-alldesc #main .reacts .react small{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
+html.p-alldesc .react-desc{display:none}
+:root.p-soft{--coral:#ab8073;--violet:#807599;--amber:#947c4e;--green:#567561;--rose:#977080;--sky:#637f9b}
+@media (prefers-color-scheme: dark){ :root.p-soft:not([data-theme="light"]){--coral:#c8a094;--violet:#b2a9c8;--amber:#b5a078;--green:#85a791;--rose:#c5a2b0;--sky:#9fb4ca} }
+:root.p-soft[data-theme="dark"]{--coral:#c8a094;--violet:#b2a9c8;--amber:#b5a078;--green:#85a791;--rose:#c5a2b0;--sky:#9fb4ca}
+html.p-soft .scene-img{filter:saturate(.55)}
+html.p-soft.dim .scene-img{filter:brightness(.75) saturate(.4)!important}
+html.p-epure :is(.scene-legend,.kbd-hint,.mobile-hint,.you-line,.path,details.tip,.tip-start,.dur-data,.sess){display:none!important}
+html.p-focus body.has-sel .place{grid-template-columns:minmax(0,760px);justify-content:center}
+html.p-focus body.has-sel .scene-col > :not(:first-child),html.p-focus body.has-sel .scene-col > div:first-child > :not(h2):not(.eyebrow){display:none!important}
+html.p-focus body.has-sel #src-title{font-size:1.25rem!important}
+.below-hint{margin:8px 0 0;font-size:.9rem;font-weight:700;color:var(--teal)}
+.tts-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}
+.tts-btn svg{width:18px;height:18px}
+.tts-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.pause-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;width:min(440px,calc(100vw - 32px));background:var(--surface);border:2px solid var(--teal);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px}
+.pause-toast p{margin:0;font-size:.9rem}
+@media print{ .pause-toast,.tts-btn,.below-hint{display:none!important} }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Aller au contenu</a>
 <div class="wrap">
   <header>
-    <div>
+    <div class="head-top"><div>
       <p class="eyebrow">Psychoéducation · profil sensoriel</p>
       <h1>Mon environnement sensoriel</h1>
-    </div>
+    </div><button class="comfort-toggle" id="comfort-btn" aria-expanded="false" aria-controls="comfort-slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Confort</span></button></div>
     <nav class="steps" id="steps" aria-label="Étapes du parcours"></nav>
     <div id="comfort-slot"></div>
   </header>
@@ -762,8 +812,10 @@ html.dim .scene-img{filter:brightness(.75) saturate(.65)!important}
   <main id="main" tabindex="-1"></main>
 
   <footer>
-    <p class="foot-line">Conçu par Thomas Leblanc, psychologue · Outil de repérage, sans diagnostic · Version 24 · <button class="linkbtn" data-go="tuto">Comment jouer</button> · <button class="linkbtn" data-go="faq">Questions fréquentes</button></p>
-    <details class="foot-more"><summary>À propos et sources</summary><p>Support de psychoéducation conçu par Thomas Leblanc, psychologue (leblancpsychologue.com). Ce jeu t'aide à repérer ce qui te gêne, ce qui te fait du bien et ce qui te laisse neutre ; il ne pose aucun diagnostic et ne remplace pas un bilan ni un accompagnement. Tes réponses restent uniquement dans ce navigateur. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version 24.</p></details>
+    <p class="foot-line"><span class="fl">Conçu par Thomas Leblanc, psychologue</span><span class="fl"><a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a></span></p>
+    <p class="foot-line"><span class="fl">Outil de repérage, sans diagnostic<span class="fsep">·</span>Version 24</span><span class="fl"><button class="linkbtn" data-go="tuto">Comment jouer</button><span class="fsep">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></span></p>
+    <p class="foot-line"><span class="fl"><button class="linkbtn" data-go="legal">Mentions légales et confidentialité</button></span></p>
+    <details class="foot-more"><summary>À propos et sources</summary><p>Support de psychoéducation conçu par Thomas Leblanc, psychologue (<a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a>). Ce jeu t'aide à repérer ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Il ne pose aucun diagnostic et ne remplace pas un bilan ni un accompagnement. Tes réponses restent uniquement dans ce navigateur. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version 24.</p></details>
   </footer>
 </div>
 <p id="status" class="sr-only" role="status" aria-live="polite"></p>
@@ -1155,7 +1207,8 @@ const orderAdj = adj => adj.map((t,i)=>({t,i,m:isMat(t)})).sort((a,b)=>a.m-b.m |
 
 const STORE_KEY = "env-sensoriel-v1";
 let state = {view:"intro", place:0, sel:null, ans:{}, notes:{recup:"",alerte:"",partage:"",journee:""}, extra:{}, mine:null, seen:{}, pass:[], ctxDraft:[], ctxOther:"", draft:null, confirmDel:null, zoom:false, pick:null, sessionDone:[], last:null, today:null, prefs:{}};
-try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s && s.ans) state = Object.assign(state, {ans:s.ans, notes:Object.assign({recup:"",alerte:"",partage:"",journee:""}, s.notes||{}), extra:s.extra||{}, mine:s.mine||null, seen:s.seen||{}, pass:Array.isArray(s.pass)?s.pass:[], last:s.last||null, today:s.today||null, prefs:(s.prefs&&typeof s.prefs==="object")?s.prefs:{}}); }catch(e){}
+function applyData(s){ if(s && s.ans && typeof s.ans==="object") Object.assign(state, {ans:s.ans, notes:Object.assign({recup:"",alerte:"",partage:"",journee:""}, s.notes||{}), extra:s.extra||{}, mine:s.mine||null, seen:s.seen||{}, pass:Array.isArray(s.pass)?s.pass:[], last:s.last||null, today:s.today||null, prefs:(s.prefs&&typeof s.prefs==="object")?s.prefs:{}}); }
+try{ applyData(JSON.parse(localStorage.getItem(STORE_KEY)||"null")); }catch(e){}
 const KNOWN = new Set(PLACES.flatMap(p=>p.sources.map(s=>s.id)));
 Object.keys(state.ans).forEach(id=>{ if(!KNOWN.has(id) && !id.startsWith("x-")) delete state.ans[id]; });
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({ver:24, ans:state.ans, notes:state.notes, extra:state.extra, mine:state.mine, seen:state.seen, pass:state.pass, last:state.last, today:state.today, prefs:state.prefs})); }catch(e){} }
@@ -1165,7 +1218,7 @@ let SMOOTH = OS_CALM ? "auto" : "smooth";
 /* v24 P-30 / P-31 : confort d'affichage choisi dans le jeu */
 function applyPrefs(){
   const P = state.prefs || {}, h = document.documentElement;
-  h.classList.toggle("big", !!P.big); h.classList.toggle("calm", !!P.calm); h.classList.toggle("contrast", !!P.contrast); h.classList.toggle("dim", !!P.dim);
+  h.classList.toggle("big", !!P.big); h.classList.toggle("calm", !!P.calm); h.classList.toggle("contrast", !!P.contrast); h.classList.toggle("dim", !!P.dim); ["space","alldesc","soft","noimg","epure","focus","noscroll"].forEach(k=>h.classList.toggle("p-"+k, !!P[k]));
   if(P.theme==="light" || P.theme==="dark") h.setAttribute("data-theme", P.theme); else h.removeAttribute("data-theme");
   SMOOTH = (OS_CALM || P.calm) ? "auto" : "smooth";
 }
@@ -1258,18 +1311,18 @@ function renderSteps(){
   const places = myPlaces().map(({p,i})=>{ const k="p"+i; const t=p.name.replace(/^(L'|Le |La |Les )/,"").replace(/^./,m=>m.toUpperCase());
     return `<button data-go="${k}" aria-current="${k===cur}">${esc(t)} <span class="count">${doneCount(p)}/${totalCount(p)}</span></button>`; }).join("");
   const nDone = myPlaces().filter(({p})=>doneCount(p)===totalCount(p)).length;
-  $steps.innerHTML = `<div class="nav-main"><button class="nav-home" data-go="intro" aria-current="${cur==="intro"}">${HOME}Accueil</button><button class="nav-sheet" data-go="${state.lastProfile||"fiche"}" aria-current="${cur==="fiche"||cur==="carto"}">${SHEET}Mon profil</button><button class="nav-sheet nav-comfort" id="comfort-btn" aria-expanded="${!!state.comfortOpen}" aria-controls="comfort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Confort</button></div>
+  $steps.innerHTML = `<div class="nav-main"><button class="nav-home" data-go="intro" aria-current="${cur==="intro"}">${HOME}Accueil</button><button class="nav-sheet" data-go="${state.lastProfile||"fiche"}" aria-current="${cur==="fiche"||cur==="carto"}">${SHEET}Mon profil</button></div>
     <details class="nav-places-d" ${(state.navOpen && state.navOpen.v===cur ? state.navOpen.o : false)?"open":""}>
    <summary>Lieux (${nDone}/${myPlaces().length} terminés)</summary>
    <div class="nav-places" role="group" aria-label="Lieux">${places}</div>
  </details>`;
 }
 
-function renderComfort(){ const z=document.getElementById("comfort-slot"); if(z) z.innerHTML = state.comfortOpen ? comfortHTML() : ""; }
+function renderComfort(){ const z=document.getElementById("comfort-slot"); if(z) z.innerHTML = state.comfortOpen ? comfortHTML() : ""; const b=document.getElementById("comfort-btn"); if(b) b.setAttribute("aria-expanded", state.comfortOpen?"true":"false"); }
 function go(k){
   state.zoom=false; state.confirmDel=null;
   if(k==="intro"||k==="fiche"||k==="carto"){ state.view=k; if(k!=="intro") state.lastProfile=k; }
-  else if(k==="tuto"||k==="faq"){ state.view=k; }
+  else if(k==="tuto"||k==="faq"||k==="legal"){ state.view=k; }
   else { state.view="place"; state.place=+k.slice(1); state.sel=null; state.last=PLACES[state.place].id; save(); }
   if(k!=="intro") state.pauseMsg=false;
   render({focus:"#view-title"}); window.scrollTo({top:0, behavior:SMOOTH});
@@ -1286,7 +1339,7 @@ function sceneSVG(kind){
   const [x,y,ox,oy] = I.you;
   return `<img class="scene-img" src="${I.src}" alt="" draggable="false"><span class="you-pin" style="left:${((x+ox)/I.w*100).toFixed(2)}%;top:${((y+oy)/I.h*100).toFixed(2)}%">toi</span>`;
 }
-const hasScene = p => !!(IMG[p.scene] || SCENE_SVG[p.scene]);
+const hasScene = p => !(state.prefs||{}).noimg && !!(IMG[p.scene] || SCENE_SVG[p.scene]);
 const sceneRatio = p => { const I = IMG[p.scene]; return `aspect-ratio:${I?I.w+"/"+I.h:"680/470"}`; };
 
 /* ---------- Niveau de charge (qualitatif, sans pourcentage) ---------- */
@@ -1326,10 +1379,10 @@ function viewIntro(){
       <p>Ces trois façons de réagir peuvent coexister chez une même personne et changer selon le contexte, le sens, le lieu et le niveau de fatigue.</p>
       <p>Pour chaque gêne, tu peux choisir des pistes : certaines dépendent de toi, d'autres du lieu ou d'une autre personne.</p>
       <details class="senses" ${state.sensesOpen?"open":""}><summary>Les 8 sens, en détail</summary><div class="sense-list">${Object.values(SENSES).map(s=>`<div class="sense-item"><span class="dot" style="background:${s.c}"></span><span><b>${s.label}</b><br>${s.info}</span></div>`).join("")}</div></details>
-      <p class="note">Repérer ce qui te fait du bien ou te laisse neutre compte autant que repérer une gêne. Une même sensation peut te gêner un jour et pas un autre : réponds selon une journée habituelle, et coche « Ça dépend des jours » quand c'est le cas.</p></div></details>
+      <p class="note">Repérer ce qui te fait du bien, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas compte autant que repérer une gêne. Une même sensation peut te gêner un jour et pas un autre : réponds selon une journée habituelle, et coche « Ça dépend des jours » quand c'est le cas.</p></div></details>
     </div>
-    <div class="card">${state.mine===null || state.pick ? viewPick() : viewList(anyDone)}</div>
-  </section>`;
+    <div class="card">${state.mine===null || state.pick ? viewPick() : viewList(anyDone)}</div>
+  </section>${dataBlock("intro")}`;
 }
 
 function viewPick(){
@@ -1339,9 +1392,9 @@ function viewPick(){
   const tot = PLACES.filter(p=>sel.includes(p.id)).reduce((n,p)=>n+minutes(p),0);
   return `<h3>Quels lieux font partie de ta vie en ce moment ?</h3>
     <p class="muted-s">Coche seulement ceux qui te concernent.</p>
-    <p class="tip-start"><b>Pour commencer, 2 ou 3 lieux suffisent.</b> Tu pourras en ajouter d'autres plus tard avec « Modifier mes lieux ».</p>
+    <p class="tip-start"><b>Pour commencer, 2 ou 3 lieux suffisent.</b> Tu pourras en ajouter d'autres plus tard avec « Modifier mes lieux ».</p><p class="dur-data">Durée moyenne par lieu : ${Math.round(PLACES.reduce((n,p)=>n+p.sources.length,0)*0.5/PLACES.length)} min</p>
     <div class="row"><button class="btn ghost sm" id="pick-all">Tout cocher</button><button class="btn ghost sm" id="pick-none">Tout décocher</button></div>
-    <div class="pick-list">${CATS.map(cat=>`<p class="cat-title">${cat}</p>`+PLACES.map(p=>p.cat!==cat?"":`<button class="check pick" role="checkbox" aria-checked="${sel.includes(p.id)}" data-pick="${p.id}"><span class="box"></span><span><b>${esc(p.name)}</b><small>${esc(p.sub)} · environ ${minutes(p)} min</small></span></button>`).join("")).join("")}</div>
+    <div class="pick-list">${CATS.map(cat=>`<p class="cat-title">${cat}</p>`+PLACES.map(p=>p.cat!==cat?"":`<button class="check pick" role="checkbox" aria-checked="${sel.includes(p.id)}" data-pick="${p.id}"><span class="box"></span><span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span></button>`).join("")).join("")}</div>
     <p class="note">${sel.length?`${sel.length} lieu${sel.length>1?"x":""} retenu${sel.length>1?"s":""}, environ ${tot} minutes au total.`:"<b>Coche au moins un lieu pour commencer.</b>"} Pas besoin de tout faire d'un coup : 2 ou 3 lieux par séance, soit 20 à 30 minutes environ, c'est un bon rythme. Tes réponses restent enregistrées. Retirer un lieu le masque sans effacer tes réponses. Pour tout supprimer, utilise « Effacer toutes mes données » dans ta fiche.</p>
     <div class="row"><button class="btn" id="pick-ok" ${sel.length?"":"disabled"}>Valider mes lieux</button>${state.mine?`<button class="btn ghost" id="pick-cancel">Annuler</button>`:""}</div>`;
 }
@@ -1356,9 +1409,9 @@ function viewList(anyDone){
       : `<button class="btn" data-go="p${rt.o.i}">${allSources().some(s=>answered(s.id))?"Continuer avec":"Commencer"} : ${esc(rt.o.p.name)}</button>`}</div>`:""}
     ${planHTML()}
     <h3 id="list-title" tabindex="-1">${rt?"Ou choisis un autre lieu":"Choisis un lieu pour commencer"}</h3>
-    <p class="muted-s">Tu peux faire les lieux dans l'ordre que tu veux, et t'arrêter quand tu le souhaites. Compte 6 à 10 minutes par lieu.</p>
+    <p class="muted-s">Tu peux faire les lieux dans l'ordre que tu veux, et t'arrêter quand tu le souhaites.</p><p class="dur-data">Durée moyenne par lieu : ${Math.round(PLACES.reduce((n,p)=>n+p.sources.length,0)*0.5/PLACES.length)} min</p>
     ${progressBar()}
-    <div class="places">${CATS.map(cat=>{ const ps=L.filter(o=>o.p.cat===cat); return ps.length?`<p class="cat-title">${cat}</p>`+ps.map(({p,i})=>`<button class="place-pick${doneCount(p)===totalCount(p)?" complete":""}" data-go="p${i}"><span class="num">${L.findIndex(o=>o.i===i)+1}</span><span><b>${p.name}</b><small>${p.sub} · ${doneCount(p)}/${totalCount(p)} sensations · environ ${minutes(p)} min</small></span></button>`).join(""):""; }).join("")}</div>
+    <div class="places">${CATS.map(cat=>{ const ps=L.filter(o=>o.p.cat===cat); return ps.length?`<p class="cat-title">${cat}</p>`+ps.map(({p,i})=>`<button class="place-pick${doneCount(p)===totalCount(p)?" complete":""}" data-go="p${i}"><span class="num">${L.findIndex(o=>o.i===i)+1}</span><span><b>${p.name}</b><small>${p.sub} · ${doneCount(p)}/${totalCount(p)} sensations</small></span></button>`).join(""):""; }).join("")}</div>
     <div class="row">
       <button class="btn ghost sm" id="pick-edit">Modifier mes lieux (${L.length}/${PLACES.length})</button>
       ${anyDone?`<button class="btn ghost sm" data-go="${state.lastProfile||"fiche"}">Mon profil</button>`:""}
@@ -1369,7 +1422,7 @@ function viewList(anyDone){
 function progressBar(){
   const C = counts(myPlaces().map(o=>o.p)), tot = C.total, d = C.done;
   const rt = resumeTarget(), pl = planLeft(), st = pl ? `Ta séance du jour : encore environ ${fmtMin(pl)}` : sessionText(rt ? rt.o.i : undefined), more2 = upcoming().length>2;
-  return `<div class="progress"><span>${d} / ${tot} sensations explorées${extraNote(C)}</span><div class="track"><div class="fill" style="width:${tot?Math.round(d/tot*100):0}%;background:var(--teal)"></div></div></div>${st?`<p class="sess">${st}${more2&&remainText()?`<small>En tout, ${remainText()}.</small>`:""}</p>`:""}`;
+  return `<div class="progress"><span>${d} / ${tot} sensations explorées${extraNote(C)}</span><div class="track"><div class="fill" style="width:${tot?Math.round(d/tot*100):0}%;background:var(--teal)"></div></div></div>${st?`<p class="sess">${st}</p>`:""}`;
 }
 
 function spotPos(s, p){
@@ -1414,7 +1467,7 @@ function viewPlace(){
       <div class="scene-wrap${state.fit?" fit":""}"><div class="scene-frame" id="scene-frame"><div class="scene${doneCount(p)>0?" started":""}" style="${sceneRatio(p)}">${sceneSVG(p.scene)}${spotsHTML(p)}</div></div><button class="dots-btn" id="nodots" aria-pressed="false">Voir sans les points</button><button class="zoom-btn" id="zoom" aria-label="Agrandir la scène">⤢ Agrandir</button><button class="fit-btn" id="fit" aria-pressed="${!!state.fit}">${state.fit?"Agrandir la scène":"Voir toute la scène"}</button></div>
       <p class="scene-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré, couleur de ta réponse</span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
       <p class="muted-s mobile-hint">${state.fit?"Les points sont petits dans la scène entière : touche « Agrandir la scène », ou utilise la liste des sensations plus bas.":"Fais glisser l'image pour voir toute la scène. Tu peux aussi utiliser la liste des sensations, plus bas."}</p>`
-      : `<p style="color:var(--ink-2)">${p.sub}. L'illustration de ce lieu arrive bientôt. En attendant, chaque carte ci-dessous décrit une sensation possible dans ce lieu : choisis-en une pour l'explorer.</p></div>
+      : `<p style="color:var(--ink-2)">${p.sub}. ${(state.prefs||{}).noimg && (IMG[p.scene]||SCENE_SVG[p.scene]) ? "Chaque carte ci-dessous décrit" : "L'illustration de ce lieu arrive bientôt. En attendant, chaque carte ci-dessous décrit"} une sensation possible dans ce lieu : choisis-en une pour l'explorer.</p></div>
       <div class="src-cards" role="group" aria-label="Sensations de ce lieu">${[...new Set(p.sources.map(s=>s.sense))].map(k=>{ const ss=p.sources.filter(s=>s.sense===k); return ss.length?`<div class="src-group"><p class="src-sense"><span class="dot" style="background:${SENSES[k].c}"></span>${SENSES[k].label}</p>${ss.map(s=>{ const done=answered(s.id); const a=state.ans[s.id]; const r=a&&a.r!==undefined?reactOf(a.r):null; return `<button class="src-card${done?" done":""}" style="--c:${r?r.rc:SENSES[k].c}" data-sel="${s.id}" aria-pressed="${state.sel===s.id}"><b>${esc(s.name)}${done?" ✓":""}</b><small>${esc(s.d)}</small></button>`; }).join("")}</div>`:""; }).join("")}</div>`}
       <div class="card meter">
         <h3>Ce lieu pour toi</h3>
@@ -1497,6 +1550,7 @@ function viewSource(s, p){
   return `<span class="sense-tag" style="--c:${sense.c}"><span class="dot"></span>${sense.label}</span>${s.extra?'<span class="x-tag">ajoutée par toi</span>':""}
     <h3 id="src-title" tabindex="-1" style="font-size:1.25rem">${esc(s.name)}</h3>
     <p>${esc(s.d)}</p>
+    ${TTS_OK && (state.prefs||{}).tts ? `<button class="btn ghost sm tts-btn" id="tts" data-sid="${s.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Écouter</span></button>` : ""}
     ${tip}
     <div><p class="q">Comment tu vis cette sensation ?</p>
       <div class="reacts" style="margin-top:8px">${REACTS.map(r=>`<button class="react" style="--rc:${r.rc}" data-react="${r.v}" aria-pressed="${a.r===r.v}">${r.t}<small>${r.s}</small></button>`).join("")}</div>
@@ -1575,7 +1629,7 @@ function viewTuto(){
       <p>Pour te fixer un objectif court, ${ui("Préparer ma séance du jour")} te laisse choisir 1 à 3 lieux pour aujourd'hui.</p>`],
     ["Lis ta fiche", `<p>${ui("Mon profil")}, onglet ${ui("Ma fiche")}, rassemble ce que tu vis en ce moment : l'essentiel, tes sens en un coup d'œil, tes lieux du plus au moins chargé, et le détail sens par sens. Tu peux y noter ce qui t'aide à récupérer et tes signaux d'alerte, puis la copier, l'imprimer ou l'enregistrer en PDF.</p>`],
     ["Suis l'évolution dans le temps", `<p>L'onglet ${ui("Ma cartographie")} montre tes gênes prioritaires et tes sens sous forme de toiles. Enregistre un relevé, puis refais le parcours quelques semaines plus tard : à partir du deuxième relevé, tu vois ce qui reste stable et ce qui change.</p>`],
-    ["Règle l'affichage", `<p>Le bouton ${ui("Confort")}, en haut de l'écran, permet d'agrandir le texte, de réduire les animations, de renforcer le contraste, d'atténuer l'image des lieux et de choisir des couleurs claires ou sombres. Sur ordinateur, les touches 1 à 6 servent à répondre et Entrée à continuer.</p>`]
+    ["Règle l'affichage", `<p>Le bouton ${ui("Confort")}, en haut à droite, adapte l'affichage à ce qui te convient : taille et espacement du texte, contraste, couleurs douces, jeu sans images, écran épuré, une sensation à la fois, rappel de pause toutes les 20 minutes, lecture à voix haute. Sur ordinateur, les touches 1 à 6 servent à répondre et Entrée à continuer.</p>`]
   ];
   return `<section class="sheet help-sheet">
     ${helpTabs("tuto")}
@@ -1587,10 +1641,10 @@ function viewTuto(){
 function viewFaq(){
   const G = [
     ["Le jeu", [
-      ["À quoi sert ce jeu ?", "À repérer, lieu par lieu, ce qui te gêne, ce qui te fait du bien et ce qui te laisse neutre dans ton environnement sensoriel. Tu obtiens une fiche que tu peux garder pour toi ou partager avec qui tu veux."],
+      ["À quoi sert ce jeu ?", "À repérer, lieu par lieu, ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Tu obtiens une fiche que tu peux garder pour toi ou partager avec qui tu veux."],
       ["Est-ce un test ou un diagnostic ?", "Non. C'est un outil de repérage personnel, sans valeur diagnostique, et il ne remplace pas un bilan ni un accompagnement. Pour un diagnostic, il faut s'adresser à des professionnels formés à l'autisme de l'adulte."],
       ["Faut-il être autiste pour jouer ?", "Non. Le jeu a été pensé d'abord pour des adultes autistes, mais toute personne qui veut mieux connaître ses réactions sensorielles peut l'utiliser."],
-      ["Combien de temps ça prend ?", "Compte 6 à 10 minutes par lieu. 2 ou 3 lieux par séance, soit 20 à 30 minutes environ, c'est un bon rythme. Rien ne t'oblige à tout faire d'un coup."],
+      ["Combien de temps ça prend ?", "Compte environ 7 minutes par lieu, de 6 à 10 selon le lieu. 2 ou 3 lieux par séance, soit 15 à 30 minutes environ, c'est un bon rythme. Rien ne t'oblige à tout faire d'un coup."],
       ["Dois-je faire tous les lieux ?", "Non. Choisis seulement ceux qui font partie de ta vie en ce moment. Tu peux en ajouter ou en retirer à tout moment avec « Modifier mes lieux » ; retirer un lieu n'efface pas tes réponses."]
     ]],
     ["Répondre", [
@@ -1612,14 +1666,15 @@ function viewFaq(){
       ["Et au travail ?", "Si un aménagement t'aiderait, tu peux en parler au médecin du travail, qui peut le recommander. Avec une reconnaissance de handicap (par exemple une RQTH), l'employeur doit prendre les « mesures appropriées », sauf charge disproportionnée compte tenu des aides possibles (Code du travail, art. L5213-6). L'AGEFIPH peut participer au financement, sur avis du médecin du travail. Parler ou non de ton fonctionnement reste ton choix."]
     ]],
     ["Tes données", [
-      ["Où sont enregistrées mes réponses ?", "Dans ce navigateur, sur cet appareil. Elles ne sont envoyées nulle part."],
-      ["Je change d'appareil ou de navigateur.", "Tes réponses ne te suivent pas. Avant de changer, copie ou imprime ta fiche. En navigation privée, elles sont en général effacées quand tu fermes la fenêtre."],
-      ["Comment tout effacer ?", "Dans « Ma fiche », tout en bas, « Effacer toutes mes données ». Le jeu te demande de confirmer. Sur un appareil partagé, pense à le faire à la fin, après avoir copié ou imprimé ta fiche."]
+      ["Où sont enregistrées mes réponses ?", "Dans ce navigateur, sur cet appareil. Elles ne sont envoyées nulle part. Le fichier de sauvegarde, si tu en crées un, reste là où tu l'enregistres."],
+      ["Je change d'appareil ou de navigateur.", "Tes réponses ne te suivent pas toutes seules. Dans « Mes données », en bas de l'accueil ou de ta fiche, choisis « Sauvegarder dans un fichier ». Sur l'autre appareil, ouvre le jeu et choisis « Reprendre depuis un fichier ». En navigation privée, tes réponses sont en général effacées quand tu fermes la fenêtre : pense à les sauvegarder avant."],
+      ["Comment tout effacer ?", "Dans « Mes données », en bas de l'accueil ou de « Ma fiche », choisis « Effacer toutes mes données ». Le jeu te demande de confirmer. Sur un appareil partagé, pense à le faire à la fin, après avoir copié ou imprimé ta fiche."]
     ]],
     ["Confort et accessibilité", [
-      ["Le texte est trop petit, ou l'écran trop chargé.", "Le bouton « Confort », en haut de l'écran, permet d'agrandir le texte, de réduire les animations, de renforcer le contraste, d'atténuer l'image des lieux et de choisir des couleurs claires ou sombres. « Voir sans les points » montre l'image seule."],
+      ["Le texte est trop petit, ou l'écran trop chargé.", "Le bouton « Confort », en haut à droite, regroupe les réglages d'affichage : texte plus grand ou plus espacé, contraste renforcé, couleurs douces, image atténuée ou jeu sans images, écran épuré, une sensation à la fois, page qui ne bouge pas seule, couleurs claires ou sombres. Un bouton permet de revenir aux réglages d'origine."],
       ["Puis-je jouer au clavier ?", "Oui. Tab passe d'un élément à l'autre, Entrée ou Espace l'active. Sur une sensation, les touches 1 à 6 choisissent une réponse et Entrée passe à la suite. Échap ferme l'image agrandie et, sur téléphone, le volet de la sensation."],
       ["J'utilise un lecteur d'écran.", "Chaque point de l'image porte le nom de la sensation et indique ta réponse. La « Liste des sensations », sous l'image, donne accès aux mêmes sensations sous forme de liste."],
+      ["Je me fatigue vite.", "Dans « Confort », active « Me proposer une pause toutes les 20 min ». Un message discret te proposera une pause, sans rien bloquer. Tes réponses restent enregistrées."],
       ["Puis-je passer plus vite d'une sensation à l'autre ?", "Oui : dans « Confort », active « Passer seul à la sensation suivante ». Le jeu avance seul après ta réponse, sauf quand des pistes te sont proposées, et tu as un court délai pour rester."]
     ]]
   ];
@@ -1627,7 +1682,41 @@ function viewFaq(){
     ${helpTabs("faq")}
     <div class="sheet-head"><div><p class="eyebrow">Aide</p><h2 id="view-title" tabindex="-1">Questions fréquentes</h2><p class="role">Touche une question pour lire la réponse.</p></div></div>
     ${G.map(([g,qs])=>`<div class="faq-g"><h3>${g}</h3>${qs.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`).join("")}
-    <p class="note">Une autre question ? Ce jeu est un support de psychoéducation conçu par Thomas Leblanc, psychologue (leblancpsychologue.com).</p>
+    <p class="note">Une autre question ? Ce jeu est un support de psychoéducation conçu par Thomas Leblanc, psychologue (<a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a>).</p>
+  </section>${helpBottom()}`;
+}
+function hasData(){ const N=state.notes||{}; return Object.keys(state.ans||{}).length>0 || state.mine!==null || (state.pass||[]).length>0 || Object.keys(state.extra||{}).some(k=>(state.extra[k]||[]).length) || Object.values(N).some(v=>v && String(v).trim()); }
+function dataBlock(where){
+  const has = hasData(), anyDone = allSources().some(s=>answered(s.id));
+  const first = where==="fiche" ? `<button class="btn ghost sm" id="copy-erase">Copier ma fiche d'abord</button>` : (anyDone ? `<button class="btn ghost sm" data-go="fiche">Voir ma fiche d'abord</button>` : "");
+  const imp = state.importDraft;
+  return `<div class="card erase data-card">
+    <h3 id="data-h" tabindex="-1">Mes données</h3>
+    <p class="muted-s">Tes réponses, tes notes, tes pistes et tes relevés sont gardés dans ce navigateur, sur cet appareil. Pour les retrouver sur un autre ordinateur ou un autre navigateur, sauvegarde-les dans un fichier, puis reprends-les depuis ce fichier.</p>
+    ${imp ? `<p><b>Remplacer tes données actuelles par celles du fichier${imp.date?` du ${fmtLong(imp.date)}`:""} ?</b> Tes réponses actuelles seront perdues, sauf si tu les as sauvegardées.</p><div class="row"><button class="btn danger sm" id="import-yes">Oui, remplacer</button><button class="btn sm" id="import-no">Non</button></div>`
+      : `<div class="row">${has?`<button class="btn ghost sm" id="export">Sauvegarder dans un fichier</button>`:""}<label class="btn ghost sm file-btn"><input type="file" id="import" accept=".json,application/json">Reprendre depuis un fichier</label></div>`}
+    <p class="toast data-msg" id="data-msg" role="status"${state.dataMsg?"":" hidden"}>${state.dataMsg||""}</p>
+    ${has ? `<p class="muted-s">Sur un appareil partagé (cabinet, ordinateur familial), efface tes données quand tu as terminé, après avoir sauvegardé, copié ou imprimé ta fiche.</p>
+    ${state.confirmDel==="all"?(()=>{ const n=(state.pass||[]).length; return `<p><b>Tout effacer : tes réponses, tes notes${n===0?" et tes pistes":n===1?", tes pistes et ton relevé":", tes pistes et tes "+n+" relevés"}. Il n'y aura pas de retour possible.</b></p><div class="row">${first}<button class="btn danger sm" id="erase-yes">Oui, tout effacer</button><button class="btn sm" id="erase-no">Non</button></div>`; })():`<button class="btn ghost sm" id="erase" style="align-self:flex-start">Effacer toutes mes données</button>`}` : ""}
+  </div>`;
+}
+function viewLegal(){
+  const L = (h, t) => `<a class="site-link" href="${h}" target="_blank" rel="noopener">${t}<span class="sr-only"> (nouvel onglet)</span></a>`;
+  return `<section class="sheet help-sheet legal">
+    <div class="sheet-head"><div><p class="eyebrow">Informations</p><h2 id="view-title" tabindex="-1">Mentions légales et confidentialité</h2></div></div>
+    <div class="legal-g"><h3>Éditeur</h3>
+      <p>Thomas Leblanc, psychologue, entrepreneur individuel<br>Clermont-Ferrand (63)<br>Contact : ${L("https://leblancpsychologue.com/prendre-rdv/","leblancpsychologue.com, page Contact")}</p>
+      <p>Directeur de la publication : Thomas Leblanc.</p></div>
+    <div class="legal-g"><h3>Profession réglementée</h3>
+      <p>Titre de psychologue, protégé par la loi n° 85-772 du 25 juillet 1985. Numéro RPPS : 10009903294.</p></div>
+    <div class="legal-g"><h3>Hébergeur</h3>
+      <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>${L("https://github.com","github.com")}</p></div>
+    <div class="legal-g"><h3>Confidentialité</h3>
+      <p>Le jeu n'utilise ni compte, ni cookie publicitaire, ni outil de mesure d'audience. Tes réponses, tes notes, tes relevés et tes réglages sont enregistrés uniquement dans ce navigateur, sur ton appareil, pour que tu puisses reprendre plus tard. Ils ne sont envoyés ni à Thomas Leblanc ni à personne d'autre.</p>
+      <p>Si tu crées un fichier de sauvegarde, il reste là où tu l'enregistres. Tu peux tout effacer à tout moment avec « Effacer toutes mes données », en bas de l'accueil ou de ta fiche.</p>
+      <p>Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour assurer la sécurité de son service. Ces données sont traitées par GitHub selon sa propre ${L("https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement","déclaration de confidentialité")}.</p></div>
+    <div class="legal-g"><h3>Usage du jeu</h3>
+      <p>Ce jeu est un support de psychoéducation et de repérage. Il ne pose aucun diagnostic et ne remplace ni un bilan ni un accompagnement.</p></div>
   </section>${helpBottom()}`;
 }
 function viewFiche(){
@@ -1678,11 +1767,7 @@ function viewFiche(){
   </div>
   <textarea id="copy-fallback" hidden readonly></textarea>
   ${printSheet(all, date)}
-  <div class="card erase">
-    <h3>Effacer mes données</h3>
-    <p class="muted-s">Tes réponses, tes notes, tes pistes et tes relevés sont gardés dans ce navigateur pour que tu puisses reprendre plus tard. Sur un appareil partagé (cabinet, ordinateur familial), efface-les quand tu as terminé, après avoir copié ou imprimé ta fiche.</p>
-    ${state.confirmDel==="all"?(()=>{ const n=(state.pass||[]).length; return `<p><b>Tout effacer : tes réponses, tes notes${n===0?" et tes pistes":n===1?", tes pistes et ton relevé":", tes pistes et tes "+n+" relevés"}. Il n'y aura pas de retour possible.</b></p><div class="row"><button class="btn ghost sm" id="copy-erase">Copier ma fiche d'abord</button><button class="btn danger sm" id="erase-yes">Oui, tout effacer</button><button class="btn sm" id="erase-no">Non</button></div>`; })():`<button class="btn ghost sm" id="erase" style="align-self:flex-start">Effacer toutes mes données</button>`}
-  </div>`;
+  ${dataBlock("fiche")}`;
 }
 
 /* Fiche imprimable : une mise en page à part, pensée pour le papier */
@@ -1995,21 +2080,37 @@ function focusKey(el){
   }
   return el.id ? "#"+CSS.escape(el.id) : null;
 }
+const TTS_OK = typeof window!=="undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
 function comfortHTML(){
   const P = state.prefs || {};
   const opt = (k, t, sub) => `<button class="check" role="checkbox" aria-checked="${!!P[k]}" data-pref="${k}"><span class="box"></span><span>${t}${sub?`<small>${sub}</small>`:""}</span></button>`;
   const th = P.theme==="light"||P.theme==="dark" ? P.theme : "auto";
   return `<div class="comfort" id="comfort" role="group" aria-labelledby="comfort-h">
     <div class="comfort-top"><p class="comfort-h" id="comfort-h">Confort d'affichage</p><button class="btn ghost sm" id="comfort-close">Fermer</button></div>
-    <div class="comfort-grid">
+    <div class="comfort-sec"><p class="comfort-s">Lecture</p><div class="comfort-grid">
       ${opt("big","Texte plus grand")}
-      ${opt("calm","Réduire les animations")}
+      ${opt("space","Texte plus espacé","lignes, lettres et mots plus aérés")}
       ${opt("contrast","Contraste renforcé")}
+      ${opt("alldesc","Toujours voir l'explication des réponses")}
+    </div></div>
+    <div class="comfort-sec"><p class="comfort-s">Images et couleurs</p><div class="comfort-grid">
+      ${opt("soft","Couleurs douces","moins vives et moins nombreuses")}
       ${opt("dim","Image des lieux atténuée")}
+      ${opt("noimg","Jouer sans les images","chaque lieu s'affiche en cartes")}
+    </div><div class="theme-row" role="group" aria-label="Couleurs de l'écran"><span class="muted-s">Couleurs :</span>${[["auto","Comme mon appareil"],["light","Clair"],["dark","Sombre"]].map(([k,t])=>`<button class="seg" data-theme-pick="${k}" aria-pressed="${th===k}">${t}</button>`).join("")}</div></div>
+    <div class="comfort-sec"><p class="comfort-s">Calme</p><div class="comfort-grid">
+      ${opt("calm","Réduire les animations")}
+      ${opt("noscroll","La page ne bouge pas seule","après une réponse, un message indique ce qui est apparu plus bas")}
+      ${opt("epure","Écran épuré","masque la légende, les « Bon à savoir » et les rappels")}
+      ${opt("focus","Une sensation à la fois","seulement la sensation en cours, sans l'image")}
+    </div></div>
+    <div class="comfort-sec"><p class="comfort-s">Rythme</p><div class="comfort-grid">
       ${opt("auto","Passer seul à la sensation suivante","après ta réponse, sauf quand des pistes te sont proposées")}
-    </div>
-    <div class="theme-row" role="group" aria-label="Couleurs de l'écran"><span class="muted-s">Couleurs :</span>${[["auto","Comme mon appareil"],["light","Clair"],["dark","Sombre"]].map(([k,t])=>`<button class="seg" data-theme-pick="${k}" aria-pressed="${th===k}">${t}</button>`).join("")}</div>
-    <p class="muted-s">Ces réglages restent sur cet appareil.</p>
+      ${opt("pause","Me proposer une pause toutes les 20 min")}
+      ${TTS_OK ? opt("tts","Lecture à voix haute","un bouton « Écouter » sur chaque sensation") : ""}
+    </div></div>
+
+    <div class="comfort-end"><p class="muted-s">Ces réglages restent sur cet appareil.</p><button class="btn ghost sm" id="prefs-reset"${Object.keys(P).length?"":" disabled"}>Revenir aux réglages d'origine</button></div>
   </div>`;
 }
 function render(opts={}){
@@ -2017,12 +2118,12 @@ function render(opts={}){
   const key = opts.focus || focusKey(document.activeElement);
   const pn0 = document.querySelector(".panel"), keep = pn0 && state.view==="place" && state._selR===state.sel ? pn0.scrollTop : 0;
   renderSteps(); renderComfort();
-  $main.innerHTML = state.view==="intro" ? viewIntro() : state.view==="fiche" ? viewFiche() : state.view==="carto" ? viewCarto() : state.view==="tuto" ? viewTuto() : state.view==="faq" ? viewFaq() : viewPlace();
+  $main.innerHTML = state.view==="intro" ? viewIntro() : state.view==="fiche" ? viewFiche() : state.view==="carto" ? viewCarto() : state.view==="tuto" ? viewTuto() : state.view==="faq" ? viewFaq() : state.view==="legal" ? viewLegal() : viewPlace();
   const pn1 = document.querySelector(".panel"); if(pn1 && keep) pn1.scrollTop = keep; if(pn1) pn1.classList.toggle("scrolled", pn1.scrollTop>4); state._selR = state.sel;
   document.body.classList.toggle("inner", state.view!=="intro" || state.mine!==null);
   addToc();
   document.body.classList.toggle("zoomed", !!state.zoom);
-  document.body.classList.toggle("sheet-open", state.view==="place" && !!state.sel && !state.zoom);
+  document.body.classList.toggle("sheet-open", state.view==="place" && !!state.sel && !state.zoom && !(state.prefs||{}).focus); document.body.classList.toggle("has-sel", state.view==="place" && !!state.sel);
   if(state.view==="place") requestAnimationFrame(()=>{ centerScene(); sizeHits(); });
   const el = key && document.querySelector(key.split(", ")[0]) || (key && document.querySelector(key));
   if(el) el.focus({preventScroll:true});
@@ -2108,7 +2209,8 @@ document.addEventListener("click", e=>{
     const msg = v>0 ? " Des pistes d'ajustement sont proposées juste en dessous." : v===-1 ? " Un encart est apparu juste en dessous." : v===-2 ? " Une idée de repère est proposée juste en dessous." : "";
     if(blk && kind(prev)!==kind(v)){
       blk.classList.remove("flash"); void blk.offsetWidth; blk.classList.add("flash");
-      (blk.querySelector(".q")||blk.firstElementChild||blk).scrollIntoView({behavior:SMOOTH, block:"nearest"});
+      if(!(state.prefs||{}).noscroll) (blk.querySelector(".q")||blk.firstElementChild||blk).scrollIntoView({behavior:SMOOTH, block:"nearest"});
+      else { const r=blk.getBoundingClientRect(), pn=document.querySelector(".panel"), pr=pn?pn.getBoundingClientRect():{bottom:innerHeight}; if(r.top > Math.min(innerHeight, pr.bottom)-40){ const d=document.querySelector(".react-desc")||document.querySelector(".panel .reacts"); if(d) d.insertAdjacentHTML("afterend", `<p class="below-hint">↓ Un bloc est apparu plus bas.</p>`); } }
     }
     announce(`Réponse enregistrée : ${reactOf(v).t}.${msg}`); return; }
   if(e.target.closest("[data-vary]") && state.sel){ const a=state.ans[state.sel]; if(a){ a.v=!a.v; save(); render(); } return; }
@@ -2214,6 +2316,63 @@ document.addEventListener("click", e=>{
   autoT = setTimeout(()=>{ autoT=null; if(state.view==="place" && state.sel===id && answered(id)){ goNext(); render({focus:"#src-title"}); toPanel(); } }, 1600);
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && state.comfortOpen){ state.comfortOpen=false; render({focus:"#comfort-btn"}); } });
+/* Sauvegarde et reprise des données par fichier */
+document.addEventListener("click", e=>{
+  if(e.target.closest("#export")){
+    save(); let raw=null; try{ raw = localStorage.getItem(STORE_KEY); }catch(err){}
+    const data = raw ? JSON.parse(raw) : {ver:24, ans:state.ans, notes:state.notes, extra:state.extra, mine:state.mine, seen:state.seen, pass:state.pass, last:state.last, today:state.today, prefs:state.prefs};
+    const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    try{ const u = URL.createObjectURL(new Blob([JSON.stringify({app:"mon-environnement-sensoriel", date:d.toISOString(), data}, null, 1)], {type:"application/json"}));
+      const a = document.createElement("a"); a.href=u; a.download="mon-environnement-sensoriel-"+k+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 2000);
+      state.dataMsg = "Fichier créé. Garde-le en lieu sûr : il contient tes réponses et tes notes."; }catch(err){ state.dataMsg = "Le fichier n'a pas pu être créé dans ce navigateur."; }
+    render({focus:"#export"}); return; }
+  if(e.target.closest("#import-no")){ state.importDraft=null; state.dataMsg=""; render({focus:"#data-h"}); return; }
+  if(e.target.closest("#import-yes")){ const D=state.importDraft; state.importDraft=null; useImport(D); return; }
+});
+function useImport(D){
+  const s = D.data; state.ans={}; state.extra={}; state.notes={recup:"",alerte:"",partage:"",journee:""}; state.mine=null; state.seen={}; state.pass=[]; state.last=null; state.today=null; state.prefs={};
+  applyData(s); state.pick=null; state.planEdit=null; state.confirmDel=null; state.sessionDone=[]; save();
+  state.dataMsg = "Tes données ont été reprises depuis le fichier."; render({focus:"#data-h"}); announce(state.dataMsg);
+}
+document.addEventListener("change", e=>{
+  if(e.target.id!=="import") return;
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  if(f.size > 2e6){ state.dataMsg="Ce fichier est trop lourd pour être une sauvegarde du jeu."; render({focus:"#data-h"}); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    let o=null; try{ o = JSON.parse(String(r.result), (k,v)=> typeof v==="string" ? v.replace(/[<>]/g,"") : v); }catch(err){}
+    const s = o && (o.data || o);
+    if(!s || typeof s!=="object" || !s.ans || typeof s.ans!=="object" || Array.isArray(s.ans)){ state.dataMsg="Ce fichier n'est pas une sauvegarde de ce jeu."; render({focus:"#data-h"}); return; }
+    const D = {data:s, date:(o.date && !isNaN(new Date(o.date))) ? o.date : null};
+    state.dataMsg="";
+    if(hasData()){ state.importDraft = D; render({focus:"#import-yes"}); } else useImport(D);
+  };
+  r.readAsText(f);
+});
+/* Confort : remise à zéro, lecture à voix haute, rappel de pause */
+document.addEventListener("click", e=>{
+  if(e.target.closest("#prefs-reset")){ state.prefs={}; save(); render({focus:"#comfort-h"}); announce("Réglages d'origine rétablis"); return; }
+  const tb = e.target.closest("#tts");
+  if(tb && TTS_OK){
+    const S = window.speechSynthesis;
+    if(S.speaking){ S.cancel(); tb.setAttribute("aria-pressed","false"); return; }
+    const s = sourcesOf(PLACES[state.place]).find(x=>x.id===tb.dataset.sid); if(!s) return;
+    const txt = [senseOf(s.sense).label, s.name, s.d, "Comment tu vis cette sensation ?"].concat(REACTS.map(r=>r.t+" : "+r.s)).join(". ");
+    const u = new SpeechSynthesisUtterance(txt); u.lang="fr-FR"; u.rate=0.95;
+    const v = S.getVoices().find(x=>/^fr/i.test(x.lang)); if(v) u.voice=v;
+    u.onend = u.onerror = ()=>{ const b=document.getElementById("tts"); if(b) b.setAttribute("aria-pressed","false"); };
+    tb.setAttribute("aria-pressed","true"); S.cancel(); S.speak(u); return; }
+  if(e.target.closest("#pause-go")){ document.getElementById("pause-toast")?.remove(); pauseAcc=0; go("intro"); state.pauseMsg=true; render({focus:"#list-title"}); return; }
+  if(e.target.closest("#pause-later")){ document.getElementById("pause-toast")?.remove(); pauseAcc=0; return; }
+});
+let pauseAcc = 0;
+setInterval(()=>{
+  if(document.hidden || !(state.prefs||{}).pause || state.view!=="place") return;
+  pauseAcc += 15;
+  if(pauseAcc >= 20*60 && !document.getElementById("pause-toast")){
+    document.body.insertAdjacentHTML("beforeend", `<div class="pause-toast" id="pause-toast" role="status"><p><b>Tu joues depuis 20 minutes.</b> Une pause ? Tes réponses sont enregistrées.</p><div class="row"><button class="btn sm" id="pause-go">Faire une pause</button><button class="btn ghost sm" id="pause-later">Continuer</button></div></div>`);
+  }
+}, 15000);
 let prevTheme = null;
 window.addEventListener("beforeprint", ()=>{
   prevTheme = document.documentElement.getAttribute("data-theme");
