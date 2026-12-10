@@ -1535,7 +1535,7 @@ function viewAccueil(){
     <div class="card"><details class="about-d"${state.aboutOpen?" open":""}><summary>Comprendre mon profil sensoriel</summary><div class="about-in">
       <p>Ton profil sensoriel décrit la façon dont ton système nerveux réagit aux stimulations de l'environnement. On parle d'hyperréactivité quand une stimulation est perçue comme intense ou envahissante, et d'hyporéactivité quand elle est à peine remarquée. La recherche sensorielle désigne le fait de rechercher une sensation parce qu'elle apaise, aide à se concentrer ou à se recharger.</p>
       <p>Ces trois façons de réagir peuvent coexister chez une même personne et changer selon le contexte, le sens, le lieu et le niveau de fatigue.</p>
-      <p>Pour chaque gêne, tu peux choisir des pistes : certaines dépendent de toi, d'autres du lieu ou d'une autre personne.</p>
+      <p>Pour chaque gêne, tu peux choisir des ajustements : certains dépendent de toi, d'autres du lieu ou d'une autre personne.</p>
       <details class="senses" ${state.sensesOpen?"open":""}><summary>Les 8 sens, en détail</summary><div class="sense-list">${Object.values(SENSES).map(s=>`<div class="sense-item"><span class="dot" style="background:${s.c}"></span><span><b>${s.label}</b><br>${s.info}</span></div>`).join("")}</div></details></div>
     <p class="wc-pro">Tu accompagnes des personnes (santé, emploi, social) ? <a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">En savoir plus sur ce jeu<span class="sr-only"> (nouvel onglet)</span></a></p>
     <details class="lp-data"${(state.dataOpen||state.confirmDel==="all"||state.importDraft||state.dataMsg)?" open":""}><summary>Tu as déjà commencé sur un autre appareil ?</summary>${dataBlock("accueil")}</details>
@@ -1695,7 +1695,7 @@ function viewSource(s, p){
   let after = "";
   if(a.r>0 || (a.r===-2 && s.sense==="intero" && s.adj.length)){
     const items = orderAdj(s.adj);
-    after = `<div><p class="q">${a.r>0?"Quels ajustements aimerais-tu essayer ?":"Un repère pour mieux le remarquer ?"}</p>${a.r>0?(()=>{ const t="Certaines pistes dépendent de toi, d'autres du lieu ou d'une demande à quelqu'un. Si rien ne peut changer ici, note une idée pour t'y préparer ou pour récupérer après."; return firstTime("adj", s.id) ? `<p class="muted-s">${t}</p>` : `<p class="muted-s">Ces pistes dépendent de toi, du lieu ou d'une autre personne.</p>${more(t)}`; })():""}<div class="adj-list" style="margin-top:8px">${items.map(o=>`<button class="check" role="checkbox" aria-checked="${!!(a.adj&&a.adj.includes(o.i))}" data-adj="${o.i}"><span class="box"></span><span>${esc(o.t)}${o.m?'<span class="mat-tag">matériel</span>':""}</span></button>`).join("")}${(a.custom||[]).map((t,i)=>`<button class="check" role="checkbox" aria-checked="true" data-cust="${i}" title="Retirer cette idée"><span class="box"></span><span>${esc(t)}<span class="custom-tag">ton idée</span></span></button>`).join("")}</div>
+    after = `<div><p class="q">${a.r>0?"Quels ajustements aimerais-tu essayer ?":"Un repère pour mieux le remarquer ?"}</p>${a.r>0?(()=>{ const t="Certains ajustements dépendent de toi, d'autres du lieu ou d'une demande à quelqu'un. Si rien ne peut changer ici, note une idée pour t'y préparer ou pour récupérer après."; return firstTime("adj", s.id) ? `<p class="muted-s">${t}</p>` : `<p class="muted-s">Ces ajustements dépendent de toi, du lieu ou d'une autre personne.</p>${more(t)}`; })():""}<div class="adj-list" style="margin-top:8px">${items.map(o=>`<button class="check" role="checkbox" aria-checked="${!!(a.adj&&a.adj.includes(o.i))}" data-adj="${o.i}"><span class="box"></span><span>${esc(o.t)}${o.m?'<span class="mat-tag">matériel</span>':""}</span></button>`).join("")}${(a.custom||[]).map((t,i)=>`<button class="check" role="checkbox" aria-checked="true" data-cust="${i}" title="Retirer cette idée"><span class="box"></span><span>${esc(t)}<span class="custom-tag">ton idée</span></span></button>`).join("")}</div>
       ${items.some(o=>o.m)?(()=>{ const t="« matériel » : demande un achat ou un équipement. Au travail, l'employeur peut le prendre en charge, parfois avec une aide de l'AGEFIPH : voir le volet « Au travail » de ta fiche."; return firstTime("mat", s.id) ? `<p class="mat-note">${t}</p>` : `<details class="more mat-more"><summary>« matériel » : en savoir plus</summary><p class="mat-note">${t}</p></details>`; })():""}
       <details class="add-d"${state.addOpen===s.id?" open":""}><summary>+ Ma propre idée</summary><form class="add-row" id="add-form"><input id="add-input" placeholder="Ajoute ta propre idée…" aria-label="Ajouter un ajustement personnel" maxlength="120"><button type="submit">Ajouter</button></form></details></div>`;
   } else if(a.r===-1){
@@ -1742,7 +1742,7 @@ function viewDone(p){
       const g=src.filter(s=>A(s).r>0).sort((a,b)=>A(b).r-A(a).r), r=src.filter(s=>A(s).r===-1);
       const k=[]; src.forEach(s=>{ (A(s).adj||[]).forEach(i=>k.push(s.adj[i])); (A(s).custom||[]).forEach(t=>k.push(t)); });
       const names=(arr,n)=>arr.slice(0,n).join(", ")+(arr.length>n?` et ${arr.length-n} autre${arr.length-n>1?"s":""}`:"");
-      const rows=[g.length?`<li><b>Ce qui te gêne le plus ici :</b> ${esc(names(g.map(s=>s.name),3))}</li>`:"", r.length?`<li><b>Ce qui te fait du bien :</b> ${esc(names(r.map(s=>s.name),3))}</li>`:"", k.length?`<li><b>Tes pistes :</b> ${esc(names(k,2))}</li>`:""].filter(Boolean);
+      const rows=[g.length?`<li><b>Ce qui te gêne le plus ici :</b> ${esc(names(g.map(s=>s.name),3))}</li>`:"", r.length?`<li><b>Ce qui te fait du bien :</b> ${esc(names(r.map(s=>s.name),3))}</li>`:"", k.length?`<li><b>Tes ajustements :</b> ${esc(names(k,2))}</li>`:""].filter(Boolean);
       return rows.length ? `<ul class="recap">${rows.join("")}</ul><p>Tout est enregistré dans ta fiche.</p>` : `<p>Tu sais maintenant ce qui compte pour toi ici. Tout est enregistré dans ta fiche.</p>`; })()}
     ${pause?`<p class="note"><b>Tu as exploré ${state.sessionDone.length} lieux aujourd'hui.</b> Si tu en ressens le besoin, c'est un bon moment pour une pause. Tes réponses restent là.</p>`:`<p class="note">Tu peux choisir un autre lieu, ou t'arrêter ici et reprendre plus tard : tes réponses restent là.</p>`}
     <div class="done-main"><button class="btn" data-go="intro">Retour aux lieux</button></div>
@@ -1769,7 +1769,7 @@ function essentiel(all){
   return `<div class="essentiel"><h3>L'essentiel</h3><div class="ess-cols">
     ${col("Ce qui me gêne le plus", gene.slice(0,MAX).map(li).join("")+tail(gene.length), "Rien de noté pour l'instant.")}
     ${col("Ce qui me fait du bien", good.slice(0,MAX).map(li).join("")+tail(good.length), "Rien de noté pour l'instant.")}
-    ${col("Mes pistes choisies", picks.slice(0,MAX).map(t=>`<li class="pk">${esc(t)}</li>`).join("")+tail(picks.length), "Aucune piste choisie pour l'instant.")}
+    ${col("Mes ajustements choisis", picks.slice(0,MAX).map(t=>`<li class="pk">${esc(t)}</li>`).join("")+tail(picks.length), "Aucun ajustement choisi pour l'instant.")}
   </div></div>`;
 }
 /* ---------- Aide : tutoriel et questions fréquentes ---------- */
@@ -1787,7 +1787,7 @@ function viewTuto(){
     ["Dis comment tu vis chaque sensation", `<p>Choisis la réponse qui correspond à une journée habituelle pour toi.</p>
       <ul class="tuto-reacts">${REACTS.map(r=>`<li style="--rc:${r.rc}"><b>${r.t}</b><span>${r.s}.</span></li>`).join("")}</ul>
       <p>Si ça change selon la fatigue ou le moment, coche aussi ${ui("Ça dépend des jours")}. Pour changer d'avis, touche une autre réponse ; touche à nouveau ta réponse pour la retirer. Si tu ne veux pas répondre, ${ui("Passer →")} laisse la sensation de côté : tu pourras y revenir.</p>`],
-    ["Choisis des pistes, si tu le souhaites", `<p>Quand une sensation te gêne, le jeu propose des pistes d'ajustement. Coche celles que tu aimerais essayer : certaines dépendent de toi, d'autres du lieu ou d'une autre personne. L'étiquette ${ui("matériel")} signale un achat ou un équipement. Tu peux aussi écrire ta propre piste avec ${ui("+ Ma propre idée")}.</p>`],
+    ["Choisis des ajustements, si tu le souhaites", `<p>Quand une sensation te gêne, le jeu propose des ajustements. Coche ceux que tu aimerais essayer : certaines dépendent de toi, d'autres du lieu ou d'une autre personne. L'étiquette ${ui("matériel")} signale un achat ou un équipement. Tu peux aussi écrire ton propre ajustement avec ${ui("+ Ma propre idée")}.</p>`],
     ["Ajoute ce qui manque", `<p>Une sensation que tu vis dans ce lieu n'est pas proposée ? Utilise ${ui("+ Ajouter une sensation")} : décris-la en quelques mots, choisis le sens concerné (ou « Je ne sais pas ») et dis comment tu la vis. Tu peux en ajouter 3 par lieu.</p>`],
     ["Avance à ton rythme", `<p>À la fin d'un lieu, ${ui("Retour aux lieux")} te ramène à la liste pour en choisir un autre. À tout moment, ${ui("← Les lieux")}, en haut de l'écran, fait la même chose, tout comme le bouton « retour » de ton téléphone. Tu peux aussi choisir ${ui("Faire une pause")}. Tes réponses restent enregistrées : au retour, le statut de chaque lieu te montre où tu en étais.</p>`],
     ["Lis ta fiche", `<p>${ui("Mon profil")}, onglet ${ui("Ma fiche")}, rassemble ce que tu vis en ce moment : ton avancée dans les lieux, l'essentiel, tes sens en un coup d'œil, tes lieux du plus au moins chargé, et le détail sens par sens. Tu peux y noter ce qui t'aide à récupérer et tes signaux d'alerte, puis la copier, l'imprimer ou l'enregistrer en PDF.</p>`],
@@ -1816,7 +1816,7 @@ function viewFaq(){
       ["Quand choisir « Je ne vis pas cette situation » ?", "Quand la situation ne fait pas partie de ton quotidien (par exemple, tu ne prends jamais ce transport). Elle n'apparaît alors ni dans ta fiche ni dans le niveau du lieu."],
       ["Je me suis trompé·e de réponse.", "Touche une autre réponse : elle remplace la première. Touche à nouveau la réponse choisie pour la retirer. Tu peux revenir sur n'importe quelle sensation, même dans un lieu terminé."],
       ["Une sensation qui me concerne n'est pas proposée.", "Utilise « + Ajouter une sensation » dans le lieu concerné. Tu peux en ajouter 3 par lieu, de 100 caractères au plus."],
-      ["Dois-je cocher des pistes d'ajustement ?", "Non, c'est facultatif. Les pistes cochées apparaissent dans ta fiche, sous « Mes pistes choisies » et « À essayer »."]
+      ["Dois-je cocher des ajustements ?", "Non, c'est facultatif. Les ajustements cochés apparaissent dans ta fiche, sous « Mes ajustements choisis » et « À essayer »."]
     ]],
     ["Tes résultats", [
       ["Que veut dire le niveau d'un lieu ?", "C'est un repère calculé à partir de tes réponses dans ce lieu, de « Rien de gênant repéré » à « Très chargé pour toi ». Il s'affiche à partir de 5 réponses. Ce n'est pas une mesure : le bouton « ? » à côté du niveau explique le calcul."],
@@ -1838,7 +1838,7 @@ function viewFaq(){
       ["Puis-je jouer au clavier ?", "Oui. Tab passe d'un élément à l'autre, Entrée ou Espace l'active. Sur une sensation, les touches 1 à 6 choisissent une réponse et Entrée passe à la suite. Échap ferme l'image agrandie et, sur téléphone, le volet de la sensation."],
       ["J'utilise un lecteur d'écran.", "Chaque point de l'image porte le nom de la sensation et indique ta réponse. La « Liste des sensations », sous l'image, donne accès aux mêmes sensations sous forme de liste."],
       ["Je me fatigue vite.", "Dans « Confort », active « Me proposer une pause toutes les 20 min ». Un message discret te proposera une pause, sans rien bloquer. Tes réponses restent enregistrées."],
-      ["Puis-je passer plus vite d'une sensation à l'autre ?", "Oui : dans « Confort », active « Passer seul à la sensation suivante ». Le jeu avance seul après ta réponse, sauf quand des pistes te sont proposées, et tu as un court délai pour rester."]
+      ["Puis-je passer plus vite d'une sensation à l'autre ?", "Oui : dans « Confort », active « Passer seul à la sensation suivante ». Le jeu avance seul après ta réponse, sauf quand des ajustements te sont proposés, et tu as un court délai pour rester."]
     ]]
   ];
   return `<section class="sheet help-sheet">
@@ -1855,12 +1855,12 @@ function dataBlock(where){
   const imp = state.importDraft;
   return `<div class="card erase data-card">
     <h3 id="data-h" tabindex="-1">Mes données</h3>
-    <p class="muted-s">Tes réponses, tes notes, tes pistes et tes relevés sont gardés dans ce navigateur, sur cet appareil. Pour les retrouver sur un autre ordinateur ou un autre navigateur, sauvegarde-les dans un fichier, puis reprends-les depuis ce fichier.</p>
+    <p class="muted-s">Tes réponses, tes notes, tes ajustements et tes relevés sont gardés dans ce navigateur, sur cet appareil. Pour les retrouver sur un autre ordinateur ou un autre navigateur, sauvegarde-les dans un fichier, puis reprends-les depuis ce fichier.</p>
     ${imp ? `<p><b>Remplacer tes données actuelles par celles du fichier${imp.date?` du ${fmtLong(imp.date)}`:""} ?</b> Tes réponses actuelles seront perdues, sauf si tu les as sauvegardées.</p><div class="row"><button class="btn danger sm" id="import-yes">Oui, remplacer</button><button class="btn sm" id="import-no">Non</button></div>`
       : `<div class="row">${has?`<button class="btn ghost sm" id="export">Sauvegarder dans un fichier</button>`:""}<label class="btn ghost sm file-btn"><input type="file" id="import" accept=".json,application/json">Reprendre depuis un fichier</label></div>`}
     <p class="toast data-msg" id="data-msg" role="status"${state.dataMsg?"":" hidden"}>${state.dataMsg||""}</p>
     ${has ? `<p class="muted-s">Sur un appareil partagé (cabinet, ordinateur familial), efface tes données quand tu as terminé, après avoir sauvegardé, copié ou imprimé ta fiche.</p>
-    ${state.confirmDel==="all"?(()=>{ const n=(state.pass||[]).length; return `<p><b>Tout effacer : tes réponses, tes notes${n===0?" et tes pistes":n===1?", tes pistes et ton relevé":", tes pistes et tes "+n+" relevés"}. Il n'y aura pas de retour possible.</b></p><div class="row">${first}<button class="btn danger sm" id="erase-yes">Oui, tout effacer</button><button class="btn sm" id="erase-no">Non</button></div>`; })():`<button class="btn ghost sm" id="erase" style="align-self:flex-start">Effacer toutes mes données</button>`}` : ""}
+    ${state.confirmDel==="all"?(()=>{ const n=(state.pass||[]).length; return `<p><b>Tout effacer : tes réponses, tes notes${n===0?" et tes ajustements":n===1?", tes ajustements et ton relevé":", tes ajustements et tes "+n+" relevés"}. Il n'y aura pas de retour possible.</b></p><div class="row">${first}<button class="btn danger sm" id="erase-yes">Oui, tout effacer</button><button class="btn sm" id="erase-no">Non</button></div>`; })():`<button class="btn ghost sm" id="erase" style="align-self:flex-start">Effacer toutes mes données</button>`}` : ""}
   </div>`;
 }
 function viewLegal(){
@@ -1960,7 +1960,7 @@ function printSheet(all, date){
       <div class="pc good"><h3>Ce qui me fait du bien</h3>${list(res,"Rien de noté")}</div>
       <div class="pc low"><h3>Ce que je perçois peu</h3>${list(hypo,"Rien de noté")}</div>
     </div>
-    <h2>Mes pistes d'ajustement</h2>
+    <h2>Mes ajustements</h2>
     ${adj.length ? `<ul class="pa">${adj.map(([t,s])=>`<li><span class="bx"></span><span>${esc(t)} <em>pour : ${esc(s.name.toLowerCase())}</em></span></li>`).join("")}</ul>` : `<p class="pe">Aucun ajustement choisi pour l'instant.</p>`}
     <div class="pc pw"><p><b>Au travail.</b> Si un aménagement t'aiderait, tu peux en parler au médecin du travail, qui peut le recommander. Si tu as une reconnaissance de handicap (par exemple une RQTH), l'employeur doit prendre les « mesures appropriées », sauf si la charge est disproportionnée compte tenu des aides possibles (Code du travail, art. L5213-6). L'AGEFIPH peut participer au financement, sur avis du médecin du travail. Parler ou non de ton fonctionnement (autisme, TDAH ou autre) reste ton choix.</p></div>
     <h2>Mes repères</h2>
@@ -2124,7 +2124,7 @@ function viewCarto(){
     return {s:idx[id], a, score:(a.r===2?100:0)+reg*10+(a.v?0:1), reg, strongAll}; }).sort((x,y)=>y.score-x.score).slice(0,3);
   const chantiers = cand.length ? `<ol class="chantiers">${cand.map(({s,a,reg,strongAll})=>{
       const cur = state.ans[s.id]||{}; const adj = (cur.adj||[]).map(i=>s.adj[i]).concat(cur.custom||[])[0];
-      return `<li><span class="dot" style="background:${senseOf(s.sense).c}"></span><span><b>${esc(s.name)}</b><small>${esc(s.place)} · ${esc(senseOf(s.sense).label)} · ${a.r===2?"te gêne beaucoup":"te gêne un peu"}${strongAll?" à chaque relevé":P.length>1&&reg>1?` dans ${reg} relevés`:""}${a.v?" · selon les jours":""}</small>${adj?`<small class="try">Piste choisie : ${esc(adj)}</small>`:""}</span></li>`; }).join("")}</ol>`
+      return `<li><span class="dot" style="background:${senseOf(s.sense).c}"></span><span><b>${esc(s.name)}</b><small>${esc(s.place)} · ${esc(senseOf(s.sense).label)} · ${a.r===2?"te gêne beaucoup":"te gêne un peu"}${strongAll?" à chaque relevé":P.length>1&&reg>1?` dans ${reg} relevés`:""}${a.v?" · selon les jours":""}</small>${adj?`<small class="try">Ajustement choisi : ${esc(adj)}</small>`:""}</span></li>`; }).join("")}</ol>`
     : `<p class="muted-s">Rien ne te gêne pour l'instant dans tes réponses.</p>`;
 
   /* Ce qui revient d'un lieu à l'autre, sens par sens */
@@ -2177,7 +2177,7 @@ function viewCarto(){
   const draft = state.ctxDraft || (state.ctxDraft=[]);
   const saveHTML = !nCur ? `<p class="muted-s">Explore au moins un lieu pour pouvoir enregistrer un relevé.</p>`
     : saved ? `<p class="muted-s">Tes réponses actuelles sont enregistrées dans le relevé du ${fmtLong(last.d)}.</p>
-        <p class="muted-s">Pour refaire le parcours dans quelques semaines, commence un nouveau relevé. Tes réponses repartent de zéro. Tes pistes d'ajustement, tes notes et tes relevés précédents sont gardés.</p>
+        <p class="muted-s">Pour refaire le parcours dans quelques semaines, commence un nouveau relevé. Tes réponses repartent de zéro. Tes ajustements, tes notes et tes relevés précédents sont gardés.</p>
         ${state.confirmDel==="newpass"?`<p class="muted-s"><b>Vider tes réponses actuelles pour repartir de zéro ?</b></p><div class="row"><button class="btn ghost sm" id="newpass-yes">Oui, commencer</button><button class="btn sm" id="newpass-no">Non</button></div>`:`<button class="btn ghost" id="newpass" style="align-self:flex-start">Commencer un nouveau relevé</button>`}`
     : P.length>=MAX_PASS ? `<p class="muted-s">Tu as atteint ${MAX_PASS} relevés. Supprime un relevé ancien pour enregistrer celui-ci.</p>`
     : `<p class="muted-s">Enregistre tes réponses actuelles avec la date du jour : ${plural(nCur,"sensation explorée","sensations explorées")}${(()=>{ const k=Object.values(cur).filter(a=>a.r===NA).length; return k?`, dont ${naNote(k)}`:""; })()}. Coche ce qui a marqué la période : ça aidera à lire les différences d'un relevé à l'autre. C'est facultatif.</p>
@@ -2270,7 +2270,7 @@ function comfortHTML(){
       ${opt("focus","Une sensation à la fois","seulement la sensation en cours, sans l'image")}
     </div></div>
     <div class="comfort-sec"><p class="comfort-s">Rythme</p><div class="comfort-grid">
-      ${opt("auto","Passer seul à la sensation suivante","après ta réponse, sauf quand des pistes te sont proposées")}
+      ${opt("auto","Passer seul à la sensation suivante","après ta réponse, sauf quand des ajustements te sont proposés")}
       ${opt("pause","Me proposer une pause toutes les 20 min")}
       ${TTS_OK ? opt("tts","Lecture à voix haute","un bouton « Écouter » sur chaque sensation") : ""}
     </div></div>
@@ -2371,7 +2371,7 @@ document.addEventListener("click", e=>{
     state.ans[state.sel]=a; const src=sourcesOf(PLACES[state.place]).find(x=>x.id===state.sel); if(src && TIPS[src.sense] && !state.seen[src.sense]){ state.seen[src.sense]=1; state.tipFor=src.id; } save(); render();
     const kind = x => x===undefined ? "none" : x>0 ? "adj" : String(x);
     const blk = document.getElementById("src-after");
-    const msg = v>0 ? " Des pistes d'ajustement sont proposées juste en dessous." : v===-1 ? " Un encart est apparu juste en dessous." : v===-2 ? " Une idée de repère est proposée juste en dessous." : "";
+    const msg = v>0 ? " Des ajustements sont proposés juste en dessous." : v===-1 ? " Un encart est apparu juste en dessous." : v===-2 ? " Une idée de repère est proposée juste en dessous." : "";
     if(blk && kind(prev)!==kind(v)){
       blk.classList.remove("flash"); void blk.offsetWidth; blk.classList.add("flash");
       if(!(state.prefs||{}).noscroll) (blk.querySelector(".q")||blk.firstElementChild||blk).scrollIntoView({behavior:SMOOTH, block:"nearest"});
@@ -2588,7 +2588,7 @@ document.addEventListener("input", e=>{
 function openEraseModal(){
   closeEraseModal();
   const n = (state.pass||[]).length;
-  const what = n===0 ? "tes réponses, tes notes et tes pistes" : n===1 ? "tes réponses, tes notes, tes pistes et ton relevé" : `tes réponses, tes notes, tes pistes et tes ${n} relevés`;
+  const what = n===0 ? "tes réponses, tes notes et tes ajustements" : n===1 ? "tes réponses, tes notes, tes ajustements et ton relevé" : `tes réponses, tes notes, tes ajustements et tes ${n} relevés`;
   document.body.insertAdjacentHTML("beforeend", `<div class="erase-modal" id="erase-modal"><div class="erase-box" role="alertdialog" aria-modal="true" aria-labelledby="erase-mt" aria-describedby="erase-md">
     <h2 id="erase-mt">Effacer toutes tes données ?</h2>
     <p id="erase-md">Cela supprime de cet appareil ${what}. Il n'y aura pas de retour possible.</p>
