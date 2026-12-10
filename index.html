@@ -870,8 +870,12 @@ header.topbar .comfort-toggle{min-height:40px}
 html.dim .wc-vis,html.dim .pc-img{filter:brightness(.75) saturate(.65)}
 @media (max-width:620px){
   .wc-steps{grid-template-columns:1fr;gap:8px}
-  .wc-steps li{padding:10px 12px}
-  .wc-vis{display:none}
+  .wc-steps li{padding:10px;flex-direction:row;align-items:center;gap:12px;position:relative}
+  .wc-vis{width:84px;flex:none;aspect-ratio:4/3;border-radius:8px}
+  .wc-steps li:has(.wc-vis) .wc-n{position:absolute;left:4px;top:4px;width:24px;height:24px;font-size:.8rem;box-shadow:0 0 0 2px var(--surface)}
+  .wc-pin{width:16px;height:16px;border-width:2px}
+  .wc-reacts{padding:7px;gap:5px}
+  .wc-reacts i{font-size:0;height:11px;padding:0;border-width:1.5px;border-left-width:14px;border-radius:5px}
   .btn.wc-go{align-self:stretch}
 }
 .lieux-page{display:flex;flex-direction:column;gap:18px}
@@ -927,6 +931,7 @@ html.p-noimg .pc-img,html.p-noimg .wc-vis{display:none!important}
 .erase-btns .btn{flex:1 1 160px}
 .erase-box .linkbtn{align-self:center}
 html.modal-open,html.modal-open body{overflow:hidden}
+h2#view-title:focus{outline:none}
 @media print{ .erase-modal{display:none!important} }
 </style>
 </head>
