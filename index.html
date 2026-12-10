@@ -918,6 +918,16 @@ html.dim .wc-vis,html.dim .pc-img{filter:brightness(.75) saturate(.65)}
 .pc-cat[open] > .pc-grid{margin-top:10px}
 
 html.p-noimg .pc-img,html.p-noimg .wc-vis{display:none!important}
+
+.erase-modal{position:fixed;inset:0;z-index:2000;background:rgba(15,25,30,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.erase-box{background:var(--surface);color:var(--ink);border-radius:16px;max-width:440px;width:100%;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.erase-box h2{margin:0;font-size:1.25rem}
+.erase-box p{margin:0}
+.erase-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.erase-btns .btn{flex:1 1 160px}
+.erase-box .linkbtn{align-self:center}
+html.modal-open,html.modal-open body{overflow:hidden}
+@media print{ .erase-modal{display:none!important} }
 </style>
 </head>
 <body>
@@ -2379,9 +2389,9 @@ document.addEventListener("click", e=>{
   if(e.target.closest("[data-xdelno]")){ state.confirmDel=null; render(); return; }
   const xy = e.target.closest("[data-xdelyes]");
   if(xy){ const p=PLACES[state.place]; const id=xy.dataset.xdelyes; state.extra[p.id]=(state.extra[p.id]||[]).filter(o=>o.id!==id); delete state.ans[id]; state.sel=null; state.confirmDel=null; save(); render(); return; }
-  if(e.target.closest("#erase")){ state.confirmDel="all"; render({focus:"#erase-no"}); return; }
-  if(e.target.closest("#erase-no")){ state.confirmDel=null; render({focus:"#erase"}); return; }
-  if(e.target.closest("#erase-yes")){ state.ans={}; state.extra={}; state.notes={recup:"",alerte:"",partage:"",journee:""}; state.mine=null; state.seen={}; state.pass=[]; state.ctxDraft=[]; state.ctxOther=""; state.sessionDone=[]; state.confirmDel=null; state.today=null; state.planEdit=null; state.last=null; state.prefs={}; state.welcomed=false; state.closedCats=[]; state.mig={}; state.dataOpen=false; state.dataMsg=""; try{ localStorage.removeItem(STORE_KEY); }catch(err){} go("accueil"); return; }
+  if(e.target.closest("#erase")){ openEraseModal(); return; }
+  if(e.target.closest("#erase-no") || e.target.id==="erase-modal"){ closeEraseModal(); const b=document.getElementById("erase"); if(b) b.focus(); return; }
+  if(e.target.closest("#erase-yes")){ closeEraseModal(); state.ans={}; state.extra={}; state.notes={recup:"",alerte:"",partage:"",journee:""}; state.mine=null; state.seen={}; state.pass=[]; state.ctxDraft=[]; state.ctxOther=""; state.sessionDone=[]; state.confirmDel=null; state.today=null; state.planEdit=null; state.last=null; state.prefs={}; state.welcomed=false; state.closedCats=[]; state.mig={}; state.dataOpen=false; state.dataMsg=""; try{ localStorage.removeItem(STORE_KEY); }catch(err){} go("accueil"); return; }
   if(e.target.closest("#print")){ render(); try{ window.print(); }catch(err){} return; }
   if(e.target.id==="copy" || e.target.id==="copy-erase"){
     const txt = ficheText(); const t=document.getElementById("toast");
@@ -2569,6 +2579,27 @@ document.addEventListener("input", e=>{
   if(n){ state.notes[n]=e.target.value; save(); }
 });
 
+/* v26 : confirmation de l'effacement dans une fenêtre au centre de l'écran (ordinateur et téléphone) */
+function openEraseModal(){
+  closeEraseModal();
+  const n = (state.pass||[]).length;
+  const what = n===0 ? "tes réponses, tes notes et tes pistes" : n===1 ? "tes réponses, tes notes, tes pistes et ton relevé" : `tes réponses, tes notes, tes pistes et tes ${n} relevés`;
+  document.body.insertAdjacentHTML("beforeend", `<div class="erase-modal" id="erase-modal"><div class="erase-box" role="alertdialog" aria-modal="true" aria-labelledby="erase-mt" aria-describedby="erase-md">
+    <h2 id="erase-mt">Effacer toutes tes données ?</h2>
+    <p id="erase-md">Cela supprime de cet appareil ${what}. Il n'y aura pas de retour possible.</p>
+    <p class="muted-s">Pour les garder, sauvegarde-les d'abord dans un fichier.</p>
+    <div class="erase-btns"><button class="btn danger" id="erase-yes">Oui, tout effacer</button><button class="btn ghost" id="erase-no">Annuler</button></div>
+    <button class="linkbtn" id="export">Sauvegarder d'abord dans un fichier</button>
+  </div></div>`);
+  document.documentElement.classList.add("modal-open");
+  const c = document.getElementById("erase-no"); if(c) c.focus();
+}
+function closeEraseModal(){ const m=document.getElementById("erase-modal"); if(m) m.remove(); document.documentElement.classList.remove("modal-open"); }
+document.addEventListener("keydown", e=>{
+  const m = document.getElementById("erase-modal"); if(!m) return;
+  if(e.key==="Escape"){ e.preventDefault(); closeEraseModal(); const b=document.getElementById("erase"); if(b) b.focus(); return; }
+  if(e.key==="Tab"){ const f=[...m.querySelectorAll("button")]; const i=f.indexOf(document.activeElement); if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+}, true);
 /* v26 : le bloc « Mes données » reste ouvert pendant qu'on s'en sert */
 document.addEventListener("toggle", e=>{ const d=e.target; if(d.classList && d.classList.contains("lp-data")) state.dataOpen=d.open; }, true);
 /* v26 : catégories de lieux repliables, état mémorisé */
