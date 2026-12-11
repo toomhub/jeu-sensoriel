@@ -852,7 +852,7 @@ header.topbar .comfort-toggle{min-height:40px}
 .wc-credit{font-size:.85rem;color:var(--muted)}
 .wc-credit .fsep{margin:0 .45em}
 .wc-tag{font-weight:700;color:var(--ink-2)}
-.wc-steps{list-style:none;margin:6px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wc-steps{list-style:none;margin:6px 0 2px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .wc-steps li{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--surface)}
 .wc-row{display:flex;gap:10px;align-items:flex-start}
 .wc-row > span:last-child{display:flex;flex-direction:column;gap:2px}
@@ -933,6 +933,20 @@ html.p-noimg .pc-img,html.p-noimg .wc-vis{display:none!important}
 html.modal-open,html.modal-open body{overflow:hidden}
 h2#view-title:focus{outline:none}
 @media print{ .erase-modal{display:none!important} }
+
+.wc-adj{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:10px 14px;background:var(--surface);border:1.5px dashed var(--line)}
+.wc-adj i{display:block;height:14px;position:relative;padding-left:22px}
+.wc-adj i::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;box-sizing:border-box;border:2px solid var(--teal);border-radius:4px;background:var(--surface)}
+.wc-adj i.on::before{background:var(--teal)}
+.wc-adj i.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.wc-adj i{background:linear-gradient(var(--line),var(--line)) 22px 50%/calc(100% - 22px) 5px no-repeat;border-radius:3px}
+@media (max-width:860px) and (min-width:621px){ .wc-steps{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:620px){ .wc-adj{padding:7px 9px;gap:5px} .wc-adj i{height:11px;padding-left:16px;background-position:16px 50%;background-size:calc(100% - 16px) 4px} .wc-adj i::before{width:11px;height:11px;border-width:1.5px;border-radius:3px} .wc-adj i.on::after{left:3px;top:1px;width:3px;height:6px;border-width:0 1.5px 1.5px 0} }
+
+@media (min-width:621px){ .wc-vis{aspect-ratio:auto;height:112px;box-sizing:border-box;overflow:hidden} .wc-reacts{gap:5px;padding:8px 10px} .wc-reacts i{padding:2px 8px} }
+
+.ui-chip{white-space:normal!important;max-width:100%;box-sizing:border-box}
+.wc-steps > li{min-width:0}
 </style>
 </head>
 <body>
@@ -952,7 +966,7 @@ h2#view-title:focus{outline:none}
   <footer>
     <p class="foot-line"><span class="fl">Conçu par Thomas Leblanc, psychologue</span><span class="fl"><a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a></span></p>
     <p class="foot-line"><span class="fl">Outil de repérage, sans diagnostic<span class="fsep">·</span>Version 26</span><span class="fl"><button class="linkbtn" data-go="tuto">Comment jouer</button><span class="fsep">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></span></p>
-    <p class="foot-line"><span class="fl"><button class="linkbtn" data-go="legal">Mentions légales et confidentialité</button></span></p>
+    <p class="foot-line"><span class="fl"><button class="linkbtn" data-go="accueil">Présentation du jeu</button><span class="fsep">·</span><button class="linkbtn" data-go="legal">Mentions légales et confidentialité</button></span></p>
     <details class="foot-more"><summary>À propos et sources</summary><p>Support de psychoéducation conçu par Thomas Leblanc, psychologue (<a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a>). Ce jeu t'aide à repérer ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Il ne pose aucun diagnostic et ne remplace pas un bilan ni un accompagnement. Tes réponses restent uniquement dans ce navigateur. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version 24.</p></details>
   </footer>
 </div>
@@ -1520,9 +1534,11 @@ function viewAccueil(){
   const steps = [
     [vis("parc"), "Choisis un lieu", "dans la liste, dans l'ordre que tu veux"],
     [vis("resto", '<i class="wc-pin"></i>'), "Touche un point de l'image", "chaque point signale une sensation possible"],
-    [img ? `<span class="wc-vis wc-reacts" aria-hidden="true">${R.map(r=>`<i style="--rc:${r.rc}">${r.t}</i>`).join("")}</span>` : "", "Dis comment tu la vis", "selon une journée habituelle pour toi"]
+    [img ? `<span class="wc-vis wc-reacts" aria-hidden="true">${R.map(r=>`<i style="--rc:${r.rc}">${r.t}</i>`).join("")}</span>` : "", "Dis comment tu la vis", "selon une journée habituelle pour toi"],
+    [img ? `<span class="wc-vis wc-adj" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>` : "", "Choisis des ajustements", "si tu le souhaites, pour ce qui te gêne"]
   ];
   return `<section class="welcome">
+    ${state.welcomed ? helpTabs("accueil") : ""}
     <div class="card wc-main">
       <h2 id="view-title" tabindex="-1">Ton profil sensoriel, lieu par lieu</h2>
       <p class="wc-credit">Conçu par Thomas Leblanc, psychologue<span class="fsep">·</span><a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a></p>
@@ -1773,7 +1789,7 @@ function essentiel(all){
   </div></div>`;
 }
 /* ---------- Aide : tutoriel et questions fréquentes ---------- */
-const helpTabs = cur => `<div class="ptabs no-print" role="group" aria-label="Aide">${[["tuto","Comment jouer","pas à pas"],["faq","Questions fréquentes","réponses courtes"]].map(([k,t,s])=>`<button data-go="${k}" aria-current="${k===cur?"page":"false"}">${t}<small>${s}</small></button>`).join("")}</div>`;
+const helpTabs = cur => `<div class="ptabs no-print" role="group" aria-label="Aide">${[["accueil","Présentation","le jeu en bref"],["tuto","Comment jouer","pas à pas"],["faq","Questions fréquentes","réponses courtes"]].map(([k,t,s])=>`<button data-go="${k}" aria-current="${k===cur?"page":"false"}">${t}<small>${s}</small></button>`).join("")}</div>`;
 const ui = t => `<span class="ui-chip">${t}</span>`;
 function helpBottom(){
   return `<div class="nav-bottom"><button class="btn" data-go="intro">← Retour aux lieux</button><button class="btn ghost" data-go="accueil">Revoir la présentation du jeu</button></div>`;
@@ -1805,7 +1821,7 @@ function viewFaq(){
   const G = [
     ["Le jeu", [
       ["À quoi sert ce jeu ?", "À repérer, lieu par lieu, ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Tu obtiens une fiche que tu peux garder pour toi ou partager avec qui tu veux."],
-      ["Est-ce un test ou un diagnostic ?", "Non. C'est un outil de repérage personnel, sans valeur diagnostique, et il ne remplace pas un bilan ni un accompagnement. Pour un diagnostic, il faut s'adresser à des professionnels formés à l'autisme de l'adulte."],
+      ["Est-ce un test ou un diagnostic ?", "Non. C'est un outil de repérage personnel, sans valeur diagnostique, et il ne remplace pas un bilan ni un accompagnement. Pour un diagnostic, il faut s'adresser à des professionnels formés à l'autisme."],
       ["Faut-il être autiste pour jouer ?", "Non. Le jeu a été pensé d'abord pour des adultes autistes, mais toute personne qui veut mieux connaître ses réactions sensorielles peut l'utiliser."],
       ["Combien de temps ça prend ?", "Compte environ 7 minutes par lieu, de 6 à 10 selon le lieu. 2 ou 3 lieux par session, soit 15 à 30 minutes environ, c'est un bon rythme. Rien ne t'oblige à tout faire d'un coup."],
       ["Dois-je faire tous les lieux ?", "Non. Fais seulement ceux qui font partie de ta vie en ce moment. Si certains ne te concernent pas, tu peux les masquer avec « Masquer des lieux qui ne me concernent pas », en bas de la page des lieux ; masquer un lieu n'efface pas tes réponses."]
