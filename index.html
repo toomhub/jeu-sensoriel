@@ -947,6 +947,38 @@ h2#view-title:focus{outline:none}
 
 .ui-chip{white-space:normal!important;max-width:100%;box-sizing:border-box}
 .wc-steps > li{min-width:0}
+/* V01 */
+.src-more{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.src-more .src-sense{grid-column:1/-1;margin:0;font-weight:800;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.src-more .src-sense small{font-weight:600;color:var(--ink-2);font-size:.8rem}
+.pq-d{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);text-align:left;margin:6px 0}
+.pq-d summary{cursor:pointer;font-family:var(--f-display);font-weight:800}
+.pq{margin-top:10px}.pq-h{font-weight:700;margin:0 0 6px}
+.pq .theme-row{display:flex;flex-wrap:wrap;gap:6px}
+.paradox{grid-column:-2/-1;margin:0;font-size:.92rem;color:var(--ink-2);font-style:italic}
+.low-note{border-left:4px solid var(--night)}
+.pq-block{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.pq-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.prep-grid,.day-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0}
+.prep-c,.day-col{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.prep-c h3,.day-col h3{margin:0;font-size:1.05rem}
+.prep-c ul,.day-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.prep-c li,.day-col li{display:flex;gap:8px;align-items:flex-start}
+.prep-c li .dot,.day-col li .dot{margin-top:6px;flex:none}
+.prep-c li.pk::before,.day-col li.pk::before{content:"✓";color:var(--teal);font-weight:800}
+.prep-c.cost{border-top:5px solid var(--coral)}.prep-c.plan{border-top:5px solid var(--teal)}.prep-c.good{border-top:5px solid var(--green)}.prep-c.after{border-top:5px solid var(--violet)}
+.day-col h4{margin:4px 0 0;font-size:.85rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.day-col .btn{align-self:flex-start;margin-top:auto}
+.day-step{margin:0;width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center}
+.day-pick .chip{cursor:pointer;min-height:40px;font-size:.9rem}
+.day-pick .chip.on{border-color:var(--teal);background:var(--teal-soft)}
+.day-pick .chip:disabled{opacity:.5;cursor:not-allowed}
+.day-n{background:var(--teal);color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.preset{text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;min-height:44px}
+.preset b{font-family:var(--f-display)}.preset small{color:var(--ink-2);font-size:.8rem}
+.preset[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
+@media print{.pq-d,.preset{display:none}}
 </style>
 </head>
 <body>
@@ -965,9 +997,9 @@ h2#view-title:focus{outline:none}
 
   <footer>
     <p class="foot-line"><span class="fl">Conçu par Thomas Leblanc, psychologue</span><span class="fl"><a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a></span></p>
-    <p class="foot-line"><span class="fl">Outil de repérage, sans diagnostic<span class="fsep">·</span>Version 26</span><span class="fl"><button class="linkbtn" data-go="tuto">Comment jouer</button><span class="fsep">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></span></p>
+    <p class="foot-line"><span class="fl">Outil de repérage, sans diagnostic<span class="fsep">·</span>Version V01</span><span class="fl"><button class="linkbtn" data-go="tuto">Comment jouer</button><span class="fsep">·</span><button class="linkbtn" data-go="faq">Questions fréquentes</button></span></p>
     <p class="foot-line"><span class="fl"><button class="linkbtn" data-go="accueil">Présentation du jeu</button><span class="fsep">·</span><button class="linkbtn" data-go="legal">Mentions légales et confidentialité</button></span></p>
-    <details class="foot-more"><summary>À propos et sources</summary><p>Support de psychoéducation conçu par Thomas Leblanc, psychologue (<a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a>). Ce jeu t'aide à repérer ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Il ne pose aucun diagnostic et ne remplace pas un bilan ni un accompagnement. Tes réponses restent uniquement dans ce navigateur. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version 24.</p></details>
+    <details class="foot-more"><summary>À propos et sources</summary><p>Support de psychoéducation conçu par Thomas Leblanc, psychologue (<a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">leblancpsychologue.com<span class="sr-only"> (nouvel onglet)</span></a>). Ce jeu t'aide à repérer ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Il ne pose aucun diagnostic et ne remplace pas un bilan ni un accompagnement. Tes réponses restent uniquement dans ce navigateur. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version V01.</p></details>
   </footer>
 </div>
 <p id="status" class="sr-only" role="status" aria-live="polite"></p>
@@ -990,37 +1022,39 @@ const RAW = [
   ["b1","Conversations","ouie","Plusieurs collègues parlent à voix haute autour de toi.",["Casque à réduction de bruit ou bouchons filtrants","Poste dans un coin plus calme","Salle isolée pour les tâches de concentration"]],
   ["b3","Sonneries et notifications","ouie","Téléphones qui sonnent, alertes sonores de messagerie.",["Ton téléphone en vibreur","Sons de notification coupés sur l'ordinateur","Casque avec un bruit blanc"]],
   ["b13","Imprimante","ouie","L'imprimante qui démarre, imprime et s'arrête plusieurs fois par heure.",["Poste éloigné de l'imprimante","Demander à la déplacer dans un local fermé","Bouchons filtrants"]],
-  ["b10","Frappes de clavier","ouie","Le cliquetis répété des claviers, des souris et des stylos autour de toi.",["Casque avec un bruit blanc","Musique connue pendant les tâches répétitives","Poste moins entouré"]],
+  ["b10","Frappes de clavier","ouie","Le cliquetis répété des claviers, des souris et des stylos autour de toi.",["Casque avec un bruit blanc","Musique connue pendant les tâches répétitives","Poste moins entouré"],["Un cliquetis régulier peut aider certaines personnes à se concentrer"]],
   ["b14","Mastication","ouie","Un collègue qui mange ou mâche du chewing-gum à son bureau.",["Casque pendant les repas des autres","Proposer un coin repas séparé","Faire ta pause à ce moment-là"]],
-  ["b2", "Néons", "vue", "Un éclairage blanc et uniforme, qui scintille parfois.", ["Lunettes teintées ou casquette à visière", "Demander à éteindre le néon au-dessus de toi, et une lampe à lumière chaude", "Poste près d'une fenêtre"]],
+  ["b2","Néons","vue","Un éclairage blanc et uniforme, qui scintille parfois.",["Lunettes teintées ou casquette à visière","Demander à éteindre le néon au-dessus de toi, et une lampe à lumière chaude","Poste près d'une fenêtre"]],
   ["b8","Luminosité de l'écran","vue","Un écran blanc et très lumineux que tu regardes toute la journée.",["Mode sombre","Luminosité réduite et filtre de lumière chaude","Regarder au loin quelques secondes toutes les 20 minutes"]],
   ["b15","Écran d'ordinateur encombré","vue","Beaucoup de fenêtres, d'onglets et d'alertes visibles en même temps.",["Une seule fenêtre ouverte par tâche","Masquer les bannières de notification","Bureau d'ordinateur épuré"]],
   ["b5","Passages","vue","Des personnes qui passent régulièrement dans ton champ de vision.",["Poste orienté face au mur","Paravent ou cloison légère","Poste hors des zones de circulation"]],
-  ["b4","Odeur de café","odorat","L'odeur du café, présente toute la matinée.",["Poste éloigné du coin café","Aérer ou ouvrir une fenêtre proche","Un objet à l'odeur familière (foulard, baume)"]],
+  ["b4","Odeur de café","odorat","L'odeur du café, présente toute la matinée.",["Poste éloigné du coin café","Aérer ou ouvrir une fenêtre proche","Un objet à l'odeur familière (foulard, baume)"],["Une odeur familière peut marquer un moment agréable de la journée"]],
   ["b16","Odeur des plats réchauffés","odorat","L'odeur des repas réchauffés au micro-ondes vers midi.",["Pause déjeuner à l'extérieur","Poste loin de la cuisine","Fenêtre entrouverte à midi"]],
   ["b12","Parfums des collègues","odorat","Le parfum, le déodorant ou l'odeur de lessive des collègues autour de toi.",["Changer de place","Fenêtre entrouverte","Un baume à l'odeur familière"]],
-  ["b19", "Goût du café", "gout", "Le goût du café de la machine, amer, et toujours le même d'un jour à l'autre.", ["Apporter ta boisson préférée dans un thermos", "Laisser refroidir ou ajouter du lait", "Boire de l'eau entre deux cafés"], ["Une boisson familière à la même heure peut servir de repère dans ta journée"]],
+  ["b19","Goût du café","gout","Le goût du café de la machine, amer, et toujours le même d'un jour à l'autre.",["Apporter ta boisson préférée dans un thermos","Laisser refroidir ou ajouter du lait","Boire de l'eau entre deux cafés"],["Une boisson familière à la même heure peut servir de repère dans ta journée"]],
   ["b6","Air de la climatisation","toucher","Un souffle d'air froid qui tombe sur ta nuque ou tes bras.",["Changer de place, hors du flux d'air","Foulard ou gilet sur les épaules","Demander à orienter la bouche d'aération"]],
-  ["b7","Tenue de travail","toucher","Vêtements imposés ou habituels, matières au contact de la peau toute la journée.",["Tenue confortable, à convenir si un code vestimentaire existe","Retirer les étiquettes, choisir des matières douces","Garder une tenue de rechange au bureau"]],
+  ["b7","Tenue de travail","toucher","Vêtements imposés ou habituels, matières au contact de la peau toute la journée.",["Tenue confortable, à convenir si un code vestimentaire existe","Retirer les étiquettes, choisir des matières douces","Garder une tenue de rechange au bureau"],["Une matière que tu aimes, portée sur toi, peut t'apaiser dans la journée"]],
   ["b17","Température qui varie","intero","La température change au fil de la journée : sensation d'avoir plus frais le matin et plus chaud l'après-midi.",["Vêtements en couches","Vérifier à chaque pause si tu as chaud ou froid","Ventilateur ou chauffage d'appoint, si autorisé"]],
   ["b11","Faim pendant le travail","intero","La faim pendant une tâche prenante, et le moment où tu la remarques.",["Pause déjeuner bloquée dans l'agenda","Une alarme à midi","Des encas sur le bureau"]],
-  ["b9","Rester sur ta chaise","proprio","Des heures sur une chaise, et ton corps qui réclame du mouvement.",["Bureau assis-debout","Coussin dynamique ou repose-pieds","Te lever au moins une fois par heure"]],
-  ["b18", "Ascenseur", "equilibre", "L'ascenseur qui démarre et freine : une sensation de poids, puis de légèreté, ou l'inverse en descente.", ["Prendre l'escalier quand c'est possible", "Regarder un point fixe pendant le trajet", "T'appuyer contre la paroi"]]
+  ["b9","Rester sur ta chaise","proprio","Des heures sur une chaise, et ton corps qui réclame du mouvement.",["Bureau assis-debout","Coussin dynamique ou repose-pieds","Te lever au moins une fois par heure"],["Te caler au fond de ta chaise peut t'aider à te sentir stable"]],
+  ["b18","Ascenseur","equilibre","L'ascenseur qui démarre et freine : une sensation de poids, puis de légèreté, ou l'inverse en descente.",["Prendre l'escalier quand c'est possible","Regarder un point fixe pendant le trajet","T'appuyer contre la paroi"],["La sensation de montée peut être agréable pour certaines personnes"]],
+  ["b20","Douleur qui s'installe","intero","Après des heures assis, une gêne ou une douleur dans le dos, la nuque ou les poignets, ressentie tôt, tard ou à peine.",["Te lever et t'étirer toutes les heures","Régler ton poste : écran à hauteur des yeux, chaise à ta taille","En parler au médecin du travail si la douleur revient"]]
  ]},
  {id:"duo", name:"Le bureau partagé", inName:"dans le bureau partagé", sub:"Un bureau à deux, avec un collègue", cat:"Travail", scene:"duo", s:[
   ["d1","Ses appels","ouie","Ton collègue passe de longs appels à voix haute, parfois en haut-parleur.",["Convenir d'un signal « appel en cours »","Casque à réduction de bruit","Lui proposer une salle pour les longs appels"]],
   ["d3","Quelqu'un qui t'interrompt","ouie","Quelqu'un s'adresse soudain à toi pendant que tu te concentres.",["Un signal visible « en concentration »","Proposer un moment fixe pour discuter","Phrase prête : « Je finis ça et je viens te voir »"]],
-  ["d2","Tapotements","ouie","Le petit bruit répété d'un stylo ou de doigts qui tapotent sur le bureau voisin.",["Bruit blanc ou musique dans le casque","En parler à un moment calme","Bureaux décalés plutôt que face à face"]],
+  ["d2","Tapotements","ouie","Le petit bruit répété d'un stylo ou de doigts qui tapotent sur le bureau voisin.",["Bruit blanc ou musique dans le casque","En parler à un moment calme","Bureaux décalés plutôt que face à face"],["Tapoter toi-même, à ton rythme, peut t'aider à réfléchir"]],
   ["d12","Mastication","ouie","Ton collègue grignote ou mâche du chewing-gum à côté de toi.",["Casque pendant ces moments","En parler à un moment calme","Faire ta pause en même temps"]],
   ["d11","Ventilateur de l'ordinateur","ouie","Un bourdonnement continu, que ton collègue ne semble pas remarquer.",["Signaler le matériel bruyant au service informatique","Bouchons filtrants","Éloigner l'unité centrale"]],
   ["d5","Lumière du jour","vue","La lumière forte qui entre par la fenêtre, et les reflets qu'elle crée sur ton écran selon l'heure.",["Store ajusté selon une règle convenue entre vous","Écran perpendiculaire à la fenêtre","Lunettes teintées ou filtre antireflet sur l'écran"]],
-  ["d8", "Désordre visible", "vue", "Papiers, tasses et objets : beaucoup de détails qui attirent ton regard.", ["Délimiter clairement les deux espaces", "Un bac pour ses affaires", "Ton coin rangé comme repère calme"]],
+  ["d8","Désordre visible","vue","Papiers, tasses et objets : beaucoup de détails qui attirent ton regard.",["Délimiter clairement les deux espaces","Un bac pour ses affaires","Ton coin rangé comme repère calme"]],
   ["d7","Son repas au bureau","odorat","Il déjeune à son poste et l'odeur reste tout l'après-midi.",["Lui proposer de déjeuner ailleurs qu'au bureau","Aérer après le repas","Ta propre pause en dehors du bureau"]],
   ["d13","Son parfum","odorat","Le parfum ou le déodorant de ton collègue.",["Fenêtre entrouverte","Un baume à l'odeur familière","Bureaux plus espacés"]],
   ["d9","Frôlements","toucher","Un contact léger et imprévu sur ton épaule ou ton bras, quand ton collègue passe derrière toi.",["Bureau dos au mur","Prévenir que tu sursautes au contact","Réorganiser le passage"]],
-  ["d14","Fenêtre ouverte","toucher","Un courant d'air froid sur ta peau quand ton collègue ouvre la fenêtre.",["Gilet à portée de main","Convenir de moments d'aération","Ta place hors du courant d'air"]],
+  ["d14","Fenêtre ouverte","toucher","Un courant d'air froid sur ta peau quand ton collègue ouvre la fenêtre.",["Gilet à portée de main","Convenir de moments d'aération","Ta place hors du courant d'air"],["Un peu d'air frais sur la peau peut t'aider à rester concentré"]],
   ["d6","Chaud ou froid","intero","La sensation d'avoir trop chaud ou trop froid, selon le réglage du chauffage choisi par ton collègue.",["Gilet ou ventilateur personnel","Convenir d'une température de référence","Ta place du côté qui te convient"]],
-  ["d10","Envie de bouger","proprio","Tes jambes ou tes mains ont besoin de bouger, et rester longtemps sur ta chaise te demande un effort.",["Lui dire que bouger t'aide à te concentrer","Pauses marche programmées","Objet à manipuler sous le bureau"]]
+  ["d10","Envie de bouger","proprio","Tes jambes ou tes mains ont besoin de bouger, et rester longtemps sur ta chaise te demande un effort.",["Lui dire que bouger t'aide à te concentrer","Pauses marche programmées","Objet à manipuler sous le bureau"],["Bouger pendant que tu réfléchis peut t'aider à te concentrer"]],
+  ["d15","Fauteuil à roulettes","equilibre","Ton fauteuil de bureau qui pivote et roule quand tu bouges.",["Bloquer les roulettes ou choisir un fauteuil fixe","Pieds bien à plat au sol","Te tourner avec tout le corps plutôt qu'avec le fauteuil"],["Pivoter doucement sur ton fauteuil peut t'aider à réfléchir"]]
  ]},
  {id:"visio", name:"La réunion en visio", inName:"pendant la réunion en visio", sub:"Une matinée de réunions à distance", cat:"Travail", scene:"visio", s:[
   ["v2","Voix qui se chevauchent","ouie","Plusieurs personnes parlent en même temps.",["Casque plutôt que haut-parleurs","Proposer des tours de parole (main levée)","Activer les sous-titres automatiques"]],
@@ -1032,125 +1066,132 @@ const RAW = [
   ["v12","Fil de discussion","vue","Des messages qui s'ajoutent sur le côté de l'écran (chat de la visio) pendant que tu suis ce qui se dit.",["Fermer le fil et le lire après","Demander les liens par mail","Demander qu'on lise à voix haute les questions importantes du fil"]],
   ["v3","Ton propre visage","vue","Ton image s'affiche en continu face à toi.",["Masquer l'aperçu de ta propre vidéo","Caméra coupée quand la réunion le permet","Fond flouté"]],
   ["v10","Contre-jour","vue","Une fenêtre derrière l'écran ou dans ton champ de vision, et des reflets.",["Écran perpendiculaire à la fenêtre","Rideau léger","Luminosité de l'écran adaptée à la pièce"]],
-  ["v5","Casque sur les oreilles","toucher","La pression et le contact du casque sur tes oreilles pendant des heures.",["Écouteurs plus légers en alternance","Coussinets en tissu","Oreilles libres quand tu n'interviens pas"]],
+  ["v5","Casque sur les oreilles","toucher","La pression et le contact du casque sur tes oreilles pendant des heures.",["Écouteurs plus légers en alternance","Coussinets en tissu","Oreilles libres quand tu n'interviens pas"],["La pression du casque sur tes oreilles peut aussi être rassurante"]],
   ["v6","Faim et soif en réunion","intero","La faim et la soif qui montent au fil des réunions en visio, sans pause pour y répondre.",["Cinq minutes de battement entre deux réunions","Gourde à côté de l'écran","Une alarme pour penser à boire et à manger"]],
-  ["v4","Rester immobile","proprio","Des heures sans bouger, face caméra.",["Bouger hors champ (balle, élastique sous la table)","Participer debout quand c'est possible","Une pause de mouvement entre deux réunions"]]
+  ["v4","Rester immobile","proprio","Des heures sans bouger, face caméra.",["Bouger hors champ (balle, élastique sous la table)","Participer debout quand c'est possible","Une pause de mouvement entre deux réunions"]],
+  ["v13","Image qui bouge","equilibre","Une caméra qui bouge, quelqu'un qui marche avec son téléphone : l'image tangue à l'écran.",["Réduire la fenêtre de cette vidéo","Regarder le document partagé ou un point fixe","Demander à la personne de poser son téléphone"]]
  ]},
  {id:"super", name:"Le supermarché", inName:"au supermarché", sub:"Les courses de la semaine", cat:"Quotidien", scene:"super", s:[
-  ["s1","Musique d'ambiance","ouie","Une musique de fond diffusée dans tout le magasin.",["Casque ou podcast pendant les courses","Petit commerce sans musique","Choisir un magasin qui propose des « heures douces »"]],
+  ["s1","Musique d'ambiance","ouie","Une musique de fond diffusée dans tout le magasin.",["Casque ou podcast pendant les courses","Petit commerce sans musique","Choisir un magasin qui propose des « heures douces »"],["Une musique que tu aimes, à ton volume, peut accompagner tes courses"]],
   ["s12","Annonces au micro","ouie","Des annonces soudaines et fortes au haut-parleur.",["Casque ou bouchons","Venir aux heures creuses, quand il y a moins d'annonces"]],
   ["s5","Bips des caisses","ouie","Des bips répétés à chaque article scanné.",["Caisse automatique la plus à l'écart","Bouchons filtrants","Drive pour les grosses courses"]],
   ["s8","Bruit des vitrines réfrigérées","ouie","Le bruit continu des frigos et des congélateurs du magasin.",["Casque anti-bruit ou bouchons d'oreille","Allées réfrigérées en un seul passage, avec une liste, à la fin des courses","Drive ou livraison pour les produits frais"]],
-  ["s2","Éclairage vif","vue","Une lumière blanche et intense dans toutes les allées.",["Casquette ou lunettes teintées","Drive ou livraison","Choisir un magasin qui propose des « heures douces »"]],
-  ["s13","Emballages et promotions","vue","Dans les rayons : des centaines de couleurs, d'étiquettes et d'affiches de promotion.",["Liste précise, rangée dans l'ordre des rayons","Regarder seulement le rayon dont tu as besoin","Toujours les mêmes marques pour aller vite"]],
-  ["s3","Mouvements autour de toi","vue","Chariots et clients qui bougent sans cesse dans ton champ de vision.",["Venir aux heures de faible affluence","Trajet préparé à l'avance dans le magasin","Venir avec une personne de confiance qui guide le trajet"]],
+  ["s2","Éclairage vif","vue","Une lumière blanche et intense dans toutes les allées.",["Casquette ou lunettes teintées","Drive ou livraison","Choisir un magasin qui propose des « heures douces »"]],
+  ["s13","Emballages et promotions","vue","Dans les rayons : des centaines de couleurs, d'étiquettes et d'affiches de promotion.",["Liste précise, rangée dans l'ordre des rayons","Regarder seulement le rayon dont tu as besoin","Toujours les mêmes marques pour aller vite"],["Retrouver tes produits habituels par leur couleur peut rendre les courses plus simples"]],
+  ["s3","Mouvements autour de toi","vue","Chariots et clients qui bougent sans cesse dans ton champ de vision.",["Venir aux heures de faible affluence","Trajet préparé à l'avance dans le magasin","Venir avec une personne de confiance qui guide le trajet","Demander à l'accueil les heures les plus calmes"]],
   ["s4","Poissonnerie","odorat","L'odeur forte du rayon poisson.",["Faire ce rayon en dernier","Masque ou foulard avec une odeur familière","Prendre le poisson surgelé, dans un autre rayon"]],
   ["s14","Produits ménagers","odorat","Les odeurs de lessive et de détergents dans leur rayon.",["Préparer ta liste avec les produits exacts à prendre","Choisir des produits sans parfum","Acheter ces produits en ligne ou en drive"]],
-  ["s11", "Pain chaud", "odorat", "L'odeur de la boulangerie à l'entrée du magasin.", ["Entrer par une autre porte", "Passer vite devant la boulangerie"], ["Une odeur que tu aimes peut servir de repère agréable en début de courses"]],
+  ["s11","Pain chaud","odorat","L'odeur de la boulangerie à l'entrée du magasin.",["Entrer par une autre porte","Passer vite devant la boulangerie"],["Une odeur que tu aimes peut servir de repère agréable en début de courses"]],
   ["s16","Produits froids","toucher","Le froid des surgelés et des bouteilles fraîches sous tes doigts.",["Prendre les produits froids en dernier","Gants fins","Drive ou livraison pour les surgelés et les boissons fraîches"]],
   ["s6","Froid des rayons frais","intero","L'air froid des vitrines réfrigérées, quand tu passes devant.",["Veste dans le sac","Rayon frais en fin de parcours","Drive ou livraison pour les produits frais"]],
   ["s10","Faim pendant les courses","intero","La faim qui se fait sentir quand tu fais les courses avant un repas.",["Manger avant de partir","Un encas dans le sac"]],
-  ["s9", "Chariot chargé", "proprio", "Pousser un chariot de plus en plus lourd entre les rayons.", ["Drive ou livraison pour les grosses courses", "Choisir un chariot qui roule bien", "Courses plus petites et plus fréquentes"], ["Pousser un chariot lourd peut t'aider à te recentrer pendant les courses"]],
-  ["s17", "Sacs de courses lourds", "proprio", "Porter des sacs pleins jusqu'à la voiture ou jusque chez toi.", ["Sac à dos de randonnée, qui répartit mieux le poids sur ton dos", "Utiliser un sac à roulettes ou un chariot de courses", "Te faire aider pour porter"], ["Porter une charge peut t'aider à te recentrer avant une situation chargée"]],
-  ["s15", "Rayons du bas", "equilibre", "Te pencher vers les rayons du bas puis te redresser : ta tête change souvent de position.", ["Te relever lentement", "T'accroupir plutôt que te pencher", "Prendre plusieurs exemplaires des produits du bas pour les acheter moins souvent"]]
+  ["s9","Chariot chargé","proprio","Pousser un chariot de plus en plus lourd entre les rayons.",["Drive ou livraison pour les grosses courses","Choisir un chariot qui roule bien","Courses plus petites et plus fréquentes"],["Pousser un chariot lourd peut t'aider à te recentrer pendant les courses"]],
+  ["s17","Sacs de courses lourds","proprio","Porter des sacs pleins jusqu'à la voiture ou jusque chez toi.",["Sac à dos de randonnée, qui répartit mieux le poids sur ton dos","Utiliser un sac à roulettes ou un chariot de courses","Te faire aider pour porter"],["Porter une charge peut t'aider à te recentrer avant une situation chargée"]],
+  ["s15","Rayons du bas","equilibre","Te pencher vers les rayons du bas puis te redresser : ta tête change souvent de position.",["Te relever lentement","T'accroupir plutôt que te pencher","Prendre plusieurs exemplaires des produits du bas pour les acheter moins souvent"]],
+  ["s18","Dégustation en rayon","gout","Un stand propose de goûter un produit au passage.",["Refuser d'un signe de tête","Passer par une autre allée"],["Goûter un produit nouveau peut être un plaisir quand tu le choisis"]]
  ]},
  {id:"boutique", name:"Le magasin de vêtements", inName:"dans le magasin de vêtements", sub:"Acheter un vêtement en boutique", cat:"Quotidien", scene:"boutique", s:[
-  ["g1","Musique forte","ouie","Une musique rythmée et forte dans toute la boutique.",["Casque ou bouchons","Venir à l'ouverture","Acheter en ligne les basiques"]],
+  ["g1","Musique forte","ouie","Une musique rythmée et forte dans toute la boutique.",["Casque ou bouchons","Venir à l'ouverture","Acheter en ligne les basiques","Demander à baisser la musique"]],
   ["g11","Portique antivol","ouie","Le bip soudain du portique à la sortie.",["Garder le ticket à portée de main","Bouchons filtrants"]],
   ["g3","Lumière de la cabine","vue","Une lumière blanche et forte, très proche, dans un espace fermé.",["Essayer chez toi (achat avec retour gratuit)","Casquette jusqu'au moment de l'essai"]],
   ["g12","Miroirs multiples","vue","Ton reflet sous plusieurs angles en même temps.",["Te placer face à un seul miroir","Essayer chez toi"]],
-  ["g10","Couleurs vives","vue","Des portants de toutes les couleurs, des vitrines éclairées.",["Liste de ce que tu cherches","Un seul magasin par sortie","Commencer par le rayon dont tu as besoin"]],
+  ["g10","Couleurs vives","vue","Des portants de toutes les couleurs, des vitrines éclairées.",["Liste de ce que tu cherches","Un seul magasin par sortie","Commencer par le rayon dont tu as besoin"],["Des couleurs que tu aimes peuvent rendre l'achat agréable"]],
   ["g6","Parfum d'ambiance","odorat","Un parfum diffusé dans la boutique.",["Garder sur toi une odeur que tu aimes, sur un mouchoir ou un baume","Acheter en ligne, ou réserver en ligne puis retirer en boutique","Venir avec une personne de confiance qui cherche pour toi"]],
   ["g13","Odeur de neuf","odorat","L'odeur des teintures et des produits de finition (apprêt) des vêtements neufs.",["Laver avant de porter","Aérer le vêtement à la maison"]],
-  ["g4","Textures des vêtements","toucher","Laine qui gratte, tissu synthétique, coutures marquées.",["Toucher l'intérieur du vêtement avant de l'essayer","Noter les matières que tu tolères","Racheter les modèles qui te conviennent, en plusieurs exemplaires"]],
+  ["g4","Textures des vêtements","toucher","Laine qui gratte, tissu synthétique, coutures marquées.",["Toucher l'intérieur du vêtement avant de l'essayer","Noter les matières que tu tolères","Racheter les modèles qui te conviennent, en plusieurs exemplaires"],["Toucher des matières agréables peut être un vrai plaisir en boutique"]],
   ["g5","Étiquettes","toucher","Les étiquettes au contact de la peau, au cou ou à la taille.",["Couper les étiquettes dès l'achat","Préférer les étiquettes imprimées"]],
   ["g14","Sol de la cabine","toucher","Le contact du sol de la cabine sous tes chaussettes ou tes pieds nus : poussière, cheveux, sol pas toujours propre.",["Essayer chez toi, si le magasin accepte les retours","Apporter une paire de chaussettes propres pour l'essayage","Demander une autre cabine si celle-ci ne te convient pas"]],
-  ["g9","Chaleur","intero","La chaleur de la boutique, plus forte en cabine, et ce que ton corps en ressent.",["Tenue en couches","Gourde d'eau fraîche","Pause dehors entre deux essais"]],
+  ["g9","Chaleur","intero","La chaleur de la boutique, plus forte en cabine, et ce que ton corps en ressent.",["Tenue en couches","Gourde d'eau fraîche","Pause dehors entre deux essais"],["Une boutique bien chauffée peut être agréable par temps froid"]],
   ["g7","Allées étroites","proprio","Sentir où passent tes épaules, tes bras et ton sac quand tu te faufiles entre des portants rapprochés.",["Venir aux heures creuses","Sac porté devant ou laissé en consigne"]],
-  ["g8","Te changer en cabine","proprio","Te déshabiller et te rhabiller dans un espace exigu.",["Tenue facile à enlever ce jour-là","Prendre ton temps","Limiter le nombre d'essais"]]
+  ["g8","Te changer en cabine","proprio","Te déshabiller et te rhabiller dans un espace exigu.",["Tenue facile à enlever ce jour-là","Prendre ton temps","Limiter le nombre d'essais"]],
+  ["g15","Escalier entre deux étages","equilibre","Un escalier ou un escalator entre deux étages de la boutique.",["Tenir la rampe","Prendre l'ascenseur","Rester au rez-de-chaussée et demander l'article à un vendeur"]]
  ]},
  {id:"transport", name:"Les transports", inName:"dans les transports", sub:"Un trajet en bus ou en tram", cat:"Quotidien", scene:"transport", s:[
   ["t1","Grincement des freins","ouie","Le crissement aigu des freins à chaque arrêt.",["Casque à réduction de bruit","Musique ou podcast connu","Bouchons filtrants"]],
   ["t12","Annonces et bips des portes","ouie","Les annonces des arrêts et le signal sonore des portes.",["Place loin des portes","Casque à volume modéré, pour entendre l'essentiel"]],
-  ["t9","Passagers au téléphone","ouie","Des conversations téléphoniques à voix haute près de toi.",["Casque","Changer de place"]],
+  ["t9","Passagers au téléphone","ouie","Des conversations téléphoniques à voix haute près de toi.",["Casque","Changer de place","Demander à la personne de parler moins fort, si tu t'en sens capable"]],
   ["t5","Écrans d'information","vue","Écrans lumineux et publicités animées dans le véhicule.",["Regarder par la fenêtre","Lunettes teintées","Itinéraire préparé pour ne pas guetter les arrêts"]],
-  ["t10","Lumière qui défile","vue","Ombre et soleil qui alternent, tunnels, reflets.",["Fermer les yeux","Place côté couloir","Lunettes teintées"]],
+  ["t10","Lumière qui défile","vue","Ombre et soleil qui alternent, tunnels, reflets.",["Fermer les yeux","Place côté couloir","Lunettes teintées"],["Regarder le paysage défiler peut t'aider à décrocher pendant le trajet"]],
   ["t3","Parfums des passagers","odorat","Parfums et déodorants dans un espace fermé.",["Masque en tissu ou foulard","Changer de place","Une odeur familière sur toi"]],
   ["t13","Tabac froid","odorat","L'odeur de cigarette sur les vêtements des passagers.",["Changer de place","Foulard à l'odeur familière"]],
   ["t2","Contacts involontaires","toucher","Des épaules, des sacs et des corps qui te touchent aux heures de pointe.",["Décaler l'horaire quand c'est possible","Te placer contre une paroi","Sac porté devant comme zone tampon"]],
   ["t7","Barres de maintien","toucher","Barres froides ou collantes sous la main.",["Gants fins","Lingette pour t'essuyer les mains ensuite"]],
-  ["t4", "Vibrations du véhicule", "toucher", "Les vibrations du moteur et de la route dans ton corps.", ["Assis sur un siège rembourré plutôt que debout", "Changer de place, loin du moteur"], ["Tu peux rechercher ces vibrations sur les trajets difficiles"]],
-  ["t14","Accélérations et virages","equilibre","Le véhicule accélère, freine, tourne.",["T'asseoir dans le sens de la marche","Regarder un point fixe au loin"]],
-  ["t8", "Debout dans le bus", "equilibre", "Garder ton équilibre debout quand le véhicule tangue.", ["Pieds écartés, dos à une paroi", "Monter au terminus pour avoir une place assise"], ["Rester debout, bien calé, peut devenir un moment de pause sur tes trajets"]],
+  ["t4","Vibrations du véhicule","toucher","Les vibrations du moteur et de la route dans ton corps.",["Assis sur un siège rembourré plutôt que debout","Changer de place, loin du moteur"],["Tu peux rechercher ces vibrations sur les trajets difficiles"]],
+  ["t14","Accélérations et virages","equilibre","Le véhicule accélère, freine, tourne.",["T'asseoir dans le sens de la marche","Regarder un point fixe au loin"],["Les virages et les accélérations peuvent être agréables à ressentir"]],
+  ["t8","Debout dans le bus","equilibre","Garder ton équilibre debout quand le véhicule tangue.",["Pieds écartés, dos à une paroi","Monter au terminus pour avoir une place assise"],["Rester debout, bien calé, peut devenir un moment de pause sur tes trajets"]],
   ["t6","Chaleur dans le véhicule","intero","Il fait chaud et l'air est confiné.",["Vêtements en couches","Gourde d'eau fraîche","Place près d'une fenêtre"]],
   ["t15","Fatigue du trajet","intero","La fatigue qui arrive pendant le trajet ou se fait sentir à l'arrivée.",["Cinq minutes au calme en arrivant","Une pause prévue après chaque trajet"]],
-  ["t11", "Sac lourd", "proprio", "Un sac chargé sur l'épaule tout le trajet.", ["Sac à dos bien réglé", "Alléger le contenu"], ["La pression d'un sac un peu chargé peut rassurer sur certains trajets"]]
+  ["t11","Sac lourd","proprio","Un sac chargé sur l'épaule tout le trajet.",["Sac à dos bien réglé","Alléger le contenu"],["La pression d'un sac un peu chargé peut rassurer sur certains trajets"]],
+  ["t16","Bonbon ou chewing-gum","gout","Un bonbon ou un chewing-gum pendant le trajet, et le goût qu'il laisse en bouche.",["Bonbon au goût doux","Boire de l'eau à la place"],["Mâcher un chewing-gum peut t'aider à te poser pendant le trajet"]]
  ]},
  {id:"rue", name:"La rue", inName:"dans la rue", sub:"Marcher en ville jusqu'à un rendez-vous", cat:"Dehors", scene:"rue", s:[
-  ["r1","Circulation","ouie","Le bruit continu des voitures, des bus et des scooters.",["Rues parallèles plus calmes","Casque à réduction de bruit","Itinéraire repéré sur un plan avant de partir"]],
+  ["r1","Circulation","ouie","Le bruit continu des voitures, des bus et des scooters.",["Rues parallèles plus calmes","Casque à réduction de bruit","Itinéraire repéré sur un plan avant de partir"],["Un bruit de fond régulier peut aider certaines personnes à marcher sans y penser"]],
   ["r2","Klaxons et sirènes","ouie","Des sons d'alerte soudains et forts.",["Bouchons filtrants","Respiration lente quelques secondes après"]],
   ["r3","Travaux","ouie","Marteau-piqueur, perceuse, bip d'un camion qui recule.",["Changer de trottoir ou d'itinéraire","Casque","Vérifier les travaux en cours sur le site de la ville"]],
-  ["r6","Vitrines et panneaux","vue","Publicités, enseignes lumineuses, écrans animés.",["Fixer un repère au loin","Casquette","Itinéraire moins commerçant"]],
+  ["r6","Vitrines et panneaux","vue","Publicités, enseignes lumineuses, écrans animés.",["Fixer un repère au loin","Casquette","Itinéraire moins commerçant"],["Regarder les vitrines peut rendre la marche plus agréable"]],
   ["r7","Soleil et reflets","vue","Le soleil bas, les reflets sur les vitres et les voitures.",["Lunettes de soleil","Casquette à visière","Trottoir à l'ombre"]],
   ["r8","Piétons et trottinettes","vue","Des passants et des trottinettes qui surgissent dans ton champ de vision.",["Heures moins fréquentées","Marcher côté bâtiments","Partir plus tôt pour ne pas te presser"]],
   ["r4","Gaz d'échappement","odorat","L'odeur des pots d'échappement aux carrefours.",["Marcher côté bâtiments","Foulard ou masque","Rues piétonnes"]],
   ["r5","Odeurs des restaurants","odorat","Odeurs de friture et de grillades qui s'échappent des restaurants.",["Changer de trottoir","Passer hors des heures de repas"]],
   ["r13","Poubelles","odorat","L'odeur des poubelles, plus forte en été.",["Changer de trottoir","Une odeur familière sur un foulard"]],
-  ["r16","Foule et passants","toucher","Le monde sur le trottoir : des passants tout près de toi, qui te frôlent ou te bousculent en passant.",["Sac porté devant toi pour garder un peu d'espace","Marcher dans le sillage de quelqu'un qui ouvre le passage","Rues plus larges ou moins commerçantes"]],
-  ["r10", "Pluie sur la peau", "toucher", "Les gouttes de pluie sur le visage et les mains.", ["Capuche ou parapluie", "Vêtement imperméable dans le sac"], ["Une courte marche sous la pluie peut trouver sa place dans tes pauses"]],
-  ["r14","Vent","toucher","Le vent sur la peau, dans les cheveux et dans les vêtements.",["Vêtements qui couvrent bien","Foulard","Rues abritées"]],
+  ["r16","Foule et passants","toucher","Le monde sur le trottoir : des passants tout près de toi, qui te frôlent ou te bousculent en passant.",["Sac porté devant toi pour garder un peu d'espace","Marcher dans le sillage de quelqu'un qui ouvre le passage","Rues plus larges ou moins commerçantes"]],
+  ["r10","Pluie sur la peau","toucher","Les gouttes de pluie sur le visage et les mains.",["Capuche ou parapluie","Vêtement imperméable dans le sac"],["Une courte marche sous la pluie peut trouver sa place dans tes pauses"]],
+  ["r14","Vent","toucher","Le vent sur la peau, dans les cheveux et dans les vêtements.",["Vêtements qui couvrent bien","Foulard","Rues abritées"],["Le vent sur le visage peut t'aider à te recentrer"]],
   ["r11","Froid ou chaleur","intero","Le froid ou la chaleur pendant la marche.",["Tenue en couches","Consulter la météo avant de sortir"]],
-  ["r17","Le monde autour de toi","intero","Beaucoup de monde autour de toi : ton cœur s'accélère, tes épaules se tendent, une inquiétude ou une envie d'en sortir peut monter.",["Repérer avant de partir un endroit plus calme où faire une pause (rue adjacente, porche, square)","Ralentir ta respiration en marchant","Écouteurs avec un son familier"]],
-  ["r9", "Sol irrégulier", "proprio", "Pavés, marches, bordures : tes pieds et tes chevilles s'ajustent à chaque pas.", ["Chaussures stables", "Itinéraire connu", "Marcher à ton rythme"]],
-  ["r15", "Regarder avant de traverser", "equilibre", "Tourner la tête à gauche, à droite, te retourner : ta tête change de direction vite et souvent.", ["Traverser aux passages avec feux", "Tourner la tête plus lentement, en marquant un temps d'arrêt", "Choisir un itinéraire avec moins de traversées"]]
+  ["r17","Le monde autour de toi","intero","Beaucoup de monde autour de toi : ton cœur s'accélère, tes épaules se tendent, une inquiétude ou une envie d'en sortir peut monter.",["Repérer avant de partir un endroit plus calme où faire une pause (rue adjacente, porche, square)","Ralentir ta respiration en marchant","Écouteurs avec un son familier","Prévenir la personne que tu rejoins que tu prendras un chemin plus calme"]],
+  ["r9","Sol irrégulier","proprio","Pavés, marches, bordures : tes pieds et tes chevilles s'ajustent à chaque pas.",["Chaussures stables","Itinéraire connu","Marcher à ton rythme"]],
+  ["r15","Regarder avant de traverser","equilibre","Tourner la tête à gauche, à droite, te retourner : ta tête change de direction vite et souvent.",["Traverser aux passages avec feux","Tourner la tête plus lentement, en marquant un temps d'arrêt","Choisir un itinéraire avec moins de traversées"]],
+  ["r18","Manger en marchant","gout","Un sandwich ou une viennoiserie mangés en chemin, entre deux rendez-vous.",["T'asseoir quelques minutes pour manger","Choisir un encas que tu connais"],["Un encas familier peut marquer une pause dans ta journée"]]
  ]},
  {id:"parc", name:"Le parc", inName:"au parc", sub:"Une pause au vert", cat:"Dehors", scene:"parc", s:[
-  ["p1", "Chants d'oiseaux", "ouie", "Les oiseaux qui chantent autour de toi.", ["Casque avec un son que tu aimes", "Venir à un autre moment de la journée"], ["Tu peux en écouter un enregistrement ailleurs, quand tu en as besoin"]],
-  ["p13", "Bruissement des feuilles", "ouie", "Le vent dans les arbres.", ["Casque avec un son que tu aimes", "Coin plus abrité du vent"], ["Tu peux enregistrer ce son pour l'écouter ailleurs"]],
-  ["p2","Cris d'enfants","ouie","Les cris et les rires autour de l'aire de jeux.",["Choisir un coin éloigné des jeux","Venir aux heures d'école","Casque"]],
-  ["p14","Aboiements","ouie","Des chiens qui aboient de façon soudaine.",["Allées moins fréquentées par les chiens","Bouchons filtrants"]],
-  ["p6", "Lumière à travers les arbres", "vue", "Ombre et soleil qui bougent avec les feuilles.", ["Lunettes de soleil", "Coin à l'ombre stable"], ["Un banc sous les arbres peut devenir ton lieu de pause"]],
+  ["p1","Chants d'oiseaux","ouie","Les oiseaux qui chantent autour de toi.",["Casque avec un son que tu aimes","Venir à un autre moment de la journée"],["Tu peux en écouter un enregistrement ailleurs, quand tu en as besoin"]],
+  ["p13","Bruissement des feuilles","ouie","Le vent dans les arbres.",["Casque avec un son que tu aimes","Coin plus abrité du vent"],["Tu peux enregistrer ce son pour l'écouter ailleurs"]],
+  ["p2","Cris d'enfants","ouie","Les cris et les rires autour de l'aire de jeux.",["Choisir un coin éloigné des jeux","Venir aux heures d'école","Casque"],["Des voix d'enfants qui jouent au loin peuvent aussi être un fond sonore vivant"]],
+  ["p14","Aboiements","ouie","Des chiens qui aboient de façon soudaine.",["Allées moins fréquentées par les chiens","Bouchons filtrants","Demander au propriétaire de tenir son chien en laisse"]],
+  ["p6","Lumière à travers les arbres","vue","Ombre et soleil qui bougent avec les feuilles.",["Lunettes de soleil","Coin à l'ombre stable"],["Un banc sous les arbres peut devenir ton lieu de pause"]],
   ["p3","Chiens qui courent","vue","Des chiens sans laisse qui arrivent vite vers toi.",["Allées où les chiens sont tenus en laisse","Te placer près d'un repère (banc, arbre)"]],
   ["p7","Vélos et joggeurs","vue","Ils passent vite à côté de toi, parfois sans prévenir.",["Allées piétonnes","Marcher sur le côté","Heures creuses"]],
-  ["p4", "Herbe coupée", "odorat", "L'odeur de l'herbe fraîchement tondue.", ["Éviter les jours de tonte", "Allées loin des pelouses"], ["Une promenade après la tonte peut devenir un moment agréable"]],
-  ["p5","Parfum des fleurs","odorat","Le parfum des fleurs au printemps, puis des tilleuls au début de l'été.",["Choisir les zones boisées","Noter les saisons où c'est plus fort"]],
-  ["p10", "Vent sur la peau", "toucher", "Le vent frais sur ton visage et tes bras.", ["Vêtements couvrants", "Coin abrité"], ["Tu peux rechercher le vent sur ta peau après une journée chargée"]],
-  ["p11", "Toucher la nature", "toucher", "Le contact de l'écorce, de l'herbe ou de l'eau d'une fontaine sous tes doigts.", ["Lingette ou lavabo pour te laver les mains ensuite", "Toucher seulement ce que tu choisis"], ["Un objet naturel dans ta poche (galet, morceau d'écorce) peut t'aider à te recentrer", "Fontaine pour te rafraîchir les mains"]],
-  ["p15", "Chaleur du soleil", "intero", "La chaleur du soleil sur ton corps.", ["Coin ombragé", "Casquette et gourde d'eau fraîche"], ["Tu peux choisir un coin au soleil pour tes pauses"]],
+  ["p4","Herbe coupée","odorat","L'odeur de l'herbe fraîchement tondue.",["Éviter les jours de tonte","Allées loin des pelouses"],["Une promenade après la tonte peut devenir un moment agréable"]],
+  ["p5","Parfum des fleurs","odorat","Le parfum des fleurs au printemps, puis des tilleuls au début de l'été.",["Choisir les zones boisées","Noter les saisons où c'est plus fort"],["Une plante dont l'odeur te plaît peut trouver sa place chez toi"]],
+  ["p10","Vent sur la peau","toucher","Le vent frais sur ton visage et tes bras.",["Vêtements couvrants","Coin abrité"],["Tu peux rechercher le vent sur ta peau après une journée chargée"]],
+  ["p11","Toucher la nature","toucher","Le contact de l'écorce, de l'herbe ou de l'eau d'une fontaine sous tes doigts.",["Lingette ou lavabo pour te laver les mains ensuite","Toucher seulement ce que tu choisis"],["Un objet naturel dans ta poche (galet, morceau d'écorce) peut t'aider à te recentrer","Fontaine pour te rafraîchir les mains"]],
+  ["p15","Chaleur du soleil","intero","La chaleur du soleil sur ton corps.",["Coin ombragé","Casquette et gourde d'eau fraîche"],["Tu peux choisir un coin au soleil pour tes pauses"]],
   ["p12","Soif","intero","La sensation de soif lorsque tu restes longtemps dehors.",["Gourde","Une alarme pour penser à boire"]],
-  ["p9", "Te balancer", "equilibre", "Le mouvement de va-et-vient d'une balançoire ou d'un hamac.", ["Éviter les balançoires et les manèges", "Regarder un point fixe si la tête tourne"], ["Un équivalent chez toi (fauteuil à bascule, hamac) peut prolonger cet effet", "Venir quand l'aire est libre"]],
-  ["p8", "Marcher longtemps", "proprio", "Sentir tes muscles, ton rythme, tes pas sur le sol.", ["Marches plus courtes", "Chaussures confortables", "Pauses sur un banc"], ["Une marche régulière dans ta semaine", "Varier les sols (herbe, terre)", "Marcher après une journée chargée"]]
+  ["p9","Te balancer","equilibre","Le mouvement de va-et-vient d'une balançoire ou d'un hamac.",["Éviter les balançoires et les manèges","Regarder un point fixe si la tête tourne"],["Un équivalent chez toi (fauteuil à bascule, hamac) peut prolonger cet effet","Venir quand l'aire est libre"]],
+  ["p8","Marcher longtemps","proprio","Sentir tes muscles, ton rythme, tes pas sur le sol.",["Marches plus courtes","Chaussures confortables","Pauses sur un banc"],["Une marche régulière dans ta semaine","Varier les sols (herbe, terre)","Marcher après une journée chargée"]],
+  ["p16","Goûter sur un banc","gout","Un goûter ou une boisson pris sur un banc.",["Apporter un encas que tu connais","Gourde d'eau"],["Un encas familier peut faire de la pause un moment agréable"]]
  ]},
  {id:"resto", name:"Le restaurant", inName:"au restaurant", sub:"Un dîner au restaurant", cat:"Vie sociale", scene:"resto", s:[
   ["R1","Brouhaha","ouie","Toutes les tables parlent en même temps, le volume monte au fil du repas.",["Réserver une table dans un coin","Restaurant connu pour être calme","Bouchons filtrants discrets"]],
   ["R2","Bruits de vaisselle","ouie","Assiettes empilées, couverts qui tombent, verres qui s'entrechoquent.",["Table loin de la cuisine et du bar","Y aller en début de service"]],
-  ["R3","Musique d'ambiance","ouie","Une musique qui s'ajoute aux voix.",["Demander à baisser le volume","Table loin des enceintes"]],
-  ["R8","Éclairage","vue","Spots vifs au-dessus de la table, ou pénombre qui fatigue les yeux.",["Choisir ta place","Lunettes teintées","Restaurant à la lumière naturelle"]],
+  ["R3","Musique d'ambiance","ouie","Une musique qui s'ajoute aux voix.",["Demander à baisser le volume","Table loin des enceintes"],["Une musique choisie peut rendre le repas plus agréable"]],
+  ["R8","Éclairage","vue","Spots vifs au-dessus de la table, ou pénombre qui fatigue les yeux.",["Choisir ta place","Lunettes teintées","Restaurant à la lumière naturelle"],["Une lumière tamisée peut rendre le repas plus reposant"]],
   ["R9","Va-et-vient des serveurs","vue","Des serveurs qui passent sans cesse dans ton champ de vision.",["Place face au mur","Table hors du passage"]],
-  ["R4","Odeurs de cuisine","odorat","Odeurs de friture, de fromage et de plats mijotés venues de la cuisine.",["Terrasse quand c'est possible","Table près de l'entrée"]],
-  ["R5","Saveurs inconnues","gout","Un plat dont tu ne connais pas encore le goût.",["Consulter la carte en ligne avant","Choisir un plat « sûr »","Demander la composition"]],
-  ["R6","Saveurs épicées ou fortes","gout","Piment, ail, sauces au goût prononcé.",["Demander la sauce à part","Plats simples","Noter les saveurs que tu recherches et celles que tu évites"]],
+  ["R4","Odeurs de cuisine","odorat","Odeurs de friture, de fromage et de plats mijotés venues de la cuisine.",["Terrasse quand c'est possible","Table près de l'entrée"],["Une odeur appétissante peut annoncer le plaisir du repas"]],
+  ["R5","Saveurs inconnues","gout","Un plat dont tu ne connais pas encore le goût.",["Consulter la carte en ligne avant","Choisir un plat « sûr »","Demander la composition"],["Découvrir une saveur nouvelle, à ton rythme, peut être un plaisir"]],
+  ["R6","Saveurs épicées ou fortes","gout","Piment, ail, sauces au goût prononcé.",["Demander la sauce à part","Plats simples","Noter les saveurs que tu recherches et celles que tu évites"],["Une saveur forte et choisie peut réveiller"]],
   ["R7","Textures en bouche","gout","Croquant et mou dans la même bouchée, textures mélangées.",["Plats aux éléments séparés","Manger dans l'ordre qui te convient","Laisser ce que tu ne veux pas manger, sans te justifier"]],
   ["R11","Table et serviette","toucher","Le contact de la table et de la serviette en papier sous tes mains.",["Tes propres lingettes","Serviette en tissu dans le sac"]],
   ["R13","Chaleur de la salle","intero","La salle se réchauffe avec le monde et la cuisine.",["Vêtements en couches","Table près d'une fenêtre ou en terrasse"]],
   ["R12","Faim pendant l'attente","intero","La faim monte pendant que tu attends ton plat.",["Un petit encas avant","Commander vite un plat connu"]],
-  ["R10","Un long moment à table","proprio","Un repas qui se prolonge, sur une chaise rigide.",["Te lever entre deux plats","Prévoir l'heure de départ","Une veste pliée sous toi ou dans ton dos"]]
+  ["R10","Un long moment à table","proprio","Un repas qui se prolonge, sur une chaise rigide.",["Te lever entre deux plats","Prévoir l'heure de départ","Une veste pliée sous toi ou dans ton dos"],["Rester longtemps à table peut aussi être un moment de détente"]]
  ]},
  {id:"soiree", name:"La soirée entre amis", inName:"pendant la soirée entre amis", sub:"Une fête dans un appartement", cat:"Vie sociale", scene:"soiree", s:[
-  ["e1","Musique forte","ouie","La musique monte au fil de la soirée.",["Bouchons filtrants (ils baissent le volume sans couper la musique)","Te placer loin des enceintes","Partir avant le pic de la soirée"]],
+  ["e1","Musique forte","ouie","La musique monte au fil de la soirée.",["Bouchons filtrants (ils baissent le volume sans couper la musique)","Te placer loin des enceintes","Partir avant le pic de la soirée"],["Danser ou chanter sur une musique que tu aimes peut faire beaucoup de bien"]],
   ["e2","Conversations de groupe","ouie","Plusieurs personnes parlent à la fois autour de toi.",["Discuter à deux ou trois dans une autre pièce","Rejoindre la cuisine ou le balcon"]],
   ["e12","Rires et cris soudains","ouie","Des éclats de voix et de rire imprévisibles.",["Bouchons filtrants","Pauses dans une pièce calme"]],
-  ["e3","Lumières colorées","vue","Guirlandes et lumières qui changent de couleur, parfois clignotantes.",["Pièce à lumière stable","Demander d'éviter le clignotement"]],
-  ["e4", "Personnes qui dansent", "vue", "Des corps qui bougent tout autour de toi.", ["Te placer près d'un mur ou d'une porte", "Pièce plus calme un moment"]],
+  ["e3","Lumières colorées","vue","Guirlandes et lumières qui changent de couleur, parfois clignotantes.",["Pièce à lumière stable","Demander d'éviter le clignotement"],["Des lumières colorées qui changent lentement peuvent être agréables à regarder"]],
+  ["e4","Personnes qui dansent","vue","Des corps qui bougent tout autour de toi.",["Te placer près d'un mur ou d'une porte","Pièce plus calme un moment"]],
   ["e6","Fumée de cigarette","odorat","L'odeur de cigarette qui revient du balcon.",["Rester loin du balcon","Pauses à une autre fenêtre"]],
   ["e13","Parfums","odorat","Parfums et eaux de toilette de nombreux invités.",["Pauses à la fenêtre","Une odeur familière sur toi"]],
-  ["e7","Saveurs de l'apéritif","gout","Gâteaux apéritifs et boissons au goût inhabituel.",["Apporter ta boisson préférée","Manger avant de venir","Apporter un encas que tu aimes"]],
+  ["e7","Saveurs de l'apéritif","gout","Gâteaux apéritifs et boissons au goût inhabituel.",["Apporter ta boisson préférée","Manger avant de venir","Apporter un encas que tu aimes"],["Une saveur familière peut t'aider à te sentir à l'aise"]],
   ["e5","Bises et accolades","toucher","Saluer tout le monde par un contact en arrivant.",["Saluer de loin avec un signe de la main","Prévenir un ami allié","Arriver avant les autres"]],
-  ["e9", "Basses dans la poitrine", "toucher", "Les basses de la musique vibrent dans ton corps.", ["T'éloigner des enceintes", "Pause dans une autre pièce"], ["Tu peux te placer près des enceintes un moment, avec des bouchons si le volume est fort"]],
+  ["e9","Basses dans la poitrine","toucher","Les basses de la musique vibrent dans ton corps.",["T'éloigner des enceintes","Pause dans une autre pièce"],["Tu peux te placer près des enceintes un moment, avec des bouchons si le volume est fort"]],
   ["e10","Chaleur","intero","La pièce se réchauffe avec le monde.",["Verre d'eau à la main","Pause au frais","Vêtements en couches"]],
   ["e11","Fatigue tardive","intero","La fatigue arrive d'un coup en fin de soirée.",["Fixer ton heure de départ à l'avance","Trajet retour prévu"]],
-  ["e8","Debout longtemps","proprio","Rester debout des heures, sans place pour t'asseoir.",["Repérer un siège en arrivant","Proposer d'aider en cuisine ou au service, pour bouger un peu","Prévoir l'heure de ton départ"]],
-  ["e14", "Danser", "equilibre", "Tourner, sauter, te balancer au rythme de la musique.", ["Danser à ton rythme, sans tourner sur toi-même", "Faire une pause assise dès que la tête tourne"], ["Tu peux aussi danser chez toi, à ton rythme, sans personne autour"]]
+  ["e8","Debout longtemps","proprio","Rester debout des heures, sans place pour t'asseoir.",["Repérer un siège en arrivant","Proposer d'aider en cuisine ou au service, pour bouger un peu","Prévoir l'heure de ton départ"],["Te balancer d'un pied sur l'autre peut t'aider à rester présent"]],
+  ["e14","Danser","equilibre","Tourner, sauter, te balancer au rythme de la musique.",["Danser à ton rythme, sans tourner sur toi-même","Faire une pause assise dès que la tête tourne"],["Tu peux aussi danser chez toi, à ton rythme, sans personne autour"]],
+  ["e15","Main sur l'épaule","toucher","Quelqu'un te touche l'épaule ou le bras pour attirer ton attention, sans prévenir.",["Dire à tes proches que tu préfères qu'on t'appelle par ton prénom","Te placer face aux autres plutôt que dos à eux","Prévenir un ami allié"]]
  ]},
  {id:"famille", name:"Le repas de famille", inName:"pendant le repas de famille", sub:"Un déjeuner du dimanche qui dure", cat:"Vie sociale", scene:"famille", s:[
   ["f1","Conversations croisées","ouie","Tout le monde parle en même temps autour de la table.",["T'asseoir en bout de table","Sortir prendre l'air quelques minutes","Arriver plus tôt, quand c'est encore calme"]],
@@ -1158,65 +1199,96 @@ const RAW = [
   ["f13","Bruits de vaisselle","ouie","Assiettes et couverts qui s'entrechoquent entre les plats.",["Proposer d'aider à la cuisine, ou au contraire t'en éloigner","Casque pendant la vaisselle"]],
   ["f6","Enfants qui courent","vue","Les enfants passent et repassent autour de la table.",["Place face au mur","Proposer une activité calme aux enfants"]],
   ["f7","Télé allumée","vue","Les images de la télévision qui bougent en fond.",["T'asseoir dos à l'écran","Demander à éteindre"]],
-  ["f3","Odeurs de cuisine","odorat","Le plat qui mijote depuis le matin, le fromage, le café.",["S'installer loin de la cuisine","Sortir prendre l'air entre les plats"]],
+  ["f3","Odeurs de cuisine","odorat","Le plat qui mijote depuis le matin, le fromage, le café.",["S'installer loin de la cuisine","Sortir prendre l'air entre les plats"],["Une odeur familière peut rappeler de bons souvenirs"]],
   ["f9","Parfums des invités","odorat","Parfums et eaux de toilette qui se mélangent.",["Te placer près d'une fenêtre","Une odeur familière sur un foulard"]],
   ["f4","Textures dans l'assiette","gout","Des plats dont tu ne connais pas la texture.",["Apporter un plat que tu aimes","Te servir toi-même","Prévenir à l'avance de ce que tu manges"]],
-  ["f14", "La cuisine des autres", "gout", "Un plat préparé par quelqu'un d'autre, au goût différent de ce que tu fais chez toi.", ["Goûter une petite quantité d'abord", "Demander ce qu'il y a dedans", "Apporter un accompagnement que tu connais"]],
-  ["f2","Embrassades","toucher","Les bises et les accolades à l'arrivée et au départ.",["Proposer un autre salut (signe de la main, sourire)","Prévenir un proche allié","Arriver après le moment d'accueil"]],
+  ["f14","La cuisine des autres","gout","Un plat préparé par quelqu'un d'autre, au goût différent de ce que tu fais chez toi.",["Goûter une petite quantité d'abord","Demander ce qu'il y a dedans","Apporter un accompagnement que tu connais"],["Un plat familial que tu connais peut être réconfortant"]],
+  ["f2","Embrassades","toucher","Les bises et les accolades à l'arrivée et au départ.",["Proposer un autre salut (signe de la main, sourire)","Prévenir un proche allié","Arriver après le moment d'accueil"],["Une étreinte choisie, avec une personne proche, peut faire du bien"]],
   ["f10","Chaleur de la pièce","intero","Le chauffage, le four, le monde : il fait chaud.",["Vêtements en couches","Verre d'eau","Pause dehors"]],
   ["f11","Fatigue qui monte","intero","Le repas s'étire sur l'après-midi, la fatigue monte sans prévenir.",["Fixer ton heure de départ","T'éclipser dix minutes régulièrement","Prévoir un temps de récupération le soir"]],
   ["f8","Peu de place à table","proprio","Des chaises serrées, sans place pour bouger tes bras ni tes jambes.",["Choisir une chaise en bout de table","Pause debout entre deux plats"]]
  ]},
  {id:"maison", name:"Chez toi le soir", inName:"chez toi le soir", sub:"Une soirée pour récupérer", cat:"Quotidien", scene:"maison", s:[
   ["m1","Bruits des voisins","ouie","Pas à l'étage, musique, portes qui claquent.",["Repérer les heures bruyantes pour placer tes moments calmes ailleurs","En parler aux voisins, ou demander à quelqu'un de leur en parler pour toi","Casque à réduction de bruit"]],
-  ["m8","Appareils ménagers","ouie","Le bruit du frigo, du lave-vaisselle ou du lave-linge.",["Lancer les machines quand tu sors","Fermer la porte de la cuisine"]],
-  ["m2","Lumière du téléphone","vue","L'écran lumineux du téléphone dans la pièce sombre.",["Mode nuit et luminosité réduite","Téléphone rangé hors de la chambre"]],
+  ["m8","Appareils ménagers","ouie","Le bruit du frigo, du lave-vaisselle ou du lave-linge.",["Lancer les machines quand tu sors","Fermer la porte de la cuisine"],["Le ronronnement régulier d'une machine peut devenir un fond sonore apaisant"]],
+  ["m2","Lumière du téléphone","vue","L'écran lumineux du téléphone dans la pièce sombre.",["Mode nuit et luminosité réduite","Téléphone rangé hors de la chambre","Convenir avec les personnes qui vivent avec toi d'une heure sans écrans"],["Une lumière douce et réglée bas peut t'aider à te poser le soir"]],
   ["m9","Plafonnier","vue","Une lumière forte et blanche.",["Lampes basses à lumière chaude","Variateur"]],
-  ["m12", "Désordre visible", "vue", "Des objets partout : beaucoup de détails dans ton champ de vision.", ["Boîtes fermées", "Un coin rangé pour te poser"]],
-  ["m4", "Bougie ou parfum d'intérieur", "odorat", "L'odeur d'une bougie, d'un diffuseur ou d'un parfum d'intérieur dans la pièce.", ["Aérer la pièce", "Choisir des produits sans parfum"], ["Une odeur choisie et familière peut t'aider à te poser le soir"]],
-  ["m13","Repas qui cuit","odorat","L'odeur du dîner qui se répand dans le logement.",["Hotte ou fenêtre ouverte","Porte de la cuisine fermée"]],
-  ["m11","Aliments familiers","gout","Le goût et la texture d'aliments que tu connais bien, préparés de la même façon.",
- ["Changer un seul élément à la fois (cuisson, accompagnement)"],
- ["Garder ces aliments toujours en stock","Si tes choix se restreignent au point de te compliquer la vie, en parler à un médecin ou à un diététicien"]],
+  ["m12","Désordre visible","vue","Des objets partout : beaucoup de détails dans ton champ de vision.",["Boîtes fermées","Un coin rangé pour te poser"]],
+  ["m4","Bougie ou parfum d'intérieur","odorat","L'odeur d'une bougie, d'un diffuseur ou d'un parfum d'intérieur dans la pièce.",["Aérer la pièce","Choisir des produits sans parfum"],["Une odeur choisie et familière peut t'aider à te poser le soir"]],
+  ["m13","Repas qui cuit","odorat","L'odeur du dîner qui se répand dans le logement.",["Hotte ou fenêtre ouverte","Porte de la cuisine fermée"],["L'odeur de ton plat préféré peut annoncer un moment agréable"]],
+  ["m11","Aliments familiers","gout","Le goût et la texture d'aliments que tu connais bien, préparés de la même façon.",["Changer un seul élément à la fois (cuisson, accompagnement)"],["Garder ces aliments toujours en stock","Si tes choix se restreignent au point de te compliquer la vie, en parler à un médecin ou à un diététicien"]],
   ["m3","Plaid, texture et pression sur le corps","toucher","Un plaid épais ou une couverture lourde posés sur toi, des vêtements d'intérieur : leur poids et leur texture sur ton corps.",["Plaid léger, en matière lisse","Choisir la matière de ton linge et de tes vêtements d'intérieur","Dire à tes proches quels contacts tu acceptes"],["Garder un plaid à portée de main","Essayer une couverture lestée","Coussin serré contre toi"]],
   ["m7","Fatigue","intero","La fatigue de la journée, qui se fait sentir peu à peu ou d'un coup en rentrant.",["Un point rapide sur ton corps en rentrant","Une routine du soir prévisible"]],
-  ["m5", "Te balancer", "equilibre", "Te balancer, bercer ton corps, tourner sur une chaise.", ["Fauteuil fixe", "Regarder un point fixe si la tête tourne"], ["Fauteuil à bascule ou hamac", "T'autoriser à bouger sans te retenir"]],
-  ["m14","Présence d'un animal","toucher","Ton animal contre toi : son poids sur tes jambes, la douceur de son pelage, sa chaleur, son ronronnement ou sa respiration.",["Un coin à toi où il ne vient pas","Un plaid entre toi et ses poils","Le brosser souvent pour limiter les poils"],["Un moment calme avec lui en rentrant","Le laisser s'installer sur tes jambes pour sentir son poids"]]
+  ["m5","Te balancer","equilibre","Te balancer, bercer ton corps, tourner sur une chaise.",["Fauteuil fixe","Regarder un point fixe si la tête tourne"],["Fauteuil à bascule ou hamac","T'autoriser à bouger sans te retenir"]],
+  ["m14","Présence d'un animal","toucher","Ton animal contre toi : son poids sur tes jambes, la douceur de son pelage, sa chaleur, son ronronnement ou sa respiration.",["Un coin à toi où il ne vient pas","Un plaid entre toi et ses poils","Le brosser souvent pour limiter les poils"],["Un moment calme avec lui en rentrant","Le laisser s'installer sur tes jambes pour sentir son poids"]],
+  ["m15","Tenue d'intérieur","toucher","Le moment où tu retires les vêtements de la journée pour une tenue d'intérieur.",["Tenue d'intérieur toujours prête","Te changer dès que tu rentres"],["Enfiler une tenue douce en rentrant peut marquer la fin de la journée"]]
  ]},
  {id:"cinema", name:"Le cinéma", inName:"au cinéma", sub:"Une séance de cinéma", cat:"Vie sociale", scene:"cinema", s:[
-  ["c1","Volume du film","ouie","Explosions, musique et voix, plus fortes qu'à la maison.",["Bouchons filtrants","Place au centre de la salle, loin des enceintes","Séances adaptées (lumière tamisée, son plus bas), si un cinéma proche en propose"]],
+  ["c1","Volume du film","ouie","Explosions, musique et voix, plus fortes qu'à la maison.",["Bouchons filtrants","Place au centre de la salle, loin des enceintes","Séances adaptées (lumière tamisée, son plus bas), si un cinéma proche en propose"],["Un son enveloppant peut rendre le film plus intense"]],
   ["c2","Publicités avant le film","ouie","Des publicités et des bandes-annonces qui s'enchaînent, avec des sons qui changent d'un spot à l'autre.",["Arriver à l'heure du film plutôt qu'à l'heure de la séance","Bouchons filtrants pendant ce temps"]],
   ["c3","Pop-corn et emballages","ouie","Le bruit du pop-corn croqué, des paquets froissés et des pailles dans les gobelets autour de toi.",["Séance moins remplie, en journée","Place en bout de rangée, avec des sièges vides autour"]],
   ["c4","Écran géant","vue","Une image très grande et très lumineuse dans le noir.",["Place plus au fond, l'écran prend moins de place","Fermer les yeux pendant les scènes très claires","Lunettes teintées légères pendant le film"],["Une place plus proche de l'écran peut renforcer ce plaisir"]],
   ["c5","Lumière qui se rallume","vue","La salle s'éclaire d'un coup au générique, puis tu sors en plein jour.",["Lunettes teintées dans la poche","Rester sur ton siège quelques minutes avant de sortir","Sortir pendant le générique, avant que la lumière se rallume"]],
-  ["c6","Téléphones allumés","vue","Des écrans de téléphone qui s'allument dans la salle sombre.",["Rangées de devant, d'où l'on voit moins les écrans des autres","Séance moins remplie"]],
+  ["c6","Téléphones allumés","vue","Des écrans de téléphone qui s'allument dans la salle sombre.",["Rangées de devant, d'où l'on voit moins les écrans des autres","Séance moins remplie","Signaler au personnel un téléphone allumé pendant le film"]],
   ["c7","Images qui bougent vite","equilibre","Caméra qui tremble, travellings rapides, 3D : une impression de mouvement, parfois avec un léger mal au cœur.",["Version 2D plutôt que 3D","Place plus au fond","Regarder un moment un point fixe, en bas de l'écran"]],
-  ["c8","Odeur de pop-corn","odorat","L'odeur sucrée ou beurrée du pop-corn, dans le hall et dans la salle.",["Entrer juste avant le début","Une odeur familière sur un foulard"]],
+  ["c8","Odeur de pop-corn","odorat","L'odeur sucrée ou beurrée du pop-corn, dans le hall et dans la salle.",["Entrer juste avant le début","Une odeur familière sur un foulard"],["Cette odeur peut faire partie du plaisir de la séance"]],
   ["c9","Friandises du cinéma","gout","Pop-corn salé ou sucré, sodas : des saveurs fortes et des bulles.",["Apporter tes propres encas, si le cinéma l'autorise","Une bouteille d'eau"],["Ton encas habituel peut faire partie du rituel de la séance"]],
   ["c10","Accoudoir partagé","toucher","Le contact, ou la crainte du contact, avec le bras de la personne à côté sur un accoudoir partagé.",["Place en bout de rangée","Laisser un siège vide entre toi et les autres quand c'est possible"]],
   ["c11","Basses dans le fauteuil","toucher","Les sons graves font vibrer le fauteuil et le sol.",["Salle classique plutôt qu'une salle à effets (sièges qui bougent, son renforcé)"],["Une salle à son renforcé peut être un bon choix pour toi"]],
-  ["c12","Fraîcheur de la salle","intero","Une salle climatisée et deux heures sans bouger : ton corps se refroidit peu à peu.",["Gilet ou petit plaid dans le sac","Vérifier au milieu du film si tu as froid"]],
-  ["c13","Deux heures assis","proprio","Rester immobile dans le noir, sans pouvoir te lever facilement.",["Place en bout de rangée pour sortir sans déranger","Objet à manipuler discrètement"]]
+  ["c12","Fraîcheur de la salle","intero","Une salle climatisée et deux heures sans bouger : ton corps se refroidit peu à peu.",["Gilet ou petit plaid dans le sac","Vérifier au milieu du film si tu as froid"],["Une salle fraîche peut être agréable si tu as souvent chaud"]],
+  ["c13","Deux heures assis","proprio","Rester immobile dans le noir, sans pouvoir te lever facilement.",["Place en bout de rangée pour sortir sans déranger","Objet à manipuler discrètement"],["Être enfoncé dans un fauteuil peut être enveloppant"]]
  ]},
  {id:"sdb", name:"La salle de bain", inName:"dans la salle de bain", sub:"Se préparer le matin", cat:"Quotidien", scene:"sdb", s:[
-  ["sb1","Aération","ouie","Le bruit de la VMC.",["Musique ou podcast choisi pour couvrir le bruit","Signaler au propriétaire une VMC anormalement bruyante","Passer la VMC en petite vitesse quand c'est possible"]],
+  ["sb1","Aération","ouie","Le bruit de la VMC.",["Musique ou podcast choisi pour couvrir le bruit","Signaler au propriétaire une VMC anormalement bruyante","Passer la VMC en petite vitesse quand c'est possible","Demander à la personne qui partage ta salle de bain de te laisser l'aérer à ton rythme"],["Un bruit de fond continu peut couvrir les autres sons et apaiser"]],
   ["sb2","Sèche-cheveux","ouie","Le bruit fort et aigu du sèche-cheveux, tout près de tes oreilles.",["Sèche-cheveux silencieux","Sécher à la serviette ou à l'air libre"]],
   ["sb3","Brosse à dents électrique","toucher","La vibration de la brosse dans la bouche et sur les dents.",["Brosse manuelle","Mode doux, s'il existe","Utiliser une brosse à dents souple ou ultra-souple"],["Cette vibration peut rendre le brossage plus agréable : garde ta brosse électrique"]],
-  ["sb4","Lumière du miroir","vue","Un éclairage blanc et fort, face au visage.",["Ampoule plus chaude ou variateur","Une lampe d'appoint plutôt que le plafonnier"]],
-  ["sb5","Dentifrice","gout","Le goût du dentifrice et la mousse dans la bouche.",["Dentifrice doux ou sans menthe","Tester plusieurs goûts en petit format","Dentifrice sans agent moussant"]],
+  ["sb4","Lumière du miroir","vue","Un éclairage blanc et fort, face au visage.",["Ampoule plus chaude ou variateur","Une lampe d'appoint plutôt que le plafonnier"],["Une lumière chaude et douce peut rendre le matin plus agréable"]],
+  ["sb5","Dentifrice","gout","Le goût du dentifrice et la mousse dans la bouche.",["Dentifrice doux ou sans menthe","Tester plusieurs goûts en petit format","Dentifrice sans agent moussant"],["Un goût que tu aimes peut rendre le brossage plus agréable"]],
   ["sb6","Produits parfumés","odorat","Savon, shampoing, déodorant : des odeurs qui se concentrent dans une petite pièce.",["Produits sans parfum","Aérer pendant et après"],["Une odeur choisie et toujours la même peut rendre ce moment plus familier"]],
   ["m10","Jet de la douche","toucher","La sensation de l'eau qui tombe sur ta peau.",["Pommeau réglable","Jet plus doux ou en pluie"],["Une douche le soir peut devenir un moment pour te poser"]],
-  ["sb14","Température de l'eau","toucher","La chaleur ou la fraîcheur de l'eau sur ta peau.",["Régler la température avant d'entrer","Mitigeur thermostatique"]],
-  ["sb8","Carrelage froid","toucher","Le sol froid sous les pieds nus en sortant de la douche.",["Tapis de bain épais","Chaussons près de la douche"]],
-  ["sb9","Serviette","toucher","La texture de la serviette sur ta peau, sèche ou encore humide.",["Serviette très douce, dans une matière choisie","Une serviette sèche préparée à l'avance","Préparer une serviette chaude"]],
+  ["sb14","Température de l'eau","toucher","La chaleur ou la fraîcheur de l'eau sur ta peau.",["Régler la température avant d'entrer","Mitigeur thermostatique"],["Une eau très chaude ou fraîche, choisie, peut t'aider à te réveiller ou à te détendre"]],
+  ["sb8","Carrelage froid","toucher","Le sol froid sous les pieds nus en sortant de la douche.",["Tapis de bain épais","Chaussons près de la douche"],["La fraîcheur du carrelage sous les pieds peut réveiller agréablement"]],
+  ["sb9","Serviette","toucher","La texture de la serviette sur ta peau, sèche ou encore humide.",["Serviette très douce, dans une matière choisie","Une serviette sèche préparée à l'avance","Préparer une serviette chaude"],["Une serviette épaisse, serrée autour de toi, peut apaiser"]],
   ["sb10","Étiquettes et coutures","toucher","En t'habillant : étiquettes, coutures et élastiques au contact de ta peau.",["Couper les étiquettes","Vêtements sans couture, ou portés à l'envers sous une autre couche"],["Tes vêtements sûrs, achetés en plusieurs exemplaires, sont une vraie ressource"]],
   ["sb11","Air chaud et humide","intero","Après la douche, l'air chaud et humide, et ce que ton corps en ressent.",["Entrouvrir la porte ou la fenêtre","Installer un déshumidificateur","Finir de te sécher et t'habiller dans une pièce plus fraîche"]],
   ["sb12","Tête penchée","equilibre","Pencher la tête en avant ou en arrière pour te laver les cheveux, puis te redresser.",["Te redresser lentement","Laver tes cheveux en position assise, ou à la douchette"]],
-  ["sb13","Frotter fort","proprio","Te frotter énergiquement avec la serviette ou un gant : une pression forte que tes muscles ressentent.",["Gestes plus légers","Serviette plus douce"],["Une friction énergique peut faire partie de ta routine du matin"]]
+  ["sb13","Frotter fort","proprio","Te frotter énergiquement avec la serviette ou un gant : une pression forte que tes muscles ressentent.",["Gestes plus légers","Serviette plus douce"],["Une friction énergique peut faire partie de ta routine du matin"]],
+  ["sb15","Un petit choc","intero","Un petit choc contre le lavabo ou la porte, et la douleur qui suit, plus ou moins vive ou à peine remarquée.",["Dégager le passage autour du lavabo","Protections d'angle sur les meubles","Un coup d'œil sur ta peau après un choc"]],
+  ["sb16","Élastiques et ceintures","toucher","La pression d'un élastique, d'une ceinture ou d'un col serré, que tu enfiles le matin.",["Vêtements à taille souple","Ceinture desserrée d'un cran","Col ouvert"],["Un vêtement près du corps, choisi, peut aussi rassurer"]]
+ ]},
+ {id:"coiffeur", name:"Le coiffeur", inName:"chez le coiffeur", sub:"Une coupe de cheveux", cat:"Quotidien", scene:"coiffeur", s:[
+  ["cf1","Sèche-cheveux et tondeuse","ouie","Le souffle du sèche-cheveux et la tondeuse près de tes oreilles.",["Demander de sécher à la serviette ou à l'air libre","Demander qu'on te prévienne avant la tondeuse","Rendez-vous aux heures creuses"]],
+  ["cf2","Conversation pendant la coupe","ouie","Le coiffeur qui fait la conversation pendant la coupe.",["Dire dès le début que tu préfères le calme","Écouteurs avec ta musique","Chercher un salon qui propose des coupes en silence, s'il en existe un près de chez toi"]],
+  ["cf3","Musique du salon","ouie","La musique et les conversations des autres clients.",["Rendez-vous à l'ouverture","Demander à baisser le volume"]],
+  ["cf4","Miroir face à toi","vue","Ton reflet face à toi pendant toute la coupe, sous une lumière vive.",["Fermer les yeux un moment","Regarder un point du miroir à côté de toi"]],
+  ["cf5","Gestes près des yeux","vue","Les ciseaux et le peigne qui passent près de ton visage.",["Fermer les yeux pendant la coupe de la frange","Demander qu'on te prévienne"]],
+  ["cf6","Produits capillaires","odorat","L'odeur des shampooings, laques et colorations.",["Demander des produits sans parfum","Rendez-vous loin des colorations","Aérer tes cheveux en sortant"]],
+  ["cf7","Mains dans tes cheveux","toucher","Les mains du coiffeur sur ta tête et ton cuir chevelu.",["Dire si tu préfères un geste ferme à un toucher léger","Demander qu'on t'annonce chaque étape"],["Un massage du cuir chevelu au bac peut être très agréable"]],
+  ["cf8","Cheveux qui tombent","toucher","Les petits cheveux qui tombent sur ton cou et ton visage.",["Demander une cape bien ajustée au cou","Demander un coup de brosse douce entre deux étapes","Prévoir un haut à changer après"]],
+  ["cf9","Cape autour du cou","toucher","La cape attachée autour de ton cou.",["Demander de la desserrer","Une serviette en tissu sous la cape"]],
+  ["cf10","Eau du bac","toucher","L'eau du shampooing, plus ou moins chaude, sur ta tête.",["Dire la température qui te convient","Venir avec les cheveux déjà lavés"],["L'eau tiède sur la tête peut être très apaisante"]],
+  ["cf11","Tête en arrière au bac","equilibre","La tête basculée en arrière dans le bac à shampooing.",["Demander un coussin pour la nuque","Te redresser lentement","Venir avec les cheveux déjà lavés"]],
+  ["cf12","Rester immobile","proprio","Garder la tête droite et immobile pendant la coupe.",["Demander des pauses","Objet à manipuler sous la cape"]],
+  ["cf13","Chaleur du sèche-cheveux","intero","La chaleur de l'air sur ta nuque et ton visage.",["Demander un air plus tiède","Sécher à l'air libre"]]
+ ]},
+ {id:"centre", name:"Le centre commercial", inName:"au centre commercial", sub:"Un après-midi dans les boutiques", cat:"Quotidien", scene:"centre", s:[
+  ["cc1","Brouhaha de la galerie","ouie","Musique, voix et pas qui résonnent sous la verrière.",["Venir à l'ouverture","Demander à l'accueil du centre les heures les plus calmes","Casque à réduction de bruit","Liste des boutiques où tu veux aller"]],
+  ["cc2","Annonces au micro","ouie","Les messages diffusés dans toute la galerie.",["Bouchons filtrants","Venir aux heures creuses"]],
+  ["cc3","Alarme d'une boutique","ouie","L'antivol qui sonne à la sortie d'une boutique.",["Garder le ticket à portée de main","Bouchons filtrants"]],
+  ["cc4","Vitrines et enseignes","vue","Des enseignes lumineuses, des écrans publicitaires et des vitrines partout.",["Plan du centre consulté à l'avance","Regarder seulement la boutique où tu vas","Casquette"]],
+  ["cc5","Foule en mouvement","vue","Des groupes qui marchent dans toutes les directions.",["Venir en semaine, le matin","Marcher le long des vitrines"]],
+  ["cc6","Sol brillant","vue","Un sol carrelé qui renvoie la lumière.",["Lunettes teintées","Regarder les vitrines plutôt que le sol"]],
+  ["cc7","Parfums des boutiques","odorat","Des parfums diffusés à l'entrée des boutiques, mêlés aux odeurs de nourriture.",["Changer d'allée","Une odeur familière sur toi"]],
+  ["cc8","Aire de restauration","gout","Un repas rapide pris dans l'aire de restauration.",["Manger avant de venir","Emporter ton repas pour le manger au calme","Choisir un plat que tu connais"],["Ton plat habituel peut faire partie du plaisir de la sortie"]],
+  ["cc9","Contacts dans la foule","toucher","Des passants qui te frôlent dans les allées et sur les escalators.",["Heures creuses","Sac porté devant"]],
+  ["cc10","Escalators et ascenseurs vitrés","equilibre","Les escalators en enfilade et les ascenseurs vitrés au-dessus du vide.",["Tenir la rampe","Regarder devant toi plutôt qu'en bas","Escaliers ou ascenseur fermé"]],
+  ["cc11","Chaleur et air sec","intero","Une température élevée et un air sec, tout l'après-midi.",["Vêtements en couches","Gourde","Pauses dehors"]],
+  ["cc12","Fatigue de la sortie","intero","La fatigue qui monte après plusieurs boutiques.",["Liste courte de boutiques","Pause assise à mi-parcours","Prévoir un temps calme en rentrant"]],
+  ["cc13","Marcher longtemps","proprio","De longues allées au sol dur.",["Chaussures confortables","Itinéraire court"],["Marcher longtemps peut aussi t'aider à te recentrer"]]
  ]},
  {id:"cuisine", name:"En cuisine", inName:"en cuisine", sub:"Un service dans une cuisine de restaurant", cat:"Travail", scene:"cuisine", s:[
   ["k1","Commandes criées","ouie","Les commandes annoncées à voix haute, d'un bout à l'autre de la cuisine.",["Bon de commande imprimé ou écran à ton poste, en plus de la voix","Convenir de qui t'annonce les commandes"]],
-  ["k2","Hottes","ouie","Le souffle continu des hottes pendant tout le service.",["Bouchons filtrants, s'ils laissent entendre les annonces","Pauses hors de la cuisine"]],
+  ["k2","Hottes","ouie","Le souffle continu des hottes pendant tout le service.",["Bouchons filtrants, s'ils laissent entendre les annonces","Pauses hors de la cuisine","Demander une pause hors de la cuisine après les services les plus bruyants"]],
   ["k3","Minuteurs et alarmes","ouie","Les bips des fours et des minuteurs, à plusieurs postes en même temps.",["Un minuteur à toi, avec un son ou une vibration que tu reconnais"]],
   ["k4","Plonge","ouie","Le choc des casseroles, des plaques et des plateaux à la plonge.",["Poste éloigné de la plonge"]],
   ["k5","Éclairage sur l'inox","vue","Une lumière blanche et forte au-dessus des plans de travail, renvoyée par l'inox.",["Calot ou casquette à visière, si la tenue le permet","Pauses dans une pièce moins éclairée"]],
@@ -1224,15 +1296,15 @@ const RAW = [
   ["k7","Odeurs mêlées","odorat","Friture, grillades, poisson, épices : plusieurs odeurs fortes en même temps.",["Poste éloigné de la friteuse","Pauses à l'air libre"]],
   ["k8","Produits de nettoyage","odorat","L'odeur du dégraissant et de la javel au moment du nettoyage.",["Aération pendant le nettoyage","Produits moins odorants, si l'employeur peut en choisir"]],
   ["k9","Goûter les plats","gout","Goûter les sauces et les assaisonnements plusieurs fois par service.",["Petite quantité, cuillère propre à chaque fois","Repères écrits pour l'assaisonnement (grammages)"],["Un goût très fin est un vrai atout en cuisine"]],
-  ["k10","Matières à manipuler","toucher","Viande crue, poisson, pâtes collantes : des matières humides ou gluantes sous les doigts.",["Gants alimentaires jetables","Pinces et spatules plutôt que les mains"]],
+  ["k10","Matières à manipuler","toucher","Viande crue, poisson, pâtes collantes : des matières humides ou gluantes sous les doigts.",["Gants alimentaires jetables","Pinces et spatules plutôt que les mains"],["Manipuler certaines matières (pâte, farine) peut être très agréable"]],
   ["k11","Chaleur des fourneaux","intero","La chaleur des plaques, des fours et des friteuses pendant tout le service.",["Gourde d'eau fraîche à ton poste","Pause au frais entre deux pics d'activité","Veste de cuisine en tissu léger"]],
   ["k12","Soif pendant le service","intero","Pendant le service, la soif peut passer inaperçue jusqu'à la fin.",["Gourde à portée de main","Boire à chaque pause convenue"]],
-  ["k13","Debout toute la journée","proprio","Des heures debout, à piétiner sur un sol dur.",["Chaussures de sécurité confortables, avec semelles adaptées","Tapis anti-fatigue au poste"]],
+  ["k13","Debout toute la journée","proprio","Des heures debout, à piétiner sur un sol dur.",["Chaussures de sécurité confortables, avec semelles adaptées","Tapis anti-fatigue au poste"],["Rester debout et en mouvement peut t'aider à garder ton énergie"]],
   ["k14","Charges lourdes","proprio","Porter des marmites, des bacs et des cartons de livraison.",["Chariot pour les charges","Porter à deux les plus lourdes"],["L'effort physique peut t'aider à te recentrer dans la journée"]],
   ["k15","Te baisser, te retourner","equilibre","Te baisser vers les frigos du bas, te retourner vite vers le passe : ta tête change souvent de position.",["Ranger ton poste pour garder les produits à hauteur","Gestes plus lents quand le rythme le permet"]]
  ]},
  {id:"atelier", name:"L'atelier", inName:"à l'atelier", sub:"Une journée sur un poste en atelier", cat:"Travail", scene:"atelier", s:[
-  ["w1","Machines","ouie","Le bruit continu des machines, toute la journée.",["Protections auditives fournies par l'employeur, à essayer en plusieurs modèles","Bouchons moulés sur mesure, si le poste le permet"]],
+  ["w1","Machines","ouie","Le bruit continu des machines, toute la journée.",["Protections auditives fournies par l'employeur, à essayer en plusieurs modèles","Bouchons moulés sur mesure, si le poste le permet","Demander un poste plus éloigné des machines les plus bruyantes"]],
   ["w2","Chocs métalliques","ouie","Des coups secs et soudains : pièce qui tombe, marteau, presse.",["Protections auditives portées en continu","Poste éloigné des zones de frappe"]],
   ["w3","Bip de recul","ouie","Le signal sonore des chariots élévateurs qui reculent.",["Connaître les circuits des chariots pour les anticiper","Choisir avec l'employeur des protections qui laissent entendre les alarmes"]],
   ["w4","Radio de l'atelier","ouie","Une radio allumée par-dessus le bruit des machines.",["Convenir avec l'équipe du volume ou des horaires de la radio"],["Une musique choisie en commun peut aussi rendre la journée plus agréable"]],
@@ -1242,15 +1314,16 @@ const RAW = [
   ["w8","Goût de poussière","gout","Un goût de poussière, de métal ou de sciure dans la bouche en fin de journée.",["Masque anti-poussière fourni par l'employeur","Gourde pour te rincer la bouche"]],
   ["w9","Casque et lunettes","toucher","Lunettes et casque antibruit qui serrent les tempes et les oreilles.",["Essayer plusieurs modèles fournis par l'employeur","Coussinets de rechange"]],
   ["w10","Gants de travail","toucher","La matière des gants et la transpiration à l'intérieur.",["Gants à ta taille, dans une matière qui te convient","Sous-gants fins en coton"]],
-  ["w11","Vibrations des outils","toucher","Perceuse, ponceuse, visseuse : les vibrations dans les mains et les bras.",["Outils à poignées anti-vibrations","Alterner les tâches au cours de la journée"]],
+  ["w11","Vibrations des outils","toucher","Perceuse, ponceuse, visseuse : les vibrations dans les mains et les bras.",["Outils à poignées anti-vibrations","Alterner les tâches au cours de la journée"],["Une vibration régulière et maîtrisée peut aussi aider à se concentrer"]],
   ["w12","Température de l'atelier","intero","Un grand espace froid l'hiver, chaud l'été : ton corps le ressent au fil de la journée.",["Vêtements en couches","Gourde"]],
   ["w13","Gestes répétés","proprio","Le même geste répété des centaines de fois au même poste.",["Rotation des postes","Micro-pauses pour bouger autrement"],["Le rythme régulier d'un geste maîtrisé peut aussi être apaisant"]],
   ["w14","Port de charges","proprio","Soulever et déplacer des pièces ou des caisses.",["Aides à la manutention (diable, table élévatrice)","Formation aux gestes et postures"],["L'effort physique peut t'aider à te recentrer dans la journée"]],
-  ["w15","Escabeau et passerelles","equilibre","Monter sur un escabeau ou une passerelle, regarder en hauteur puis vers le bas.",["Rampes de maintien","Monter et descendre sans te presser"]]
+  ["w15","Escabeau et passerelles","equilibre","Monter sur un escabeau ou une passerelle, regarder en hauteur puis vers le bas.",["Rampes de maintien","Monter et descendre sans te presser"]],
+  ["w16","Petite coupure","intero","Une petite coupure ou une écorchure en manipulant une pièce, ressentie tout de suite ou découverte plus tard.",["Gants adaptés à la tâche","Regarder tes mains à chaque pause","Trousse de secours connue et accessible"]]
  ]},
  {id:"musee", name:"Le musée", inName:"au musée", sub:"Une visite d'exposition", cat:"Vie sociale", scene:"musee", s:[
   ["mu1","Échos","ouie","Dans les grandes salles, les pas et les voix résonnent.",["Visite en semaine ou à l'ouverture","Bouchons filtrants"]],
-  ["mu2","Visite guidée","ouie","Un guide qui parle fort à un groupe, juste à côté de toi.",["Changer de salle et revenir plus tard","Audioguide au casque, à ton propre rythme"]],
+  ["mu2","Visite guidée","ouie","Un guide qui parle fort à un groupe, juste à côté de toi.",["Changer de salle et revenir plus tard","Audioguide au casque, à ton propre rythme","Demander à l'accueil les horaires des visites guidées"],["Une voix posée qui explique peut aider à te repérer dans la visite"]],
   ["mu3","Alarme des œuvres","ouie","Un signal sonore quand quelqu'un s'approche trop d'une œuvre.",["Repérer les lignes au sol et les cordons en entrant dans la salle"]],
   ["mu4","Spots dans la pénombre","vue","Des salles sombres avec des œuvres très éclairées.",["Pauses dans les salles éclairées par le jour","Lunettes teintées"]],
   ["mu5","Reflets sur les vitrines","vue","Les lumières et les silhouettes qui se reflètent sur les vitres.",["Changer d'angle pour regarder","Visite à une heure moins fréquentée"]],
@@ -1260,25 +1333,27 @@ const RAW = [
   ["mu9","Interdit de toucher","toucher","Des sculptures, des tissus, des objets qu'on ne peut pas toucher.",["Objet à manipuler dans la poche","Espaces tactiles ou ateliers, si le musée en propose"],["Un parcours tactile peut rendre la visite plus riche"]],
   ["mu10","Fraîcheur des salles","intero","Certaines salles sont gardées fraîches pour protéger les œuvres.",["Gilet dans le sac","Garder ta veste plutôt que la laisser au vestiaire"]],
   ["mu11","Fatigue du musée","intero","Après une heure de visite, la fatigue peut arriver d'un coup.",["Visite courte et ciblée","Pause sur un banc ou au café à mi-parcours"]],
-  ["mu12","Piétiner","proprio","Marcher lentement, t'arrêter, repartir, pendant des heures.",["Siège pliant, si le musée en prête","Chaussures confortables"]],
-  ["mu13","Escalators et grands escaliers","equilibre","Monter et descendre les étages, parfois en escalator.",["Tenir la rampe","Prendre l'ascenseur"]]
+  ["mu12","Piétiner","proprio","Marcher lentement, t'arrêter, repartir, pendant des heures.",["Siège pliant, si le musée en prête","Chaussures confortables"],["Marcher à ton rythme d'une salle à l'autre peut être agréable"]],
+  ["mu13","Escalators et grands escaliers","equilibre","Monter et descendre les étages, parfois en escalator.",["Tenir la rampe","Prendre l'ascenseur"],["Te laisser porter par l'escalator peut être agréable"]],
+  ["mu14","Café du musée","gout","Une boisson ou une pâtisserie au café du musée, à mi-visite.",["Apporter ta gourde","Commander ce que tu connais"],["Une pause gourmande peut couper agréablement la visite"]]
  ]},
  {id:"concert", name:"Le concert", inName:"au concert", sub:"Un concert en salle", cat:"Vie sociale", scene:"concert", s:[
   ["co1","Volume du concert","ouie","Un son très fort pendant toute la durée du concert.",["Bouchons filtrants pour la musique","Place au fond ou en gradins, loin des enceintes"]],
   ["co2","Clameur du public","ouie","Le public qui crie, chante ou applaudit d'un coup.",["Bouchons filtrants","Place en gradins"],["Chanter avec la salle peut aussi être un moment fort"]],
   ["co3","Oreilles qui sifflent","ouie","Un sifflement ou des oreilles cotonneuses après le concert.",["Bouchons pendant tout le concert, pas seulement à la fin","Repos au calme ensuite","Si le sifflement ou l'oreille cotonneuse dure encore le lendemain, consulter un médecin ou un ORL en urgence"]],
-  ["co4","Jeux de lumière","vue","Des projecteurs colorés qui balaient la salle, parfois des flashs stroboscopiques.",["Te renseigner à l'avance sur les effets stroboscopiques","Lunettes teintées","Regarder la scène plutôt que les projecteurs"]],
+  ["co4","Jeux de lumière","vue","Des projecteurs colorés qui balaient la salle, parfois des flashs stroboscopiques.",["Te renseigner à l'avance sur les effets stroboscopiques","Lunettes teintées","Regarder la scène plutôt que les projecteurs"],["Les lumières qui suivent la musique peuvent faire partie du plaisir du concert"]],
   ["co5","Écrans géants","vue","Des écrans de chaque côté de la scène, avec des images qui changent vite.",["Place d'où l'on voit surtout la scène"]],
   ["co6","Foule qui bouge","vue","Des gens qui sautent, lèvent les bras et bougent devant toi.",["Gradins assis","Bords de la fosse"]],
   ["co7","Basses dans le corps","toucher","Les basses font vibrer le sol et la poitrine.",["T'éloigner des enceintes de basses"],["Tu peux te rapprocher des enceintes de basses un moment, avec des bouchons"]],
-  ["co8","Bousculades","toucher","Des corps qui te touchent et te poussent dans la fosse.",["Gradins ou places assises","Rester près d'un bord ou d'une sortie"]],
+  ["co8","Bousculades","toucher","Des corps qui te touchent et te poussent dans la fosse.",["Gradins ou places assises","Rester près d'un bord ou d'une sortie","Demander au personnel où se trouve un espace plus calme"]],
   ["co9","Odeurs de foule","odorat","Transpiration, bière renversée, fumée des effets de scène.",["Place en gradins, plus aérée","Une odeur familière sur un foulard"]],
   ["co15","Boissons du bar","gout","Bière, soda ou eau au gobelet : saveurs, bulles, température.",["Commander ta boisson habituelle","Eau entre deux boissons"],["Ta boisson sûre peut faire partie du plaisir du concert"]],
   ["co10","Chaleur de la fosse","intero","La chaleur monte avec la foule et les projecteurs.",["Tenue légère et vestiaire","Pauses près du bar ou dehors"]],
   ["co11","Soif","intero","Dans la chaleur, la soif peut monter sans que tu t'en rendes compte.",["Boire entre deux parties du concert","Gourde, si la salle l'autorise"]],
   ["co14","Envie d'aller aux toilettes","intero","Le besoin d'aller aux toilettes pendant un long concert, remarqué tôt ou tard.",["Y aller pendant l'entracte ou un morceau calme","Place près d'une sortie"]],
   ["co12","Sauter avec la foule","equilibre","Sauter, te balancer, tourner la tête au rythme de la musique.",["Rester sur les bords pour bouger à ton rythme","Pause assise dès que la tête tourne"],["Une façon de vivre la musique avec tout le corps"]],
-  ["co13","Debout des heures","proprio","Rester debout pendant tout le concert, parfois serré.",["Places assises en gradins","T'asseoir pendant la première partie ou l'entracte"]]
+  ["co13","Debout des heures","proprio","Rester debout pendant tout le concert, parfois serré.",["Places assises en gradins","T'asseoir pendant la première partie ou l'entracte"],["Bouger au rythme de la musique peut rendre l'attente debout plus agréable"]],
+  ["co16","Pieds et dos douloureux","intero","Après des heures debout, les pieds ou le dos qui font mal, ressentis pendant le concert ou seulement après.",["Chaussures confortables","T'asseoir pendant l'entracte","Places assises en gradins"]]
  ]},
  {id:"foret", name:"La forêt", inName:"en forêt", sub:"Une balade en forêt", cat:"Dehors", scene:"foret", s:[
   ["fo1","Silence","ouie","Un calme profond, où chaque petit bruit se remarque.",["Musique ou son connu, si le silence devient trop présent"],["Tu peux prévoir une balade en forêt après une période chargée"]],
@@ -1289,14 +1364,29 @@ const RAW = [
   ["fo7","Terre et résine","odorat","L'odeur de la terre humide, des feuilles mortes et des pins.",["Balade par temps sec, quand l'odeur est moins forte"],["Tu peux te promener après la pluie, quand cette odeur est plus forte"]],
   ["fo15","Encas en chemin","gout","Le goût d'un encas ou d'une gorgée d'eau pendant la balade.",["Encas que tu connais bien","Gourde dont le goût te convient"],["Un encas familier peut marquer une pause agréable"]],
   ["fo8","Branches et ronces","toucher","Des branches, des herbes hautes ou des ronces qui frôlent les jambes et les bras.",["Pantalon long et manches longues","Rester sur les sentiers"]],
-  ["fo10","Fraîcheur humide","intero","L'air frais et humide du sous-bois.",["Une couche supplémentaire dans le sac"]],
-  ["fo11","Fatigue de la marche","intero","La fatigue qui monte pendant la marche ou se fait sentir au retour.",["Boucle courte, pause à mi-parcours","Encas et gourde"]],
+  ["fo10","Fraîcheur humide","intero","L'air frais et humide du sous-bois.",["Une couche supplémentaire dans le sac"],["L'air frais peut t'aider à te sentir bien réveillé"]],
+  ["fo11","Fatigue de la marche","intero","La fatigue qui monte pendant la marche ou se fait sentir au retour.",["Boucle courte, pause à mi-parcours","Encas et gourde","Demander à la personne qui t'accompagne de marcher à ton rythme"]],
   ["fo14","Cœur et souffle","intero","Dans une montée, ton cœur bat plus vite et ton souffle s'accélère.",["Monter à ton rythme, avec des pauses","Itinéraire plus plat"],["Sentir ton cœur ralentir en haut peut être un repère apaisant"]],
   ["fo12","Racines et boue","proprio","Racines, cailloux, terre glissante : tes pieds et tes chevilles s'ajustent à chaque pas.",["Chaussures de marche","Bâtons de marche"],["Marcher sur un sol varié aide certaines personnes à se sentir dans leur corps"]],
-  ["fo13","Montées et descentes","equilibre","Monter et descendre des pentes.",["Itinéraire plat","Descendre lentement, en regardant un peu devant toi"]]
+  ["fo13","Montées et descentes","equilibre","Monter et descendre des pentes.",["Itinéraire plat","Descendre lentement, en regardant un peu devant toi"],["Une descente à ton rythme peut être un plaisir"]]
+ ]},
+ {id:"gare", name:"La gare", inName:"à la gare", sub:"Attendre ton train", cat:"Dehors", scene:"gare", s:[
+  ["ga1","Annonces","ouie","Les annonces sonores qui résonnent sous la verrière.",["Application de la compagnie pour suivre les quais et les retards","Casque à volume modéré, pour entendre l'essentiel","Te placer loin des haut-parleurs"]],
+  ["ga2","Train qui entre en gare","ouie","Le freinage, le souffle et le bruit du train qui arrive à quai.",["Te tenir en retrait du bord du quai","Bouchons filtrants"]],
+  ["ga3","Valises et brouhaha","ouie","Le roulement des valises et les voix qui résonnent dans le hall.",["Attendre dans une salle d'attente plus calme","Casque"]],
+  ["ga4","Panneaux d'affichage","vue","Les panneaux qui changent : voies, horaires, retards.",["Suivre ton train sur ton téléphone","Repérer à l'avance le panneau qui te concerne","Demander à un agent"]],
+  ["ga5","Foule dans le hall","vue","Des personnes qui marchent vite dans tous les sens.",["Arriver en avance","Attendre près d'un mur ou d'un pilier","Voyager aux heures creuses"]],
+  ["ga6","Odeurs de la gare","odorat","Viennoiseries, café, freins et tabac mêlés.",["Attendre sur un quai moins fréquenté","Une odeur familière sur un foulard"]],
+  ["ga7","Café du distributeur","gout","Un café ou un encas pris à la machine en attendant.",["Apporter ta boisson","Choisir ce que tu connais"],["Une boisson familière peut faire de l'attente un moment à toi"]],
+  ["ga8","Bousculades","toucher","Des passants qui te frôlent ou te bousculent en courant vers leur train.",["Attendre dans un coin","Sac porté devant","Monter dans le train une fois la foule passée"]],
+  ["ga9","Courant d'air sur le quai","toucher","L'air froid ou le souffle du train qui passe.",["Veste dans le sac","Attendre dans l'abri du quai"],["Le souffle d'air frais peut aussi réveiller agréablement"]],
+  ["ga10","Escalators","equilibre","Les escalators et les escaliers entre les quais, avec une valise.",["Tenir la rampe","Prendre l'ascenseur","Monter à ton rythme"],["Te laisser porter par l'escalator peut être agréable"]],
+  ["ga11","Train d'à côté qui démarre","equilibre","Le train d'à côté démarre et donne l'impression que c'est le tien qui bouge.",["Regarder un point fixe sur le quai","Fermer les yeux un instant"]],
+  ["ga12","Peur de rater ton train","intero","Le cœur qui accélère, le souffle court, quand l'heure approche.",["Arriver en avance","Billet prêt sur ton téléphone","Repérer la voie avant d'aller acheter quelque chose"]],
+  ["ga13","Porter tes bagages","proprio","Porter ou tirer une valise lourde dans la foule.",["Valise à roulettes","Bagages réduits","Consigne si tu as du temps"],["L'effort de porter peut t'aider à te recentrer"]]
  ]},
  {id:"terrasse", name:"La terrasse d'un bar", inName:"en terrasse", sub:"Un verre en terrasse", cat:"Vie sociale", scene:"terrasse", s:[
-  ["ba1","Tables voisines","ouie","Les voix des autres tables, mêlées à la conversation.",["Table en bout de terrasse","Table contre un mur ou une jardinière"]],
+  ["ba1","Tables voisines","ouie","Les voix des autres tables, mêlées à la conversation.",["Table en bout de terrasse","Table contre un mur ou une jardinière","Demander au serveur une table plus à l'écart"],["Un léger brouhaha peut donner un sentiment de compagnie sans obligation de parler"]],
   ["ba2","Circulation","ouie","Le bruit des voitures, des scooters et des bus qui passent tout près.",["Terrasse sur une place piétonne ou dans une cour","Table au fond de la terrasse, côté mur"]],
   ["ba3","Percolateur","ouie","Le sifflement de la machine à café et les tasses qui claquent au comptoir.",["Table loin de la porte du bar"]],
   ["ba4","Guêpes","ouie","Le bourdonnement d'une guêpe qui tourne autour du verre.",["Couvrir le verre avec un sous-verre","Boissons moins sucrées en été"]],
@@ -1305,13 +1395,14 @@ const RAW = [
   ["ba7","Pigeons et moineaux","vue","Des oiseaux qui se posent près des tables, parfois sur la table.",["Ne pas laisser de nourriture à découvert"]],
   ["ba8","Fumée de cigarette","odorat","La fumée d'une table voisine, poussée par le vent.",["Changer de table","Te placer du côté d'où vient le vent","T'installer à l'intérieur si la fumée persiste"]],
   ["ba9","Bulles et saveurs","gout","Le goût d'une boisson amère ou très sucrée, et les bulles en bouche.",["Commander ta boisson habituelle","Demander une carafe d'eau"],["Ta boisson sûre fait partie du plaisir de la sortie"]],
-  ["ba10","Chaise métallique","toucher","Le contact d'une chaise en métal, froide l'hiver, brûlante au soleil.",["Veste ou coussin sur la chaise","Chaise à l'ombre"]],
+  ["ba10","Chaise métallique","toucher","Le contact d'une chaise en métal, froide l'hiver, brûlante au soleil.",["Veste ou coussin sur la chaise","Chaise à l'ombre"],["La fraîcheur du métal peut être agréable par temps chaud"]],
   ["ba11","Frôlements","toucher","Les serveurs et les clients qui t'effleurent en passant entre les tables.",["Place contre le mur ou en bout de rang"]],
   ["ba12","Chaleur ou fraîcheur","intero","Entre soleil et ombre, ton corps passe vite du chaud au frais.",["Vêtements en couches","Changer de table"]],
-  ["ba13","Tables serrées","proprio","Peu de place entre les chaises : tu dois te tourner, te faufiler, rentrer les coudes.",["Table en bord de terrasse","Venir à une heure creuse"]]
+  ["ba13","Tables serrées","proprio","Peu de place entre les chaises : tu dois te tourner, te faufiler, rentrer les coudes.",["Table en bord de terrasse","Venir à une heure creuse"]],
+  ["ba14","Chaise qui bascule","equilibre","Une chaise posée sur un sol inégal, qui bascule un peu quand tu bouges.",["Changer de chaise","Caler le pied de la chaise","Demander une table sur un sol plat"],["Te balancer doucement sur ta chaise peut t'apaiser"]]
  ]},
  {id:"attente", name:"La salle d'attente", inName:"dans la salle d'attente", sub:"Un rendez-vous médical", cat:"Santé", scene:"attente", s:[
-  ["a1","Son de la télé","ouie","Une télévision allumée dans la salle.",["Casque avec un son connu","Coin le plus éloigné de l'écran"]],
+  ["a1","Son de la télé","ouie","Une télévision allumée dans la salle.",["Casque avec un son connu","Coin le plus éloigné de l'écran","Demander au secrétariat de baisser le son de la télé"],["Un son de fond connu peut occuper l'attente"]],
   ["a12","Sonnette de la porte","ouie","Un carillon à chaque entrée et sortie.",["Place loin de l'entrée","Bouchons filtrants"]],
   ["a7","Appel des patients","ouie","On appelle les noms à voix haute, sans prévenir.",["Te placer près de la porte du cabinet","Prévenir le secrétariat que tu attends dehors"]],
   ["a9","Toux et reniflements","ouie","Des toux et des reniflements répétés autour de toi.",["Casque","Changer de place"]],
@@ -1322,8 +1413,66 @@ const RAW = [
   ["a3","Désinfectant","odorat","L'odeur des produits désinfectants.",["Masque en tissu","Une odeur familière sur un foulard","Attendre dehors"]],
   ["a10","Gel sur les mains","toucher","La sensation froide puis collante du gel hydroalcoolique.",["Tes lingettes","Te laver les mains au lavabo si possible"]],
   ["a4","Contact avec ton voisin","toucher","Le bras ou l'épaule de la personne assise à côté de toi.",["Chaise en bout de rangée","Sac sur la chaise voisine","Rester debout près de la porte"]],
-  ["a14", "Chaleur de la salle", "intero", "Une salle chauffée à l'air confiné : ce que ton corps ressent en attendant.", ["Vêtements en couches", "Gourde d'eau fraîche à portée de main", "Attendre près d'une fenêtre ou dehors"]],
+  ["a14","Chaleur de la salle","intero","Une salle chauffée à l'air confiné : ce que ton corps ressent en attendant.",["Vêtements en couches","Gourde d'eau fraîche à portée de main","Attendre près d'une fenêtre ou dehors"]],
   ["a8","Chaises rigides","proprio","Une chaise dure, sans pouvoir bouger.",["Te lever et marcher dans le couloir","Objet à manipuler"]]
+ ]},
+ {id:"medecin", name:"Le cabinet médical", inName:"chez le médecin", sub:"Une consultation chez le médecin", cat:"Santé", scene:"medecin", s:[
+  ["cm1","Bruits du cabinet","ouie","Le téléphone, l'imprimante et les bruits du couloir pendant que le médecin te parle.",["Demander à fermer la porte","Demander au médecin d'écrire l'essentiel","Noter tes questions avant le rendez-vous"]],
+  ["cm2","Tensiomètre","ouie","Le brassard qui se gonfle et le bip de l'appareil.",["Demander qu'on te prévienne avant de commencer","Regarder l'écran de l'appareil pour anticiper","Respirer lentement pendant la mesure"]],
+  ["cm3","Lampe d'examen","vue","La lampe d'examen dirigée vers toi, et la lumière blanche du plafond.",["Demander à orienter la lampe","Fermer les yeux pendant l'examen","Lunettes teintées jusqu'à l'examen"]],
+  ["cm4","Affiches médicales","vue","Des affiches avec des schémas du corps ou des images de maladies.",["Regarder un point neutre","Demander à t'asseoir face à un mur nu"]],
+  ["cm5","Odeur de désinfectant","odorat","L'odeur d'alcool et de produits désinfectants dans la pièce.",["Une odeur familière sur un foulard","Demander à aérer","Respirer par la bouche quelques instants"]],
+  ["cm6","Être examiné","toucher","Les mains du médecin, le stéthoscope froid, la palpation.",["Demander qu'on t'explique chaque geste avant","Dire si tu préfères une pression ferme à un toucher léger","Garder un vêtement si l'examen le permet"]],
+  ["cm7","Papier de la table d'examen","toucher","Le papier qui crisse et colle sous toi sur la table d'examen.",["Garder un vêtement entre toi et le papier","T'asseoir plutôt que t'allonger quand c'est possible"]],
+  ["cm8","Te déshabiller","toucher","Retirer une partie de tes vêtements dans une pièce fraîche.",["Tenue facile à enlever ce jour-là","Demander si c'est nécessaire","Un gilet à remettre aussitôt"]],
+  ["cm9","Cœur qui s'accélère","intero","Ton cœur qui bat plus vite, tes mains moites, avant ou pendant la consultation.",["Arriver en avance pour te poser","Ralentir ta respiration","Dire au médecin que ce rendez-vous te demande un effort"]],
+  ["cm10","Douleur à décrire","intero","Le moment où il faut dire où tu as mal, depuis quand et à quel point.",["Noter avant le rendez-vous où et quand tu as mal","Montrer l'endroit sur un schéma du corps","Situer ta douleur de 0 à 10"]],
+  ["cm11","Rester immobile","proprio","Garder une position sans bouger pendant l'examen.",["Demander combien de temps ça dure","Serrer un objet dans la main","Respirer lentement en comptant"]],
+  ["cm12","Table qui monte","equilibre","La table d'examen qui monte ou s'incline, puis te relever.",["Te relever lentement","Demander qu'on te prévienne avant de faire bouger la table"]],
+  ["cm13","Conversation dans une petite pièce","ouie","La voix du médecin et la tienne, de près, dans une pièce fermée.",["Demander une pause pour réfléchir avant de répondre","Venir avec une personne de confiance"]]
+ ]},
+ {id:"dentiste", name:"Le dentiste", inName:"chez le dentiste", sub:"Un rendez-vous chez le dentiste", cat:"Santé", scene:"dentiste", s:[
+  ["de1","Fraise et aspiration","ouie","Le sifflement aigu de la fraise et le bruit de l'aspiration.",["Écouteurs avec ta musique, si le dentiste l'accepte","Convenir d'un signe de la main pour demander une pause","Rendez-vous plus courts, en plusieurs fois"]],
+  ["de2","Bruits dans ta bouche","ouie","Les grattements et les vibrations des instruments, entendus de l'intérieur.",["Musique dans les écouteurs","Demander qu'on t'annonce chaque étape"]],
+  ["de3","Lampe au-dessus de toi","vue","La lampe puissante orientée vers ton visage.",["Lunettes de soleil, que beaucoup de cabinets prêtent","Fermer les yeux","Demander à orienter la lampe"]],
+  ["de4","Visage masqué","vue","Le visage du dentiste caché derrière le masque et la visière.",["Demander qu'on te parle en face avant de commencer","Regarder un point au plafond"]],
+  ["de5","Odeur du cabinet","odorat","L'odeur de produits dentaires et de désinfectant.",["Une odeur familière sur un foulard jusqu'au fauteuil","Respirer lentement par le nez"]],
+  ["de6","Goût des produits","gout","Le goût du bain de bouche, de la pâte ou des produits utilisés pendant le soin.",["Demander s'il existe un goût neutre","Te rincer la bouche dès que possible","Prévenir des goûts que tu ne supportes pas"]],
+  ["de7","Instruments dans la bouche","toucher","Les instruments, les doigts gantés et le coton dans ta bouche.",["Demander qu'on t'annonce chaque geste","Convenir d'un signe pour faire une pause","Rendez-vous en début de journée"]],
+  ["de8","Eau et aspiration","toucher","L'eau projetée et l'aspiration qui tire dans ta bouche.",["Demander de petites pauses pour avaler","Signe de la main pour arrêter"]],
+  ["de9","Douleur pendant le soin","intero","La douleur ou la gêne pendant le soin, ressentie fort, un peu ou à peine.",["Dire comment tu ressens la douleur, même si tu la perçois peu","Demander une anesthésie adaptée","Convenir d'un signe pour signaler la douleur"]],
+  ["de10","Lèvre endormie","intero","Après l'anesthésie, une joue ou une lèvre que tu sens à peine.",["Attendre avant de manger ou de boire chaud","Manger de l'autre côté pour ne pas mordre ta joue"]],
+  ["de11","Réflexe nauséeux","intero","Une sensation de haut-le-cœur quand quelque chose touche le fond de ta bouche.",["Prévenir le dentiste de ce réflexe","Respirer par le nez","Pauses courtes"]],
+  ["de12","Bouche ouverte longtemps","proprio","Garder la bouche grande ouverte et la tête immobile.",["Cale-bouche, si le dentiste en propose","Pauses courtes et régulières"]],
+  ["de13","Fauteuil qui bascule","equilibre","Le fauteuil qui s'incline en arrière puis te redresse.",["Demander qu'on te prévienne avant de bouger le fauteuil","Te redresser lentement à la fin"]]
+ ]},
+ {id:"pharmacie", name:"La pharmacie", inName:"à la pharmacie", sub:"Passer à la pharmacie", cat:"Santé", scene:"pharmacie", s:[
+  ["ph1","File et conversations","ouie","Les échanges au comptoir et les personnes qui attendent derrière toi.",["Venir aux heures creuses","Préparer ta demande par écrit","Demander à parler à l'écart, si la pharmacie a un espace pour ça"]],
+  ["ph2","Questions à voix haute","ouie","Le pharmacien qui pose des questions sur ta santé devant les autres clients.",["Demander à parler plus bas ou à l'écart","Préparer tes réponses par écrit"]],
+  ["ph3","Carillon de la porte","ouie","Le bip ou le carillon de la porte à chaque entrée.",["Attendre loin de l'entrée","Bouchons filtrants"]],
+  ["ph4","Rayons chargés","vue","Des rayons pleins de boîtes, de promotions et d'affiches.",["Liste précise de ce que tu viens chercher","Regarder seulement le comptoir"]],
+  ["ph5","Croix lumineuse","vue","La croix verte qui clignote à l'entrée, et l'écran qui défile.",["Lunettes teintées","Regarder ailleurs en entrant"]],
+  ["ph6","Lumière blanche","vue","L'éclairage blanc et uniforme de la pharmacie.",["Casquette ou lunettes teintées","Petite pharmacie de quartier, souvent moins éclairée"]],
+  ["ph7","Odeurs de produits","odorat","Les parfums des crèmes, savons et produits de soin en rayon.",["Rester près du comptoir","Une odeur familière sur toi"]],
+  ["ph8","Goût des médicaments","gout","Un sirop, un comprimé à sucer ou à avaler, et le goût qu'il laisse.",["Demander s'il existe une autre forme ou un goût plus neutre","Boire de l'eau juste après, si c'est permis","Demander au pharmacien si tu peux le prendre avec un aliment que tu aimes"]],
+  ["ph9","Contacts dans la file","toucher","Quelqu'un trop proche de toi dans la file, ou qui te frôle.",["Garder un pas d'écart","Sac porté devant","Venir aux heures creuses"]],
+  ["ph10","Terminal de paiement","toucher","Le terminal à toucher, la carte à insérer.",["Paiement sans contact","Lingette dans la poche"]],
+  ["ph11","Chaleur de la pharmacie","intero","Une petite pièce chauffée, avec beaucoup de monde.",["Vêtements en couches","Attendre dehors ton tour, si c'est possible"]],
+  ["ph12","Attendre debout","proprio","Attendre debout sans savoir combien de temps.",["Venir aux heures creuses","Te balancer d'un pied sur l'autre","Demander s'il y a un siège"]]
+ ]},
+ {id:"labo", name:"Le laboratoire d'analyses", inName:"au laboratoire", sub:"Une prise de sang", cat:"Santé", scene:"labo", s:[
+  ["lb1","Appel par ton nom","ouie","Ton nom appelé à voix haute dans la salle d'attente.",["Prévenir l'accueil que tu attends près de la porte","Demander un ticket avec un numéro"]],
+  ["lb2","Bruits de la salle de prélèvement","ouie","Le bruit des tubes, des chariots et des conversations derrière la porte.",["Musique dans les écouteurs","Demander qu'on t'explique chaque étape"]],
+  ["lb3","Voir l'aiguille","vue","L'aiguille, les tubes et le sang qui coule.",["Regarder ailleurs ou fermer les yeux","Demander à t'allonger","Prévenir si la vue du sang te met mal à l'aise"]],
+  ["lb4","Écran d'appel","vue","L'écran qui affiche les numéros d'appel en clignotant.",["Ticket en main, et un œil sur l'écran seulement au moment voulu","Demander qu'on t'appelle à voix basse"]],
+  ["lb5","Odeur d'alcool","odorat","L'odeur de l'alcool et du coton imbibé.",["Une odeur familière sur un foulard","Respirer par la bouche quelques secondes"]],
+  ["lb6","Garrot","toucher","Le garrot qui serre ton bras avant la piqûre.",["Demander qu'on te prévienne","Dire si ça serre trop"],["Une pression ferme sur le bras peut aussi rassurer"]],
+  ["lb7","Pansement","toucher","Le pansement collé sur ton bras, à retirer ensuite.",["Demander un pansement qui colle moins","Le retirer sous l'eau tiède"]],
+  ["lb8","Piqûre","intero","La piqûre de l'aiguille, ressentie fort, un peu ou à peine.",["Dire comment tu la ressens","Patch anesthésiant, sur conseil d'un pharmacien ou d'un médecin","Respirer lentement pendant la piqûre"]],
+  ["lb9","Être à jeun","intero","Venir le ventre vide, sans avoir mangé depuis la veille.",["Rendez-vous tôt le matin","Un encas prêt pour après","Une alarme pour penser à manger après"]],
+  ["lb10","Tête qui tourne","intero","La tête qui tourne ou une bouffée de chaleur après la prise de sang.",["Prévenir si tu as déjà eu un malaise","Rester assis quelques minutes après","Demander à être allongé"]],
+  ["lb11","Bras tendu et immobile","proprio","Garder le bras tendu, poing serré, sans bouger.",["Serrer une balle dans l'autre main","Demander combien de temps ça dure"]],
+  ["lb12","Salle d'attente pleine","ouie","Les toux, les conversations et les portes dans une salle d'attente remplie.",["Rendez-vous dès l'ouverture","Attendre dehors et demander qu'on te prévienne"]]
  ]}
 ];
 
@@ -1352,7 +1501,7 @@ const TIPS = {
   gout:"En mangeant, on perçoit à la fois la saveur, l'odeur et la texture. Préférer des aliments connus ou des textures précises est fréquent chez les personnes autistes : cela rend le repas prévisible et confortable sur le plan sensoriel.",
   equilibre:"Le sens vestibulaire, dans l'oreille interne, renseigne sur les mouvements et la position de ta tête. Certaines personnes recherchent le balancement ou la rotation parce que ça les apaise ; d'autres sont vite mal à l'aise dans les transports ou les manèges.",
   proprio:"La proprioception renseigne en continu sur la position de ton corps et l'effort de tes muscles. Bouger, porter, appuyer ou sentir une pression enveloppante donne au corps des repères nets. Beaucoup de personnes disent que bouger les aide à se concentrer.",
-  intero:"L'intéroception, c'est la perception des signaux internes : faim, soif, température, fatigue, rythme du cœur. Selon les personnes, ces signaux sont perçus fort, tard ou de façon floue, et cela peut varier d'un jour à l'autre. Des repères extérieurs (alarme, routine) peuvent aider à les remarquer à temps."
+  intero:"L'intéroception, c'est la perception des signaux internes : faim, soif, température, fatigue, rythme du cœur. Selon les personnes, ces signaux sont perçus fort, tard ou de façon floue, et cela peut varier d'un jour à l'autre. Des repères extérieurs (alarme, routine) peuvent aider à les remarquer à temps. Ici, note comment tu perçois le signal, sans avoir à en deviner la cause."
 };
 
 /* Ajustements qui demandent un achat ou du matériel : signalés et placés après les options gratuites */
@@ -1361,12 +1510,12 @@ const isMat = t => MAT.test(t);
 const orderAdj = adj => adj.map((t,i)=>({t,i,m:isMat(t)})).sort((a,b)=>a.m-b.m || a.i-b.i);
 
 const STORE_KEY = "env-sensoriel-v1";
-let state = {view:"intro", welcomed:false, closedCats:[], place:0, sel:null, ans:{}, notes:{recup:"",alerte:"",partage:"",journee:""}, extra:{}, mine:null, seen:{}, pass:[], ctxDraft:[], ctxOther:"", draft:null, confirmDel:null, zoom:false, pick:null, sessionDone:[], last:null, today:null, prefs:{}};
-function applyData(s){ if(s && s.ans && typeof s.ans==="object") Object.assign(state, {ans:s.ans, notes:Object.assign({recup:"",alerte:"",partage:"",journee:""}, s.notes||{}), extra:s.extra||{}, mine:s.mine||null, seen:s.seen||{}, pass:Array.isArray(s.pass)?s.pass:[], last:s.last||null, today:s.today||null, prefs:(s.prefs&&typeof s.prefs==="object")?s.prefs:{}, closedCats:Array.isArray(s.closedCats)?s.closedCats:[], welcomed:!!s.welcomed || !!(s.ans && Object.keys(s.ans).length)}); const M=Object.assign({}, (s && s.mig) || {}); if(s && s.ans && !M.m1v26){ const a=state.ans.m1; if(a && Array.isArray(a.adj)) a.adj=a.adj.filter(k=>k>=3).map(k=>k-3); M.m1v26=true; } if(s && s.ans && !M.sb5v26){ const b=state.ans.sb5; if(b && Array.isArray(b.adj)) b.adj=b.adj.filter(k=>k===0); M.sb5v26=true; } if(s && s.ans && !M.sb11v26){ const c=state.ans.sb11; if(c && Array.isArray(c.adj)) c.adj=c.adj.filter(k=>k!==1); M.sb11v26=true; } if(s && s.ans && !M.g6v26){ const g=state.ans.g6; if(g && Array.isArray(g.adj)) g.adj=[]; M.g6v26=true; } if(s && s.ans && !M.s1v26){ const h=state.ans.s1; if(h && Array.isArray(h.adj)) h.adj=h.adj.filter(k=>k!==2); M.s1v26=true; } if(s && s.ans && !M.s3v26){ const x=state.ans.s3; if(x && Array.isArray(x.adj)) x.adj=x.adj.filter(k=>k!==2); M.s3v26=true; } if(s && s.ans && !M.s4v26){ const y=state.ans.s4; if(y && Array.isArray(y.adj)) y.adj=y.adj.filter(k=>k!==2); M.s4v26=true; } if(s && s.ans && !M.s14v26){ const z=state.ans.s14; if(z && Array.isArray(z.adj)) z.adj=z.adj.filter(k=>k!==0); M.s14v26=true; } if(s && s.ans && !M.s9v26){ const w=state.ans.s9; if(w && Array.isArray(w.adj)) w.adj=w.adj.includes(0)?[2]:[]; M.s9v26=true; } if(s && s.ans && !M.s15v26){ const v=state.ans.s15; if(v && Array.isArray(v.adj)) v.adj=v.adj.filter(k=>k!==2); M.s15v26=true; } state.mig=M; }
+let state = {view:"intro", welcomed:false, closedCats:[], place:0, sel:null, ans:{}, notes:{recup:"",alerte:"",partage:"",journee:""}, extra:{}, mine:null, seen:{}, pass:[], ctxDraft:[], ctxOther:"", ctxEnergy:null, pctx:{}, dayPick:[], draft:null, confirmDel:null, zoom:false, pick:null, sessionDone:[], last:null, today:null, prefs:{}};
+function applyData(s){ if(s && s.ans && typeof s.ans==="object") Object.assign(state, {ans:s.ans, notes:Object.assign({recup:"",alerte:"",partage:"",journee:""}, s.notes||{}), extra:s.extra||{}, mine:s.mine||null, seen:s.seen||{}, pass:Array.isArray(s.pass)?s.pass:[], last:s.last||null, today:s.today||null, prefs:(s.prefs&&typeof s.prefs==="object")?s.prefs:{}, closedCats:Array.isArray(s.closedCats)?s.closedCats:[], pctx:(s.pctx&&typeof s.pctx==="object"&&!Array.isArray(s.pctx))?s.pctx:{}, dayPick:Array.isArray(s.dayPick)?s.dayPick.filter(x=>typeof x==="string").slice(0,4):[], welcomed:!!s.welcomed || !!(s.ans && Object.keys(s.ans).length)}); const M=Object.assign({}, (s && s.mig) || {}); if(s && s.ans && !M.m1v26){ const a=state.ans.m1; if(a && Array.isArray(a.adj)) a.adj=a.adj.filter(k=>k>=3).map(k=>k-3); M.m1v26=true; } if(s && s.ans && !M.sb5v26){ const b=state.ans.sb5; if(b && Array.isArray(b.adj)) b.adj=b.adj.filter(k=>k===0); M.sb5v26=true; } if(s && s.ans && !M.sb11v26){ const c=state.ans.sb11; if(c && Array.isArray(c.adj)) c.adj=c.adj.filter(k=>k!==1); M.sb11v26=true; } if(s && s.ans && !M.g6v26){ const g=state.ans.g6; if(g && Array.isArray(g.adj)) g.adj=[]; M.g6v26=true; } if(s && s.ans && !M.s1v26){ const h=state.ans.s1; if(h && Array.isArray(h.adj)) h.adj=h.adj.filter(k=>k!==2); M.s1v26=true; } if(s && s.ans && !M.s3v26){ const x=state.ans.s3; if(x && Array.isArray(x.adj)) x.adj=x.adj.filter(k=>k!==2); M.s3v26=true; } if(s && s.ans && !M.s4v26){ const y=state.ans.s4; if(y && Array.isArray(y.adj)) y.adj=y.adj.filter(k=>k!==2); M.s4v26=true; } if(s && s.ans && !M.s14v26){ const z=state.ans.s14; if(z && Array.isArray(z.adj)) z.adj=z.adj.filter(k=>k!==0); M.s14v26=true; } if(s && s.ans && !M.s9v26){ const w=state.ans.s9; if(w && Array.isArray(w.adj)) w.adj=w.adj.includes(0)?[2]:[]; M.s9v26=true; } if(s && s.ans && !M.s15v26){ const v=state.ans.s15; if(v && Array.isArray(v.adj)) v.adj=v.adj.filter(k=>k!==2); M.s15v26=true; } state.mig=M; }
 try{ applyData(JSON.parse(localStorage.getItem(STORE_KEY)||"null")); }catch(e){}
 const KNOWN = new Set(PLACES.flatMap(p=>p.sources.map(s=>s.id)));
 Object.keys(state.ans).forEach(id=>{ if(!KNOWN.has(id) && !id.startsWith("x-")) delete state.ans[id]; });
-function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({ver:24, ans:state.ans, notes:state.notes, extra:state.extra, mine:state.mine, seen:state.seen, pass:state.pass, last:state.last, today:state.today, prefs:state.prefs, welcomed:state.welcomed, closedCats:state.closedCats, mig:Object.assign({m1v26:true, sb5v26:true, sb11v26:true, g6v26:true, s1v26:true, s3v26:true, s4v26:true, s14v26:true, s9v26:true, s15v26:true}, state.mig||{})})); }catch(e){} }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({ver:27, ans:state.ans, pctx:state.pctx, dayPick:state.dayPick, notes:state.notes, extra:state.extra, mine:state.mine, seen:state.seen, pass:state.pass, last:state.last, today:state.today, prefs:state.prefs, welcomed:state.welcomed, closedCats:state.closedCats, mig:Object.assign({m1v26:true, sb5v26:true, sb11v26:true, g6v26:true, s1v26:true, s3v26:true, s4v26:true, s14v26:true, s9v26:true, s15v26:true}, state.mig||{})})); }catch(e){} }
 
 const OS_CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let SMOOTH = OS_CALM ? "auto" : "smooth";
@@ -1464,19 +1613,20 @@ function renderSteps(){
   $steps.innerHTML = (v!=="intro" && v!=="accueil") ? `<button class="tb-back" data-go="intro">${BACK}<span>Les lieux</span></button>` : "";
   const pr = document.getElementById("tb-profile");
   const anyDone = allSources().some(s=>answered(s.id));
-  if(pr) pr.innerHTML = (anyDone && v!=="accueil") ? `<button class="tb-btn" data-go="${state.lastProfile||"fiche"}" aria-current="${v==="fiche"||v==="carto"}">${SHEET}<span>Mon profil</span></button>` : "";
+  if(pr) pr.innerHTML = (anyDone && v!=="accueil") ? `<button class="tb-btn" data-go="${state.lastProfile||"fiche"}" aria-current="${v==="fiche"||v==="carto"||v==="journee"}">${SHEET}<span>Mon profil</span></button>` : "";
 }
 
 function renderComfort(){ const z=document.getElementById("comfort-slot"); if(z) z.innerHTML = state.comfortOpen ? comfortHTML() : ""; const b=document.getElementById("comfort-btn"); if(b) b.setAttribute("aria-expanded", state.comfortOpen?"true":"false"); }
 /* v26 : une adresse par page, pour que le bouton « retour » du téléphone ou du navigateur ramène à la page précédente du jeu */
-const HASHES = {intro:"#lieux", accueil:"#accueil", fiche:"#profil", carto:"#cartographie", tuto:"#aide", faq:"#questions", legal:"#mentions"};
-function hashOf(){ return state.view==="place" ? "#lieu-"+PLACES[state.place].id : (HASHES[state.view] || "#lieux"); }
-function keyOfHash(h){ h=(h||"").replace(/^#/,""); if(h.startsWith("lieu-")){ const i=PLACES.findIndex(p=>p.id===h.slice(5)); return i>=0 ? "p"+i : null; } const k=Object.keys(HASHES).find(k=>HASHES[k]==="#"+h); return k || null; }
+const HASHES = {intro:"#lieux", accueil:"#accueil", fiche:"#profil", journee:"#ma-journee", carto:"#cartographie", tuto:"#aide", faq:"#questions", legal:"#mentions"};
+function hashOf(){ return state.view==="place" ? "#lieu-"+PLACES[state.place].id : state.view==="prep" ? "#preparer-"+PLACES[state.place].id : (HASHES[state.view] || "#lieux"); }
+function keyOfHash(h){ h=(h||"").replace(/^#/,""); if(h.startsWith("preparer-")){ const i=PLACES.findIndex(p=>p.id===h.slice(9)); return i>=0 ? "prep"+i : null; } if(h.startsWith("lieu-")){ const i=PLACES.findIndex(p=>p.id===h.slice(5)); return i>=0 ? "p"+i : null; } const k=Object.keys(HASHES).find(k=>HASHES[k]==="#"+h); return k || null; }
 function pushHash(){ const h=hashOf(); if(location.hash!==h){ try{ history.pushState(null,"",h); }catch(e){} } }
 function go(k, fromPop){
   state.zoom=false; state.confirmDel=null;
   if(k==="liste") k="intro";
-  if(k==="intro"||k==="accueil"||k==="fiche"||k==="carto"){ state.view=k; if(k==="fiche"||k==="carto") state.lastProfile=k; }
+  if(k.startsWith("prep")){ state.view="prep"; state.place=+k.slice(4); }
+  else if(k==="intro"||k==="accueil"||k==="fiche"||k==="carto"||k==="journee"){ state.view=k; if(k==="fiche"||k==="carto"||k==="journee") state.lastProfile=k; }
   else if(k==="tuto"||k==="faq"||k==="legal"){ state.view=k; }
   else { state.view="place"; state.place=+k.slice(1); state.sel=null; state.last=PLACES[state.place].id; }
   if(k==="intro" && !state.welcomed) state.welcomed=true;
@@ -1552,6 +1702,7 @@ function viewAccueil(){
       <p>Ton profil sensoriel décrit la façon dont ton système nerveux réagit aux stimulations de l'environnement. On parle d'hyperréactivité quand une stimulation est perçue comme intense ou envahissante, et d'hyporéactivité quand elle est à peine remarquée. La recherche sensorielle désigne le fait de rechercher une sensation parce qu'elle apaise, aide à se concentrer ou à se recharger.</p>
       <p>Ces trois façons de réagir peuvent coexister chez une même personne et changer selon le contexte, le sens, le lieu et le niveau de fatigue.</p>
       <p>Pour chaque gêne, tu peux choisir des ajustements : certains dépendent de toi, d'autres du lieu ou d'une autre personne.</p>
+      <p>Le jeu a été pensé d'abord pour des adultes autistes. Il est aussi utile aux adultes TDAH, pour qui les particularités sensorielles sont fréquentes.</p>
       <details class="senses" ${state.sensesOpen?"open":""}><summary>Les 8 sens, en détail</summary><div class="sense-list">${Object.values(SENSES).map(s=>`<div class="sense-item"><span class="dot" style="background:${s.c}"></span><span><b>${s.label}</b><br>${s.info}</span></div>`).join("")}</div></details></div>
     <p class="wc-pro">Tu accompagnes des personnes (santé, emploi, social) ? <a class="site-link" href="https://leblancpsychologue.com" target="_blank" rel="noopener">En savoir plus sur ce jeu<span class="sr-only"> (nouvel onglet)</span></a></p>
     <details class="lp-data"${(state.dataOpen||state.confirmDel==="all"||state.importDraft||state.dataMsg)?" open":""}><summary>Tu as déjà commencé sur un autre appareil ?</summary>${dataBlock("accueil")}</details>
@@ -1609,6 +1760,12 @@ function progressBar(){
   return `<div class="progress"><span>${d} / ${tot} sensations explorées${extraNote(C)}</span><div class="track"><div class="fill" style="width:${tot?Math.round(d/tot*100):0}%;background:var(--teal)"></div></div></div>${st?`<p class="sess">${st}</p>`:""}`;
 }
 
+/* V01 : une sensation ajoutée à un lieu illustré n'a pas encore de point sur l'image */
+const hasPos = (s,p) => { const I = p && IMG[p.scene]; return I ? !!((I.head&&I.head[s.id])||(I.pos&&I.pos[s.id])) : !!POS[s.id]; };
+function unplacedHTML(p){
+  const L = p.sources.filter(s=>!hasPos(s,p)); if(!L.length) return "";
+  return `<div class="src-cards src-more" role="group" aria-label="Autres sensations de ce lieu"><p class="src-sense">Aussi dans ce lieu<small>${L.length>1?"ces sensations n'ont":"cette sensation n'a"} pas encore de point sur l'image</small></p>${L.map(s=>{ const done=answered(s.id); const a=state.ans[s.id]; const r=a&&a.r!==undefined?reactOf(a.r):null; return `<button class="src-card${done?" done":""}" style="--c:${r?r.rc:SENSES[s.sense].c}" data-sel="${s.id}" aria-pressed="${state.sel===s.id}"><b>${esc(s.name)}${done?" ✓":""}</b><small>${esc(SENSES[s.sense].label)} · ${esc(s.d)}</small></button>`; }).join("")}</div>`;
+}
 function spotPos(s, p){
   const I = p && IMG[p.scene];
   if(I && I.head && I.head[s.id]){ const q = I.head[s.id]; return `left:${(q[0]/I.w*100).toFixed(2)}%;top:${(q[1]/I.h*100).toFixed(2)}%`; }
@@ -1625,7 +1782,7 @@ function stemsHTML(p){
   }).join("")}</svg>`;
 }
 function spotsHTML(p){
-  return stemsHTML(p) + p.sources.map(s=>{
+  return stemsHTML(p) + p.sources.filter(s=>hasPos(s,p)).map(s=>{
     const a = state.ans[s.id];
     const r = a && a.r!==undefined ? reactOf(a.r) : null;
     const c = r ? r.rc : SENSES[s.sense].c;
@@ -1649,7 +1806,7 @@ function viewPlace(){
         <p class="you-line"><span class="you-dot"></span>L'étiquette « toi » montre ton personnage.</p></div>` : `<p style="color:var(--ink-2)">${p.sub}.</p></div>`)+`
       <div class="scene-wrap${state.fit?" fit":""}"><div class="scene-frame" id="scene-frame"><div class="scene${doneCount(p)>0?" started":""}" style="${sceneRatio(p)}">${sceneSVG(p.scene)}${spotsHTML(p)}</div></div><button class="dots-btn" id="nodots" aria-pressed="false">Voir sans les points</button><button class="zoom-btn" id="zoom" aria-label="Agrandir la scène">⤢ Agrandir</button><button class="fit-btn" id="fit" aria-pressed="${!!state.fit}">${state.fit?"Agrandir la scène":"Voir toute la scène"}</button></div>
       <p class="scene-legend"><span><i class="lg lg-todo"></i>à explorer</span><span><i class="lg lg-done"></i>exploré<span class="lg-col">, couleur de ta réponse</span></span><span><i class="lg lg-na"></i>pas dans ton quotidien</span></p>
-      <p class="muted-s mobile-hint">${state.fit?"Les points sont petits dans la scène entière : touche « Agrandir la scène », ou utilise la liste des sensations plus bas.":"Fais glisser l'image pour voir toute la scène. Tu peux aussi utiliser la liste des sensations, plus bas."}</p>`
+      <p class="muted-s mobile-hint">${state.fit?"Les points sont petits dans la scène entière : touche « Agrandir la scène », ou utilise la liste des sensations plus bas.":"Fais glisser l'image pour voir toute la scène. Tu peux aussi utiliser la liste des sensations, plus bas."}</p>${unplacedHTML(p)}`
       : `<p style="color:var(--ink-2)">${p.sub}. ${(state.prefs||{}).noimg && (IMG[p.scene]||SCENE_SVG[p.scene]) ? "Chaque carte ci-dessous décrit" : "L'illustration de ce lieu arrive bientôt. En attendant, chaque carte ci-dessous décrit"} une sensation possible dans ce lieu : choisis-en une pour l'explorer.</p></div>
       <div class="src-cards" role="group" aria-label="Sensations de ce lieu">${[...new Set(p.sources.map(s=>s.sense))].map(k=>{ const ss=p.sources.filter(s=>s.sense===k); return ss.length?`<div class="src-group"><p class="src-sense"><span class="dot" style="background:${SENSES[k].c}"></span>${SENSES[k].label}</p>${ss.map(s=>{ const done=answered(s.id); const a=state.ans[s.id]; const r=a&&a.r!==undefined?reactOf(a.r):null; return `<button class="src-card${done?" done":""}" style="--c:${r?r.rc:SENSES[k].c}" data-sel="${s.id}" aria-pressed="${state.sel===s.id}"><b>${esc(s.name)}${done?" ✓":""}</b><small>${esc(s.d)}</small></button>`; }).join("")}</div>`:""; }).join("")}</div>`}
       <div class="card meter">
@@ -1748,6 +1905,18 @@ function viewSource(s, p){
     </div>`;
 }
 
+/* V01 G-01 : trois questions facultatives sur ce qui entoure le lieu */
+const PQ = [
+ ["prev","Sais-tu à l'avance comment ça va se passer ?",["Oui, en général","Parfois","Rarement"]],
+ ["exit","Peux-tu t'éloigner ou partir si besoin ?",["Oui, facilement","Avec un peu d'effort","Difficilement"]],
+ ["recov","Combien de temps te faut-il pour récupérer après ?",["Pas besoin","Moins d'une heure","Quelques heures","Une journée ou plus"]]
+];
+const PQ_TXT = {prev:["tu sais en général à l'avance comment ça va se passer","tu sais parfois à l'avance comment ça va se passer","tu sais rarement à l'avance comment ça va se passer"], exit:["tu peux partir facilement","partir te demande un peu d'effort","partir est difficile"], recov:["pas besoin de récupérer après","moins d'une heure pour récupérer","quelques heures pour récupérer","une journée ou plus pour récupérer"]};
+function placeQs(p){
+  const q = (state.pctx||{})[p.id] || {};
+  return `<details class="pq-d"${Object.keys(q).length||state.pqOpen===p.id?" open":""}><summary>Trois questions sur ce lieu (facultatif)</summary><p class="muted-s">Au-delà des sensations, ce qui entoure le lieu compte aussi. Une réponse par question ; touche-la à nouveau pour la retirer.</p>${PQ.map(([k,t,opts])=>`<div class="pq" role="group" aria-label="${t}"><p class="pq-h">${t}</p><div class="theme-row">${opts.map((o,j)=>`<button class="seg" data-pq="${p.id}|${k}|${j}" aria-pressed="${q[k]===j}">${o}</button>`).join("")}</div></div>`).join("")}</details>`;
+}
+function pqLine(p){ const q=(state.pctx||{})[p.id]; if(!q) return ""; return PQ.map(([k])=>q[k]!==undefined&&PQ_TXT[k][q[k]]?PQ_TXT[k][q[k]]:"").filter(Boolean).join(" · "); }
 function viewDone(p){
   const L = load(p);
   const pause = state.sessionDone.length>=2;
@@ -1762,8 +1931,84 @@ function viewDone(p){
       return rows.length ? `<ul class="recap">${rows.join("")}</ul><p>Tout est enregistré dans ta fiche.</p>` : `<p>Tu sais maintenant ce qui compte pour toi ici. Tout est enregistré dans ta fiche.</p>`; })()}
     ${pause?`<p class="note"><b>Tu as exploré ${state.sessionDone.length} lieux aujourd'hui.</b> Si tu en ressens le besoin, c'est un bon moment pour une pause. Tes réponses restent là.</p>`:`<p class="note">Tu peux choisir un autre lieu, ou t'arrêter ici et reprendre plus tard : tes réponses restent là.</p>`}
     <div class="done-main"><button class="btn" data-go="intro">Retour aux lieux</button></div>
-    <div class="done-alt"><button class="btn ghost sm" data-go="fiche">Voir mon profil</button><button class="btn ghost sm" id="pause">Faire une pause</button>${doneCount(p)<totalCount(p)?`<button class="btn ghost sm" data-next="1">Revenir aux sensations non explorées</button>`:""}${(state.extra[p.id]||[]).length<MAX_EXTRA?`<button class="btn ghost sm" data-xnew="1">+ Ajouter une sensation</button>`:""}</div>
+    <div class="done-alt"><button class="btn ghost sm" data-go="prep${PLACES.indexOf(p)}">Je prépare une sortie</button><button class="btn ghost sm" data-go="fiche">Voir mon profil</button><button class="btn ghost sm" id="pause">Faire une pause</button>${doneCount(p)<totalCount(p)?`<button class="btn ghost sm" data-next="1">Revenir aux sensations non explorées</button>`:""}${(state.extra[p.id]||[]).length<MAX_EXTRA?`<button class="btn ghost sm" data-xnew="1">+ Ajouter une sensation</button>`:""}</div>
+    ${placeQs(p)}
   </div>`;
+}
+
+/* V01 G-15 : aide-mémoire avant d'aller dans un lieu */
+function prepData(p){
+  const A = s=>state.ans[s.id], src = sourcesOf(p).filter(s=>felt(s.id));
+  const gene = src.filter(s=>A(s).r>0).sort((a,b)=>A(b).r-A(a).r);
+  const good = src.filter(s=>A(s).r===-1);
+  const picks = []; src.forEach(s=>{ (A(s).adj||[]).forEach(j=>picks.push(s.adj[j])); (A(s).custom||[]).forEach(t=>picks.push(t)); });
+  const q = (state.pctx||{})[p.id] || {};
+  return {A, src, gene, good, picks, q};
+}
+function viewPrep(){
+  const p = PLACES[state.place], i = state.place, D = prepData(p), A = D.A;
+  const li = s => `<li><span class="dot" style="background:${senseOf(s.sense).c}"></span><span>${esc(s.name)}${A(s).r===2||A(s).v?`<span class="src-meta">${[A(s).r===2?"gêne forte":"", A(s).v?"selon les jours":""].filter(Boolean).join(" · ")}</span>`:""}</span></li>`;
+  const recov = D.q.recov!==undefined ? PQ_TXT.recov[D.q.recov] : "";
+  const around = ["prev","exit"].filter(k=>D.q[k]!==undefined).map(k=>PQ_TXT[k][D.q[k]]);
+  const body = !D.src.length ? `<p class="note">Explore d'abord quelques sensations de ce lieu : cet aide-mémoire se remplira avec tes réponses.</p><button class="btn" data-go="p${i}">Explorer ${esc(p.name.charAt(0).toLowerCase()+p.name.slice(1))}</button>`
+  : `<div class="prep-grid">
+      <div class="prep-c cost"><h3>Ce qui peut être difficile</h3>${D.gene.length?`<ul>${D.gene.slice(0,6).map(li).join("")}</ul>${D.gene.length>6?`<p class="muted-s">et ${D.gene.length-6} autre${D.gene.length-6>1?"s":""}</p>`:""}`:`<p class="muted-s">Rien de gênant noté ici.</p>`}</div>
+      <div class="prep-c plan"><h3>Ce que tu prévois</h3>${D.picks.length?`<ul>${D.picks.map(t=>`<li class="pk">${esc(t)}</li>`).join("")}</ul>`:`<p class="muted-s">Aucun ajustement choisi pour ce lieu. Tu peux en choisir sur chaque sensation qui te gêne.</p>`}</div>
+      <div class="prep-c good"><h3>Ce qui te fait du bien ici</h3>${D.good.length?`<ul>${D.good.map(li).join("")}</ul>`:`<p class="muted-s">Rien de noté pour l'instant.</p>`}</div>
+      <div class="prep-c after"><h3>Et après</h3>${recov?`<p>Il te faut en général ${recov.replace(" pour récupérer","").replace("pas besoin de récupérer après","peu de temps pour récupérer")}${recov.startsWith("pas")?"":" pour récupérer"}.</p>`:""}${state.notes.recup?`<p><b>Ce qui t'aide à récupérer :</b> ${esc(state.notes.recup)}</p>`:`<p class="muted-s">Tu peux noter dans ta fiche ce qui t'aide à récupérer après une surcharge.</p>`}</div>
+    </div>
+    ${around.length?`<p class="muted-s">Autour de ce lieu : ${esc(around.join(" · "))}.</p>`:`<p class="muted-s">Les trois questions sur ce lieu, à la fin de son exploration, peuvent compléter cet aide-mémoire.</p>`}`;
+  return `<section class="sheet prep">
+    <div class="sheet-head"><div><p class="eyebrow">Je prépare une sortie</p><h2 id="view-title" tabindex="-1">${esc(p.name)}</h2><p class="role">Un aide-mémoire court, à relire avant d'y aller.</p></div></div>
+    ${body}
+  </section>
+  <div class="nav-bottom no-print"><div class="row"><button class="btn ghost" data-go="p${i}">Retour au lieu</button><button class="btn ghost" data-go="intro">Les lieux</button></div>${D.src.length?`<div class="row"><span class="toast" id="prep-toast" hidden></span><button class="btn" id="prep-copy">Copier cet aide-mémoire</button></div>`:""}</div>
+  <textarea id="prep-fallback" hidden readonly></textarea>`;
+}
+function prepText(p){
+  const D = prepData(p);
+  let out = "JE PRÉPARE UNE SORTIE : "+p.name.toUpperCase()+"\n\n";
+  if(D.gene.length) out += "Ce qui peut être difficile : "+D.gene.map(s=>s.name+(D.A(s).r===2?" (gêne forte)":"")).join(", ")+"\n";
+  if(D.picks.length) out += "Ce que je prévois : "+D.picks.join(" ; ")+"\n";
+  if(D.good.length) out += "Ce qui me fait du bien ici : "+D.good.map(s=>s.name).join(", ")+"\n";
+  if(pqLine(p)) out += "Autour de ce lieu : "+pqLine(p)+"\n";
+  if(state.notes.recup) out += "Ce qui m'aide à récupérer : "+state.notes.recup+"\n";
+  return out + "\nOutil de repérage personnel, sans valeur diagnostique.";
+}
+/* V01 G-11 : plusieurs lieux d'une même journée, côte à côte, sans total */
+function viewJournee(){
+  const cand = myPlaces().filter(({p})=>load(p).n>0), ids = cand.map(o=>o.p.id);
+  const pick = (state.dayPick||[]).filter(id=>ids.includes(id));
+  const P = pick.map(id=>{ const i=PLACES.findIndex(p=>p.id===id); return {p:PLACES[i], i, L:load(PLACES[i])}; });
+  const A = s=>state.ans[s.id];
+  const chips = cand.length ? `<div class="chips day-pick" role="group" aria-label="Lieux de ta journée">${cand.map(({p})=>{ const k=pick.indexOf(p.id), full=pick.length>=4&&k<0; return `<button class="chip${k>=0?" on":""}" data-day="${p.id}" aria-pressed="${k>=0}"${full?" disabled":""}>${k>=0?`<span class="day-n" aria-hidden="true">${k+1}</span>`:""}${esc(p.name)}</button>`; }).join("")}</div>`
+    : `<p class="note">Explore d'abord au moins deux lieux : ils apparaîtront ici.</p>`;
+  const cols = P.map(({p,i,L})=>{ const src=sourcesOf(p).filter(s=>felt(s.id)); const g=src.filter(s=>A(s).r>0).sort((a,b)=>A(b).r-A(a).r); const k=[]; src.forEach(s=>{ (A(s).adj||[]).forEach(j=>k.push(s.adj[j])); (A(s).custom||[]).forEach(t=>k.push(t)); });
+    return `<div class="day-col"><p class="day-step">${P.findIndex(o=>o.p===p)+1}</p><h3>${esc(p.name)}</h3>${L.shown?`<div class="level">${gauge(L.level)}<b>${LEVELS[L.level]}</b></div>`:`<p class="muted-s">Pas encore assez de réponses pour situer ce lieu.</p>`}
+      <h4>Ce qui te gêne ici</h4>${g.length?`<ul>${g.slice(0,3).map(s=>`<li><span class="dot" style="background:${senseOf(s.sense).c}"></span><span>${esc(s.name)}${A(s).r===2?`<span class="src-meta">gêne forte</span>`:""}</span></li>`).join("")}</ul>${g.length>3?`<p class="muted-s">et ${g.length-3} autre${g.length-3>1?"s":""}</p>`:""}`:`<p class="muted-s">Rien de noté.</p>`}
+      ${k.length?`<h4>Tes ajustements</h4><ul>${k.slice(0,2).map(t=>`<li class="pk">${esc(t)}</li>`).join("")}</ul>`:""}
+      ${pqLine(p)?`<p class="muted-s">${esc(pqLine(p))}</p>`:""}
+      <button class="btn ghost sm no-print" data-go="prep${i}">Je prépare cette sortie</button></div>`; }).join("");
+  const rec = Object.keys(SENSES).map(k=>({k, where:P.filter(({p})=>sourcesOf(p).some(s=>s.sense===k && felt(s.id) && A(s).r>0))})).filter(o=>o.where.length>=2).sort((a,b)=>b.where.length-a.where.length);
+  const recHTML = rec.length ? `<ul class="rec">${rec.map(({k,where})=>`<li><span class="dot" style="background:${SENSES[k].c}"></span><span><b>${shortLabel(k)}</b> : quelque chose te gêne dans ${where.length===P.length?(P.length===2?"les deux lieux":`les ${P.length} lieux`):`${where.length} de ces lieux`} (${where.map(o=>esc(o.p.name)).join(", ")}).</span></li>`).join("")}</ul>`
+    : `<p class="muted-s">Aucun sens ne revient d'un lieu à l'autre dans cette journée.</p>`;
+  return `<section class="sheet day">${profileTabs("journee")}
+    <div class="sheet-head"><div><p class="eyebrow">Ma journée</p><h2 id="view-title" tabindex="-1">Plusieurs lieux dans une même journée</h2><p class="role">Choisis de 2 à 4 lieux, dans l'ordre où tu les vis, pour les voir côte à côte.</p><p class="muted-s">Plusieurs petites gênes dans une même journée peuvent s'additionner : cette vue t'aide à repérer où placer une pause ou un ajustement.</p></div></div>
+    ${chips}
+    ${pick.length?`<div class="row no-print"><button class="btn ghost sm" id="day-clear">Effacer ma sélection</button></div>`:""}
+    ${P.length>=2 ? `<div class="day-grid" style="--n:${P.length}">${cols}</div><div class="cblock"><h3>Ce qui revient dans cette journée</h3>${recHTML}</div>` : cand.length>=2 ? `<p class="note">Choisis encore ${2-P.length} lieu${2-P.length>1?"x":""} pour les voir côte à côte.</p>` : ""}
+    <div class="fields"><label for="n-journee"><span class="lab-row">Mes journées les plus chargées, et ce qui les compose<span class="saved" id="sv-journee" aria-hidden="true"></span></span><textarea id="n-journee" data-note="journee" placeholder="Ex. : lundi, open space puis transports aux heures de pointe…">${esc(state.notes.journee)}</textarea></label></div>
+  </section>
+  <div class="nav-bottom no-print"><button class="btn ghost" data-go="fiche">Voir ma fiche</button><button class="btn" data-go="intro">Revenir aux lieux</button></div>`;
+}
+/* V01 G-07 et G-01 : blocs de la fiche */
+function lowBlock(all){
+  const h = all.filter(s=>felt(s.id) && state.ans[s.id].r===-2); if(!h.length) return "";
+  return `<div class="note low-note"><p><b>Ce que tu remarques peu</b></p><p>Certaines sensations passent au second plan pour toi${h.length<=5?` : ${h.map(s=>esc(s.name.charAt(0).toLowerCase()+s.name.slice(1))).join(", ")}`:` (${h.length} sensations, détaillées sens par sens plus bas)`}. Des repères extérieurs (alarme, routine) peuvent t'aider à les remarquer quand c'est utile.</p></div>`;
+}
+function placeCtxBlock(){
+  const L = myPlaces().filter(({p})=>pqLine(p)); if(!L.length) return "";
+  return `<div class="pq-block"><h3>Autour des lieux</h3><p class="muted-s">Ce que tu as noté sur la prévisibilité, la possibilité de partir et le temps de récupération.</p><ul class="pq-list">${L.map(({p,i})=>`<li><b>${esc(p.name)}</b> : ${esc(pqLine(p))} <button class="linkbtn no-print" data-go="prep${i}">Préparer une sortie</button></li>`).join("")}</ul></div>`;
 }
 
 function srcNote(s){
@@ -1772,7 +2017,7 @@ function srcNote(s){
   return `<li>${esc(s.name)}<span class="src-meta">${esc(bits.join(" · "))}</span></li>`;
 }
 
-const profileTabs = cur => `<div class="ptabs no-print" role="group" aria-label="Mon profil">${[["fiche","Ma fiche","en ce moment"],["carto","Ma cartographie","dans le temps"]].map(([k,t,s])=>`<button data-go="${k}" aria-current="${k===cur?"page":"false"}">${t}<small>${s}</small></button>`).join("")}</div>`;
+const profileTabs = cur => `<div class="ptabs no-print" role="group" aria-label="Mon profil">${[["fiche","Ma fiche","en ce moment"],["journee","Ma journée","plusieurs lieux"],["carto","Ma cartographie","dans le temps"]].map(([k,t,s])=>`<button data-go="${k}" aria-current="${k===cur?"page":"false"}">${t}<small>${s}</small></button>`).join("")}</div>`;
 /* v24 P-21 : l'essentiel en tête de la fiche à l'écran */
 function essentiel(all){
   const A = s => state.ans[s.id], ok = all.filter(s=>felt(s.id));
@@ -1822,7 +2067,7 @@ function viewFaq(){
     ["Le jeu", [
       ["À quoi sert ce jeu ?", "À repérer, lieu par lieu, ce qui te gêne, ce qui te fait du bien, ce que tu recherches, ce que tu remarques sans que cela te touche ou ce que tu ne remarques pas, dans ton environnement sensoriel. Tu obtiens une fiche que tu peux garder pour toi ou partager avec qui tu veux."],
       ["Est-ce un test ou un diagnostic ?", "Non. C'est un outil de repérage personnel, sans valeur diagnostique, et il ne remplace pas un bilan ni un accompagnement. Pour un diagnostic, il faut s'adresser à des professionnels formés à l'autisme."],
-      ["Faut-il être autiste pour jouer ?", "Non. Le jeu a été pensé d'abord pour des adultes autistes, mais toute personne qui veut mieux connaître ses réactions sensorielles peut l'utiliser."],
+      ["Faut-il être autiste pour jouer ?", "Non. Le jeu a été pensé d'abord pour des adultes autistes. Il est aussi utile aux adultes TDAH, pour qui les particularités sensorielles sont fréquentes, et à toute personne qui veut mieux connaître ses réactions sensorielles."],
       ["Combien de temps ça prend ?", "Compte environ 7 minutes par lieu, de 6 à 10 selon le lieu. 2 ou 3 lieux par session, soit 15 à 30 minutes environ, c'est un bon rythme. Rien ne t'oblige à tout faire d'un coup."],
       ["Dois-je faire tous les lieux ?", "Non. Fais seulement ceux qui font partie de ta vie en ce moment. Si certains ne te concernent pas, tu peux les masquer avec « Masquer des lieux qui ne me concernent pas », en bas de la page des lieux ; masquer un lieu n'efface pas tes réponses."]
     ]],
@@ -1832,13 +2077,17 @@ function viewFaq(){
       ["Quand choisir « Je ne vis pas cette situation » ?", "Quand la situation ne fait pas partie de ton quotidien (par exemple, tu ne prends jamais ce transport). Elle n'apparaît alors ni dans ta fiche ni dans le niveau du lieu."],
       ["Je me suis trompé·e de réponse.", "Touche une autre réponse : elle remplace la première. Touche à nouveau la réponse choisie pour la retirer. Tu peux revenir sur n'importe quelle sensation, même dans un lieu terminé."],
       ["Une sensation qui me concerne n'est pas proposée.", "Utilise « + Ajouter une sensation » dans le lieu concerné. Tu peux en ajouter 3 par lieu, de 100 caractères au plus."],
+      ["Pour la faim, la fatigue ou la douleur, comment répondre ?", "Note comment tu perçois le signal lui-même : fort, un peu, tard ou à peine. Tu n'as pas à en deviner la cause. Un cœur qui s'accélère, par exemple, peut venir de l'effort, de la chaleur ou d'une émotion : le jeu s'intéresse seulement à la façon dont tu le remarques."],
+      ["À quoi servent les trois questions à la fin d'un lieu ?", "Elles portent sur ce qui entoure le lieu : savoir à l'avance comment ça va se passer, pouvoir partir si besoin, le temps qu'il te faut pour récupérer. Ces éléments pèsent aussi sur la façon dont tu vis un lieu. Elles sont facultatives, et tes réponses apparaissent dans ta fiche."],
       ["Dois-je cocher des ajustements ?", "Non, c'est facultatif. Les ajustements cochés apparaissent dans ta fiche, sous « Mes ajustements choisis » et « À essayer »."]
     ]],
     ["Tes résultats", [
       ["Que veut dire le niveau d'un lieu ?", "C'est un repère calculé à partir de tes réponses dans ce lieu, de « Rien de gênant repéré » à « Très chargé pour toi ». Il s'affiche à partir de 5 réponses. Ce n'est pas une mesure : le bouton « ? » à côté du niveau explique le calcul."],
       ["Quelle différence entre ma fiche et ma cartographie ?", "La fiche montre ce que tu vis en ce moment, à garder ou à partager. La cartographie montre l'évolution, relevé après relevé."],
       ["Les toiles de la cartographie sont-elles un score ?", "Non. Chaque branche montre, pour un sens, la part des sensations explorées qui te gênent ou te font du bien. La surface de la toile n'est pas un score, et un sens n'est pas plus important qu'un autre parce que sa branche est longue."],
-      ["Pourquoi refaire un relevé ?", "Ta sensibilité peut varier selon la fatigue, la période ou le contexte. Refaire le parcours à quelques semaines d'écart montre ce qui reste stable et ce qui change. Tu peux garder jusqu'à 12 relevés."]
+      ["Pourquoi refaire un relevé ?", "Ta sensibilité peut varier selon la fatigue, la période ou le contexte. Refaire le parcours à quelques semaines d'écart montre ce qui reste stable et ce qui change. Tu peux garder jusqu'à 12 relevés."],
+      ["À quoi servent « Ma journée » et « Je prépare une sortie » ?", "« Ma journée », dans « Mon profil », montre côte à côte 2 à 4 lieux que tu vis le même jour, et les sens qui reviennent de l'un à l'autre, sans total ni score. « Je prépare une sortie », à la fin de chaque lieu, rassemble sur un seul écran ce qui peut être difficile, les ajustements que tu as choisis et ce qui t'aide à récupérer."],
+      ["Mes sensibilités ont-elles un lien avec mon anxiété ou ma fatigue ?", "Souvent, oui : les études montrent un lien entre sensibilités sensorielles, anxiété et épuisement. Adapter ton environnement est une façon de prendre soin de toi. Si les bruits ou les lumières habituels deviennent beaucoup plus difficiles à supporter que d'habitude, parles-en à un professionnel."]
     ]],
     ["Partager", [
       ["Puis-je montrer ma fiche à quelqu'un ?", "Oui, si tu le souhaites : c'est ton choix. Tu peux la copier, l'imprimer ou l'enregistrer en PDF depuis « Ma fiche »."],
@@ -1914,6 +2163,7 @@ function viewFiche(){
     return `<div class="sense-block">
       <h3><span class="dot" style="background:${sense.c}"></span>${sense.label}</h3>
       <div class="cols" style="--n:${cols.length}">${cols.map(([h,arr])=>`<div><h4>${h}</h4><ul>${arr.join("")}</ul></div>`).join("")}</div>
+      ${gene.length&&res.length?`<p class="paradox">Pour ${ART[k]||esc(sense.label.toLowerCase())}, certaines sensations te gênent et d'autres te font du bien.</p>`:""}
     </div>`;
   }).join("");
   const note = (k,label,ph) => `<label for="n-${k}"><span class="lab-row">${label}<span class="saved" id="sv-${k}" aria-hidden="true"></span></span><textarea id="n-${k}" data-note="${k}" placeholder="${ph}">${esc(state.notes[k])}</textarea></label>`;
@@ -1924,10 +2174,12 @@ function viewFiche(){
     </div>
     ${globalProgress()}
     ${done?essentiel(all):""}
+    ${done?lowBlock(all):""}
     ${done?synthesis(all):""}
     ${done?`<p class="muted-s">${nNeutre?`Tu as noté ${nNeutre} sensation${nNeutre>1?"s":""} « Neutre ». `:""}Les sensations notées « Neutre » ne figurent pas dans les colonnes ci-dessous : elles ne demandent ni aménagement ni vigilance, et elles comptent dans le niveau de chaque lieu.</p>`:""}
     ${blocks || `<p class="note">Ta fiche se remplit au fil de ton exploration. Commence par un lieu, puis reviens ici.</p>`}
     ${(()=>{ if(!done) return ""; const miss = Object.entries(SENSES).filter(([k])=>!all.some(s=>s.sense===k && felt(s.id))).map(([,v])=>v.label); return miss.length?`<p class="muted-s"><b>Pas encore exploré :</b> ${miss.join(", ")}.</p>`:""; })()}
+    ${placeCtxBlock()}
     <div class="note work"><p><b>Au travail, si un aménagement t'aiderait</b></p><ul>
       <li>Le médecin du travail peut le recommander.</li>
       <li>Avec une reconnaissance de handicap (par exemple une RQTH), l'employeur doit prendre les « mesures appropriées », sauf charge disproportionnée compte tenu des aides possibles (Code du travail, art. L5213-6).</li>
@@ -1987,7 +2239,8 @@ function printSheet(all, date){
     <h2>Mes lieux, du plus au moins chargé</h2>
     <p class="pnote">Plusieurs petites gênes dans une même journée peuvent s'additionner. Un lieu « plutôt calme » peut peser davantage après un trajet ou une réunion chargés.</p>
     <ul class="pp">${places.map(({p,L})=>`<li>${gauge(L.level)}<b>${esc(p.name)}</b> <em>${LEVELS[L.level].replace(" pour toi","")}${topSense(p)?" · "+topSense(p):""}</em></li>`).join("")}</ul>
-    <p class="pf">Fiche issue du jeu « Mon environnement sensoriel » · Thomas Leblanc, psychologue. Outil de repérage, sans valeur diagnostique. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version 24.</p>
+    ${(()=>{ const pl=myPlaces().filter(({p})=>pqLine(p)); return pl.length?`<h2>Autour des lieux</h2><ul class="pp">${pl.map(({p})=>`<li><b>${esc(p.name)}</b> <em>${esc(pqLine(p))}</em></li>`).join("")}</ul>`:""; })()}
+    <p class="pf">Fiche issue du jeu « Mon environnement sensoriel » · Thomas Leblanc, psychologue. Outil de repérage, sans valeur diagnostique. Repères : DSM-5-TR (APA, 2022), critère B4 : hyper- ou hyporéactivité aux stimulations sensorielles, ou intérêt inhabituel pour les aspects sensoriels de l'environnement. HAS, Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte, recommandations de bonne pratique, décembre 2017. Les encadrés « Bon à savoir » résument des expériences souvent rapportées par des personnes autistes ; ce ne sont pas des résultats de recherche. Version V01.</p>
   </section>`;
 }
 
@@ -2033,6 +2286,7 @@ function ficheText(){
     if(adj.length) out += "  À essayer : "+adj.join(" ; ")+"\n";
     out += "\n";
   });
+  { const pl=myPlaces().filter(({p})=>pqLine(p)); if(pl.length){ out += "AUTOUR DES LIEUX\n"; pl.forEach(({p})=>{ out += "  "+p.name+" : "+pqLine(p)+"\n"; }); out += "\n"; } }
   if(state.notes.recup) out += "Ce qui m'aide à récupérer après une surcharge : "+state.notes.recup+"\n";
   if(state.notes.alerte) out += "Mes signaux d'alerte : "+state.notes.alerte+"\n";
   if(state.notes.partage) out += "Ce que je veux en partager, et avec qui : "+state.notes.partage+"\n";
@@ -2048,6 +2302,7 @@ const CTX = [
   ["repos","J'avais bien dormi"],["calme","Période plutôt calme"],["habitude","Routine habituelle"],["seul","Du temps pour moi"]
 ];
 const CTX_LABEL = Object.fromEntries(CTX);
+const ENERGY = [["b","basse"],["m","moyenne"],["h","bonne"]], ENERGY_L = Object.fromEntries(ENERGY);
 const CTX_GROUPS = [["Sommeil",["sommeil","repos"]],["Rythme",["charge","calme","routine","habitude"]],["Santé",["fatigue"]],["Vie sociale",["social","seul"]]];
 const MAX_PASS = 12;
 const SHORT = {equilibre:"Équilibre"};
@@ -2182,7 +2437,7 @@ function viewCarto(){
       const nAll = Object.keys(p.ans).length, nNa = Object.values(p.ans).filter(a=>a.r===NA).length;
       const del = state.confirmDel==="p:"+p.id ? `<span class="muted-s">Supprimer ce relevé ?</span><button class="btn danger sm" data-pdelyes="${p.id}">Oui</button><button class="btn ghost sm" data-pdelno="1">Non</button>` : `<button class="btn ghost sm" data-pdel="${p.id}">Supprimer</button>`;
       return `<div class="pass"><div class="pass-h"><b>${fmtLong(p.d)}</b><small>${plural(nAll,"sensation explorée","sensations explorées")}${nNa?`, dont ${naNote(nNa)}`:""}</small><span class="row no-print">${del}</span></div>
-        ${(p.ctx||[]).length||p.other?`<div class="chips">${(p.ctx||[]).map(c=>`<span class="chip">${esc(CTX_LABEL[c]||c)}</span>`).join("")}${p.other?`<span class="chip">${esc(p.other)}</span>`:""}</div>`:`<p class="muted-s">Pas de contexte noté.</p>`}
+        ${(p.ctx||[]).length||p.other||p.en?`<div class="chips">${(p.ctx||[]).map(c=>`<span class="chip">${esc(CTX_LABEL[c]||c)}</span>`).join("")}${p.other?`<span class="chip">${esc(p.other)}</span>`:""}${p.en&&ENERGY_L[p.en]?`<span class="chip">Énergie ${ENERGY_L[p.en]}</span>`:""}</div>`:`<p class="muted-s">Pas de contexte noté.</p>`}
         ${diff?`<p class="muted-s">${diff}</p>`:""}</div>`; }).join("")}</div>`
     : `<p class="muted-s">Aucun relevé enregistré pour l'instant.</p>`;
 
@@ -2198,6 +2453,7 @@ function viewCarto(){
     : P.length>=MAX_PASS ? `<p class="muted-s">Tu as atteint ${MAX_PASS} relevés. Supprime un relevé ancien pour enregistrer celui-ci.</p>`
     : `<p class="muted-s">Enregistre tes réponses actuelles avec la date du jour : ${plural(nCur,"sensation explorée","sensations explorées")}${(()=>{ const k=Object.values(cur).filter(a=>a.r===NA).length; return k?`, dont ${naNote(k)}`:""; })()}. Coche ce qui a marqué la période : ça aidera à lire les différences d'un relevé à l'autre. C'est facultatif.</p>
       ${CTX_GROUPS.map(([g,keys])=>`<div class="ctx-g"><p class="ctx-h">${g}</p><div class="ctx">${keys.map(k=>`<button class="check" role="checkbox" aria-checked="${draft.includes(k)}" data-ctx="${k}"><span class="box"></span><span>${CTX_LABEL[k]}</span></button>`).join("")}</div></div>`).join("")}
+      <div class="ctx-g"><p class="ctx-h">Énergie</p><p class="muted-s">Ces derniers temps, ton énergie est plutôt…</p><div class="theme-row" role="group" aria-label="Ton énergie ces derniers temps">${ENERGY.map(([k,t])=>`<button class="seg" data-energy="${k}" aria-pressed="${state.ctxEnergy===k}">${t}</button>`).join("")}</div></div>
       <label class="ctx-other" for="ctx-other">Autre chose à noter (facultatif)<input id="ctx-other" maxlength="100" value="${esc(state.ctxOther||"")}" placeholder="Ex. : déménagement, nouveau poste…"></label>
       <button class="btn" id="pass-save" style="align-self:flex-start">Enregistrer ce relevé</button>`;
 
@@ -2225,7 +2481,7 @@ function viewCarto(){
     <div class="cblock"><h3>Ce qui te fait du bien</h3>${goodHTML}</div>
     <div class="cblock"><h3>Le contexte de tes relevés</h3>${ctxHTML}</div>
     <div class="cblock no-print"><h3>Enregistrer un relevé</h3>${saveHTML}${last?(()=>{ const t0=new Date(last.d).getTime(), D=864e5; return `<p class="next-rel"><b>Prochain relevé :</b> par exemple entre le ${fmtLong(new Date(t0+28*D).toISOString())} et le ${fmtLong(new Date(t0+42*D).toISOString())}, soit 4 à 6 semaines après le dernier.</p><div class="row"><button class="btn ghost sm" id="ics">Ajouter un rappel à mon agenda</button><span class="toast" id="ics-ok" hidden></span></div>`; })():""}</div>
-    <p class="sheet-foot">Cartographie issue du jeu « Mon environnement sensoriel » · Thomas Leblanc, psychologue. Outil de repérage, sans valeur diagnostique : les graphiques décrivent tes réponses, ils ne mesurent rien et ne se comparent pas à une norme. Version 24.</p>
+    <p class="sheet-foot">Cartographie issue du jeu « Mon environnement sensoriel » · Thomas Leblanc, psychologue. Outil de repérage, sans valeur diagnostique : les graphiques décrivent tes réponses, ils ne mesurent rien et ne se comparent pas à une norme. Version V01.</p>
   </section>
   <div class="nav-bottom no-print">
     <button class="btn ghost" data-go="fiche">Voir ma fiche</button>
@@ -2234,13 +2490,14 @@ function viewCarto(){
 }
 
 function cartoClick(e){
+  const en = e.target.closest("[data-energy]"); if(en){ const k=en.dataset.energy; state.ctxEnergy = state.ctxEnergy===k ? null : k; render(); return true; }
   const cx = e.target.closest("[data-ctx]");
   if(cx){ const k=cx.dataset.ctx; const d=state.ctxDraft||[]; state.ctxDraft = d.includes(k)?d.filter(x=>x!==k):d.concat(k); render(); return true; }
   if(e.target.closest("#pass-save")){
     if((state.pass||[]).length>=MAX_PASS) return true;
     const ans = snapAns(); if(!Object.keys(ans).length) return true;
-    state.pass = (state.pass||[]).concat({id:Date.now().toString(36), d:new Date().toISOString(), ctx:(state.ctxDraft||[]).slice(), other:(state.ctxOther||"").trim().slice(0,100), ans});
-    state.ctxDraft=[]; state.ctxOther=""; save(); render({focus:"#view-title"}); announce("Relevé enregistré"); return true; }
+    state.pass = (state.pass||[]).concat({id:Date.now().toString(36), d:new Date().toISOString(), ctx:(state.ctxDraft||[]).slice(), other:(state.ctxOther||"").trim().slice(0,100), en:state.ctxEnergy||null, ans});
+    state.ctxDraft=[]; state.ctxOther=""; state.ctxEnergy=null; save(); render({focus:"#view-title"}); announce("Relevé enregistré"); return true; }
   if(e.target.closest("#newpass")){ state.confirmDel="newpass"; render({focus:"#newpass-no"}); return true; }
   if(e.target.closest("#newpass-no")){ state.confirmDel=null; render({focus:"#newpass"}); return true; }
   if(e.target.closest("#newpass-yes")){
@@ -2255,18 +2512,20 @@ function cartoClick(e){
 
 function focusKey(el){
   if(!el || el===document.body) return null;
-  for(const k of ["react","adj","vary","cust","xsense","xreact","pick","xedit","xdel","ctx","pdel"]){
+  for(const k of ["react","adj","vary","cust","xsense","xreact","pick","xedit","xdel","ctx","pdel","pq","day","energy","preset"]){
     if(el.dataset && el.dataset[k]!==undefined) return `[data-${k}="${CSS.escape(el.dataset[k])}"]`;
   }
   return el.id ? "#"+CSS.escape(el.id) : null;
 }
 const TTS_OK = typeof window!=="undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined";
+const PRESETS = [["calme","Calme","moins d'animations et d'éléments à l'écran",["calm","noscroll","epure","soft"]],["lecture","Lecture facile","texte plus grand et plus aéré",["big","space","alldesc"]],["sansimg","Sans images","chaque lieu en cartes",["noimg"]]];
 function comfortHTML(){
   const P = state.prefs || {};
   const opt = (k, t, sub) => `<button class="check" role="checkbox" aria-checked="${!!P[k]}" data-pref="${k}"><span class="box"></span><span>${t}${sub?`<small>${sub}</small>`:""}</span></button>`;
   const th = P.theme==="light"||P.theme==="dark" ? P.theme : "auto";
   return `<div class="comfort" id="comfort" role="group" aria-labelledby="comfort-h">
     <div class="comfort-top"><p class="comfort-h" id="comfort-h">Confort d'affichage</p><button class="btn ghost sm" id="comfort-close">Fermer</button></div>
+    <div class="comfort-sec"><p class="comfort-s">Réglages rapides</p><div class="presets">${PRESETS.map(([k,t,sub,keys])=>`<button class="preset" data-preset="${k}" aria-pressed="${keys.every(x=>P[x])}"><b>${t}</b><small>${sub}</small></button>`).join("")}</div><p class="muted-s">Chaque réglage rapide active une ou plusieurs options ci-dessous. Tu peux ensuite les ajuster une par une.</p></div>
     <div class="comfort-sec"><p class="comfort-s">Lecture</p><div class="comfort-grid">
       ${opt("big","Texte plus grand")}
       ${opt("space","Texte plus espacé","lignes, lettres et mots plus aérés")}
@@ -2299,7 +2558,7 @@ function render(opts={}){
   const key = opts.focus || focusKey(document.activeElement);
   const pn0 = document.querySelector(".panel"), keep = pn0 && state.view==="place" && state._selR===state.sel ? pn0.scrollTop : 0;
   renderSteps(); renderComfort();
-  $main.innerHTML = state.view==="accueil" ? viewAccueil() : state.view==="intro" ? viewIntro() : state.view==="fiche" ? viewFiche() : state.view==="carto" ? viewCarto() : state.view==="tuto" ? viewTuto() : state.view==="faq" ? viewFaq() : state.view==="legal" ? viewLegal() : viewPlace();
+  $main.innerHTML = state.view==="accueil" ? viewAccueil() : state.view==="intro" ? viewIntro() : state.view==="fiche" ? viewFiche() : state.view==="carto" ? viewCarto() : state.view==="journee" ? viewJournee() : state.view==="prep" ? viewPrep() : state.view==="tuto" ? viewTuto() : state.view==="faq" ? viewFaq() : state.view==="legal" ? viewLegal() : viewPlace();
   const pn1 = document.querySelector(".panel"); if(pn1 && keep) pn1.scrollTop = keep; if(pn1) pn1.classList.toggle("scrolled", pn1.scrollTop>4); state._selR = state.sel;
   document.body.classList.toggle("inner", state.view!=="intro" || state.mine!==null); document.body.classList.toggle("on-intro", state.view==="intro"); document.body.dataset.view = state.view;
   addToc();
@@ -2360,6 +2619,17 @@ function goNext(){
 /* ---------- Interactions ---------- */
 document.addEventListener("click", e=>{
   const g = e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
+  const pq = e.target.closest("[data-pq]");
+  if(pq){ const [pid,k,j]=pq.dataset.pq.split("|"); const P=state.pctx||(state.pctx={}); const q=P[pid]||(P[pid]={}); const off=q[k]===+j; if(off) delete q[k]; else q[k]=+j; if(!Object.keys(q).length) delete P[pid]; state.pqOpen=pid; save(); render(); announce(off?"Réponse retirée":"Réponse enregistrée"); return; }
+  const dy = e.target.closest("[data-day]");
+  if(dy){ const id=dy.dataset.day, L=state.dayPick||[]; state.dayPick = L.includes(id) ? L.filter(x=>x!==id) : (L.length<4 ? L.concat(id) : L); save(); render(); announce(L.includes(id)?"Lieu retiré de ta journée":"Lieu ajouté à ta journée"); return; }
+  if(e.target.closest("#day-clear")){ state.dayPick=[]; save(); render({focus:"#view-title"}); return; }
+  if(e.target.id==="prep-copy"){
+    const txt = prepText(PLACES[state.place]); const t=document.getElementById("prep-toast");
+    const ok = ()=>{ t.textContent="Aide-mémoire copié."; t.hidden=false; announce("Aide-mémoire copié"); };
+    const fb = ()=>{ const ta=document.getElementById("prep-fallback"); ta.hidden=false; ta.value=txt; ta.style.cssText="width:100%;min-height:160px;margin-top:10px"; ta.select(); t.textContent="Sélectionne le texte ci-dessous et copie-le."; t.hidden=false; };
+    try{ navigator.clipboard.writeText(txt).then(ok, fb); }catch(err){ fb(); }
+    return; }
   if(cartoClick(e)) return;
   const s = e.target.closest("[data-sel]"); if(s){ state.sel = s.dataset.sel; state.zoom=false; state.confirmDel=null; render({focus:"#src-title"}); toPanel(); return; }
   if(e.target.closest("[data-next]")){ goNext(); render({focus:"#src-title"}); toPanel(); return; }
@@ -2412,7 +2682,7 @@ document.addEventListener("click", e=>{
   if(xy){ const p=PLACES[state.place]; const id=xy.dataset.xdelyes; state.extra[p.id]=(state.extra[p.id]||[]).filter(o=>o.id!==id); delete state.ans[id]; state.sel=null; state.confirmDel=null; save(); render(); return; }
   if(e.target.closest("#erase")){ openEraseModal(); return; }
   if(e.target.closest("#erase-no") || e.target.id==="erase-modal"){ closeEraseModal(); const b=document.getElementById("erase"); if(b) b.focus(); return; }
-  if(e.target.closest("#erase-yes")){ closeEraseModal(); state.ans={}; state.extra={}; state.notes={recup:"",alerte:"",partage:"",journee:""}; state.mine=null; state.seen={}; state.pass=[]; state.ctxDraft=[]; state.ctxOther=""; state.sessionDone=[]; state.confirmDel=null; state.today=null; state.planEdit=null; state.last=null; state.prefs={}; state.welcomed=false; state.closedCats=[]; state.mig={}; state.dataOpen=false; state.dataMsg=""; try{ localStorage.removeItem(STORE_KEY); }catch(err){} go("accueil"); return; }
+  if(e.target.closest("#erase-yes")){ closeEraseModal(); state.ans={}; state.extra={}; state.notes={recup:"",alerte:"",partage:"",journee:""}; state.mine=null; state.seen={}; state.pass=[]; state.ctxDraft=[]; state.ctxOther=""; state.ctxEnergy=null; state.pctx={}; state.dayPick=[]; state.sessionDone=[]; state.confirmDel=null; state.today=null; state.planEdit=null; state.last=null; state.prefs={}; state.welcomed=false; state.closedCats=[]; state.mig={}; state.dataOpen=false; state.dataMsg=""; try{ localStorage.removeItem(STORE_KEY); }catch(err){} go("accueil"); return; }
   if(e.target.closest("#print")){ render(); try{ window.print(); }catch(err){} return; }
   if(e.target.id==="copy" || e.target.id==="copy-erase"){
     const txt = ficheText(); const t=document.getElementById("toast");
@@ -2460,6 +2730,8 @@ document.addEventListener("click", e=>{
   /* Confort */
   if(e.target.closest("#comfort-btn")){ state.comfortOpen=!state.comfortOpen; render({focus:"#comfort-btn"}); return; }
   if(e.target.closest("#comfort-close")){ state.comfortOpen=false; render({focus:"#comfort-btn"}); return; }
+  const ps = e.target.closest("[data-preset]");
+  if(ps){ const K=(PRESETS.find(x=>x[0]===ps.dataset.preset)||[])[3]||[]; const P=state.prefs=Object.assign({}, state.prefs); const on=K.every(x=>P[x]); K.forEach(x=>{ P[x]=!on; }); save(); render({focus:`[data-preset="${ps.dataset.preset}"]`}); announce(on?"Réglage rapide retiré":"Réglage rapide appliqué"); return; }
   const pf = e.target.closest("[data-pref]");
   if(pf){ const k=pf.dataset.pref; state.prefs=Object.assign({}, state.prefs); state.prefs[k]=!state.prefs[k]; save(); render({focus:`[data-pref="${k}"]`}); announce("Réglage enregistré"); return; }
   const tp = e.target.closest("[data-theme-pick]");
